@@ -89,3 +89,14 @@
 
 .verdictText { color: $color-text-brand-heavy; font-weight: 600; }
 .full { width: 100%; }
+
+.priceRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  & + & { border-top: 1px solid $color-border-subtle; }
+}
+.priceValue { font-weight: 700; color: $color-text; text-align: right; }
+.priceLink { color: $color-text-brand-heavy; text-decoration: underline; word-break: break-all; }

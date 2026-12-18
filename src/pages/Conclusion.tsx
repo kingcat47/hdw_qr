@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, HelpCircle, Lightbulb, Sparkles } from "lucide-react";
+import { AlertTriangle, CheckCircle2, HelpCircle, Lightbulb, Sparkles, Wallet } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { MainLayout } from "@/components/layout";
@@ -37,10 +37,10 @@ const finalPicks: {
     status: "2개로 좁힘",
     tone: "brand",
     picks: [
-      { model: "빅솔론 SRP-352V", why: "KC가 확인됐고 국내 제조사예요. 국내 판매가는 아직 못 찾았어요." },
+      { model: "빅솔론 SRP-352V", why: "KC가 확인됐고 국내 제조사예요. 국내 판매처가 없어서 해외 가격(약 23.6만 원)만 확인했어요." },
       {
         model: "엡손 TM-m30III-701/702",
-        why: "KC 확인, 35.2만 원. 대신 NFC와 QR 속도를 확인해야 해요.",
+        why: "KC 확인, 35.2만 원(정상가 45만 원). 대신 NFC와 QR 속도를 확인해야 해요.",
       },
     ],
   },
@@ -125,6 +125,41 @@ const discoveries: { title: string; src: string; body: string }[] = [
   },
 ];
 
+const prices: { model: string; kind: string; price: string; note: string; label: string; url: string }[] = [
+  {
+    model: "빅솔론 BK3-31",
+    kind: "내장형",
+    price: "228,000원",
+    note: "국내 판매가",
+    label: "에누리 가격비교",
+    url: "https://price.enuri.com/catalog/98481655",
+  },
+  {
+    model: "빅솔론 SRP-352V",
+    kind: "단독형",
+    price: "약 236,000원",
+    note: "€164.02, 독일, VAT 포함, 배송비 별도",
+    label: "industry-electronics.de",
+    url: "https://industry-electronics.de/bixolon/srp-352vk-beg-352v-usb-vi-sensor-lieske_1310040.htm",
+  },
+  {
+    model: "빅솔론 SRP-352V (참고)",
+    kind: "단독형",
+    price: "약 260,000원",
+    note: "£151.19, 영국, VAT 포함, 품절",
+    label: "thebarcodewarehouse.co.uk",
+    url: "https://www.thebarcodewarehouse.co.uk/shop/bixolon/pos-printers/%E2%80%8Bbixolon-srp-352vk-beg/",
+  },
+  {
+    model: "엡손 TM-m30III-701/702",
+    kind: "단독형 대안",
+    price: "352,000원",
+    note: "정상가 450,000원",
+    label: "코스모스몰",
+    url: "https://www.cosmosmall.co.kr/shop.php?g_code=20200408141312337&goPage=GoodDetail",
+  },
+];
+
 function Block({ icon, title, desc, children }: { icon: ReactNode; title: string; desc?: string; children: ReactNode }) {
   return (
     <VStack gap={16} fullWidth>
@@ -174,6 +209,36 @@ export default function Conclusion() {
           </Card>
         ))}
       </div>
+
+      <Block icon={<Wallet />} title="가격 정리 (원화 환산)" desc="2026-12-17 기준이에요.">
+        <Card padding={24} className={s.full}>
+          <VStack gap={12} fullWidth>
+            <div>
+              {prices.map((p) => (
+                <div key={p.model + p.note} className={s.priceRow}>
+                  <VStack gap={2}>
+                    <Typo.Body className={s.bold}>
+                      {p.model} <Badge tone="neutral" size="sm">{p.kind}</Badge>
+                    </Typo.Body>
+                    <Typo.Subtext className={s.subtle}>{p.note}</Typo.Subtext>
+                    <Typo.Caption>
+                      <a className={s.priceLink} href={p.url} target="_blank" rel="noreferrer">
+                        {p.label}
+                      </a>
+                    </Typo.Caption>
+                  </VStack>
+                  <Typo.BodyLarge className={s.priceValue}>{p.price}</Typo.BodyLarge>
+                </div>
+              ))}
+            </div>
+            <Typo.Subtext className={s.subtle}>
+              환율: 1 EUR = 1,440.18원(ECB 고시, 2026-12-17), 1 GBP = 1,721.26원(우리은행 매매기준율, 2026-12-17).
+              은행·카드 수수료, 해외 배송비, 관세는 빠져 있어요. SRP-352V는 국내 판매처가 없어서 해외 가격만 있어요. 국내
+              판매가는 빅솔론이나 대리점에 문의가 필요해요.
+            </Typo.Subtext>
+          </VStack>
+        </Card>
+      </Block>
 
       <Block icon={<Sparkles />} title="결과별 추천 다시 보기" desc="어떤 파일이 어떤 AI인지 몰라서 추천한 모델로 구분했어요.">
         <div className={s.recTable}>
