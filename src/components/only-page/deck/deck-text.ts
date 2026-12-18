@@ -53,13 +53,13 @@ export const confirmedText: { item: string; value: string; src: string }[] = [
 
 export const decisionText: { q: string; why: string }[] = [
   { q: "형태 결정: 내장형(B) / 단독형(A)", why: "내장형 선택 시 함체 별도 제작 필요" },
-  { q: "영수증 보존 기간", why: "장기 보존 시 장기보존 감열지 필요" },
+  { q: "영수증 보존 기간", why: "후보 3개 모두 보존 12년 등급 용지(P5047) 권장 목록에 포함" },
   { q: "투표소별 일일 투표자 수 기준", why: "단독형 롤 지름 83mm 충분 여부 판단 근거" },
   { q: "NFC 등 근접 무선의 탈락 기준 포함 여부", why: "TM-m30III 대안 유지 여부 결정" },
 ];
 
 export const nextText = [
-  "제조사 확인: BK3-31 상태 조회 방식, TM-m30III 모델 구분·NFC",
+  "제조사 확인: SRP-352V 국내 판매가, TM-m30III 모델 구분·NFC",
   "실물 대여 후 QR 영수증 출력 시간 측정 (목표 1매 2초 이내)",
   "일일 투표자 수 기준 롤 교체 필요 여부 산정",
   "최종 1개 확정 및 조달 경로 확인",

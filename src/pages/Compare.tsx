@@ -171,7 +171,7 @@ export default function Compare() {
       <VStack gap={12} fullWidth>
         <SectionTitle
           title="나란히 비교"
-          desc="카드에서 “비교 담기”를 누르면 여기에 열로 추가돼요. 셀 색: 초록 ✅ 공식 확인 · 노랑 🟡 간접 근거 · 회색 ❓ 확인 못 함 · 빨강 미충족"
+          desc="카드에서 “비교 담기”를 누르면 여기에 열로 추가돼요. 셀 색: 초록 ✅ 공식 확인 · 노랑 🟡 간접 근거 · 회색 ❓ 확인 못 함 · 빨강 미충족. 테두리 있는 “재조사” 칸은 2026-12-18에 다시 찾은 값이에요."
         />
         <div className={s.tray}>
           <span className={s.trayLabel}>빠르게 고르기</span>

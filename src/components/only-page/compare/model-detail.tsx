@@ -14,6 +14,7 @@ import {
 import { results } from "@/data/results";
 import { bestLabel } from "./labels";
 import ModelImage from "./model-image";
+import RecheckLine from "./recheck-line";
 import SizeCompare from "./size-compare";
 import VerdictDots from "./verdict-dots";
 import s from "./styles.module.scss";
@@ -55,7 +56,7 @@ export default function ModelDetail({
       open
       onClose={onClose}
       title={`${m.maker} ${m.name}`}
-      description={`형태 ${m.form} · 결과 5개 중 ${ev.verdicts.length}개가 조사했어요. 아래 문장과 값은 모두 원문 그대로예요.`}
+      description={`형태 ${m.form} · 결과 5개 중 ${ev.verdicts.length}개가 조사했어요. 아래 문장과 값은 원문 그대로이고, "재조사" 칸만 2026-12-18에 다시 찾은 값이에요.`}
     >
       <div className={s.detail}>
         <div className={s.detailSide}>
@@ -201,6 +202,7 @@ export default function ModelDetail({
                           </li>
                         ))}
                       </ul>
+                      <RecheckLine model={m.id} code={code} />
                     </div>
                   ))}
                 </div>

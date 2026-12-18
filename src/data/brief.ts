@@ -33,6 +33,14 @@ export const sources: Source[] = [
   { id: "S11", title: "빅솔론 공식 BK3-21/BK3-31 시리즈 스펙시트 (제품 페이지 Spec Sheet)", url: "https://www.bixolon.com/product_view.php?idx=181" },
   { id: "S12", title: "Industry-Electronics(독일 유통사): SRP-352VK/BEG", url: "https://industry-electronics.de/bixolon/srp-352vk-beg-352v-usb-vi-sensor-lieske_1310040.htm" },
   { id: "S13", title: "아이포스몰: 빅솔론 SRP-350V (USB+시리얼)", url: "https://iposmall.com/goods/goods_view.php?goodsNo=1000001575" },
+  { id: "S14", title: "빅솔론 BK3-3 시리즈 명령어 매뉴얼 1.03 (DLE EOT, 15~17쪽)", url: "https://www.bixolon.com/_upload/manual/Manual_BK3-3_Command_ENG_V1.03.pdf" },
+  { id: "S15", title: "빅솔론 POS 프린터 명령어 매뉴얼 1.02 (지원 모델 4쪽, DLE EOT 14~15쪽)", url: "https://www.bixolon.com/_upload/manual/Manual_Command_Thermal_POS_Printer_ENG_V1.02%5B31%5D.pdf" },
+  { id: "S16", title: "빅솔론 BK3-31 사용자 매뉴얼 1.11", url: "https://itgstore.ro/download/manual/31690.pdf" },
+  { id: "S17", title: "빅솔론 SRP-350V/352V 사용자 매뉴얼 1.02", url: "https://www.bixolon.com/_upload/manual/Manual_User_SRP-350352V_ENG_V1.02.pdf" },
+  { id: "S18", title: "Epson TM-m30III 기술참조문서 Rev.B", url: "https://files.support.epson.com/pdf/pos/bulk/tm-m30iii_trg_en_revb.pdf" },
+  { id: "S19", title: "Mitsubishi HiTec 감열지 등급표 2025-05 (P5047 보존 12년)", url: "https://www.mitsubishi-paper.com/fileadmin/user_upload/downloads/Thermoscript/thermoscript_grade_overview_5_2025.pdf" },
+  { id: "S20", title: "국립전파연구원 적합성평가: SRP-350plusV, 파생모델 SRP-352plusV", url: "https://www.rra.go.kr/ko/license/A_b_popup.do?app_no=202217210000222133" },
+  { id: "S21", title: "국립전파연구원 적합성평가: SRP-380II, 파생모델 SRP-382plus", url: "https://www.rra.go.kr/ko/license/A_b_popup.do?app_no=202317210000118279" },
 ];
 
 export interface Cell {
@@ -146,17 +154,17 @@ export const rows: Row[] = [
     code: "M2",
     label: "자동 커터",
     cells: {
-      "bk3-31": { value: "있음 (완전·부분 절단)", level: "report", src: ["①②③④⑤"] },
-      "srp-352v": { value: "있음", level: "report", src: ["①②④"] },
-      "tm-m30iii": { value: "있음 (완전·부분 절단)", level: "report", src: ["②③④"] },
+      "bk3-31": { value: "있음 (완전·부분 절단)", level: "verified", src: ["S16"], note: "티켓 모델은 완전 절단만 돼요." },
+      "srp-352v": { value: "있음", level: "verified", src: ["S17"] },
+      "tm-m30iii": { value: "있음 (완전·부분 절단)", level: "verified", src: ["S18"] },
     },
   },
   {
     code: "M3",
     label: "상태 센서",
     cells: {
-      "bk3-31": { value: "용지 없음 · 용지 부족 · 커버 열림", level: "report", src: ["①②③④⑤"], note: "앱에서 상태를 읽는 방법은 ③④가 확인 못 했어요." },
-      "srp-352v": { value: "용지 없음 · 용지 부족 · 커버 열림", level: "report", src: ["①②④"] },
+      "bk3-31": { value: "용지 없음 · 용지 부족 · 커버 열림", level: "verified", src: ["S14"], note: "앱에서 DLE EOT 명령으로 세 상태를 각각 읽을 수 있어요." },
+      "srp-352v": { value: "용지 없음 · 용지 부족 · 커버 열림", level: "verified", src: ["S15"], note: "앱에서 DLE EOT 명령으로 세 상태를 각각 읽을 수 있어요." },
       "tm-m30iii": { value: "용지 없음 · 용지 부족 · 커버 열림", level: "verified", src: ["S6", "②③④"], note: "용지 부족 센서는 공식 페이지에서 확인했어요." },
     },
   },
@@ -164,7 +172,7 @@ export const rows: Row[] = [
     code: "M4",
     label: "연결",
     cells: {
-      "bk3-31": { value: "USB + 시리얼", level: "report", src: ["①②③④⑤"] },
+      "bk3-31": { value: "USB + 시리얼", level: "verified", src: ["S11"] },
       "srp-352v": { value: "USB (옵션: 시리얼·패러렐·이더넷)", level: "verified", src: ["S5"] },
       "tm-m30iii": { value: "USB + 이더넷", level: "verified", src: ["S6"] },
     },
@@ -173,7 +181,7 @@ export const rows: Row[] = [
     code: "M5",
     label: "무선",
     cells: {
-      "bk3-31": { value: "없음 (옵션도 없음)", level: "report", src: ["①②③④⑤"] },
+      "bk3-31": { value: "없음 (옵션도 없음)", level: "verified", src: ["S11"] },
       "srp-352v": { value: "없음", level: "verified", src: ["S5"], note: "조사 ②는 무선 옵션이 있다고 했지만, 공식 페이지 옵션에는 무선이 없어요." },
       "tm-m30iii": { value: "NFC 있음 · Wi-Fi 동글 옵션", level: "warn", src: ["S6"], note: "조사 ②는 '무선 없음'이라고 했는데, 공식 페이지에 'NFC: Yes'가 있어요." },
     },
@@ -209,9 +217,9 @@ export const rows: Row[] = [
     code: "C1",
     label: "내구성",
     cells: {
-      "bk3-31": { value: "헤드 100km · 커터 150만 컷", level: "report", src: ["①③④⑤"] },
-      "srp-352v": { value: "헤드 150km · 커터 200만 컷", level: "report", src: ["①②④"] },
-      "tm-m30iii": { value: "헤드 150km · 커터 150만~220만 컷", level: "verified", src: ["S6"] },
+      "bk3-31": { value: "헤드 100km · 커터 150만 컷", level: "verified", src: ["S16"], note: "티켓 모델은 헤드 50km, 커터 30만 컷으로 짧아요." },
+      "srp-352v": { value: "헤드 150km · 커터 200만 컷", level: "verified", src: ["S17"] },
+      "tm-m30iii": { value: "헤드 150km · 커터 150만~220만 컷", level: "verified", src: ["S6", "S18"], note: "완전 절단 150만, 부분 절단 220만 컷." },
     },
   },
   {
@@ -221,6 +229,15 @@ export const rows: Row[] = [
       "bk3-31": { value: "228,000원", level: "verified", src: ["S7"], note: "에누리 최저가, 2026-12-18 조회." },
       "srp-352v": { value: "€164.02 (해외)", level: "warn", src: ["S12", "S9", "S13"], note: "국내 판매처 없음(다나와·쿠팡·컴퓨존·아이포스몰 검색). 독일 유통사 VAT 포함가, 배송비 별도. 국내 유통 형제 모델 SRP-350V(180dpi)는 187,000원." },
       "tm-m30iii": { value: "352,000원", level: "verified", src: ["S8"], note: "코스모스몰 판매가 (정상가 450,000원). 701/702 표기는 없어요." },
+    },
+  },
+  {
+    code: "C8",
+    label: "장기보존 용지",
+    cells: {
+      "bk3-31": { value: "12년 보존 용지 사용 가능", level: "verified", src: ["S16", "S19"], note: "권장 용지 P5047 기준. 실제 보존은 온도·습도·빛에 따라 달라져요." },
+      "srp-352v": { value: "12년 보존 용지 사용 가능", level: "verified", src: ["S17", "S19"], note: "권장 용지 P5047 기준." },
+      "tm-m30iii": { value: "12년 보존 용지 사용 가능", level: "verified", src: ["S18", "S19"], note: "지정 용지 P5047 기준." },
     },
   },
 ];
@@ -241,13 +258,13 @@ export const funnelLast = {
 
 export const decisions: { q: string; why: string }[] = [
   { q: "어떤 형태로 갈까요? 키오스크 함체에 넣는 내장형(B), 아니면 기표소에 따로 두는 단독형(A)", why: "형태가 정해져야 후보가 하나로 줄어요. 내장형은 함체를 따로 만들어야 해요." },
-  { q: "영수증을 얼마나 오래 보관해야 하나요?", why: "감열지는 시간이 지나면 바래요. 길면 장기보존 감열지를 써야 해요." },
+  { q: "영수증을 얼마나 오래 보관해야 하나요?", why: "감열지는 시간이 지나면 바래요. 후보 3개 모두 12년 보존 등급 용지(P5047)를 권장 용지로 인정해요." },
   { q: "투표소 한 곳의 하루 투표자 수 기준은 얼마로 볼까요?", why: "롤 지름 83mm(단독형)로 하루를 버틸 수 있는지가 여기서 정해져요." },
   { q: "NFC처럼 가까이 대야만 되는 무선도 탈락으로 볼까요?", why: "TM-m30III를 대안으로 남길지가 여기서 갈려요." },
 ];
 
 export const askMakers: { to: string; items: string[] }[] = [
-  { to: "빅솔론", items: ["BK3-31의 용지 부족 상태를 앱에서 읽는 방법", "판매사 이름으로 된 KC와 빅솔론에서 직접 사는 제품이 같은지", "SRP-352V 국내 판매가와 조달 등록 여부"] },
+  { to: "빅솔론", items: ["판매사 이름으로 된 KC와 빅솔론에서 직접 사는 제품이 같은지", "SRP-352V 국내 판매가와 조달 등록 여부"] },
   { to: "한국엡손", items: ["TM-m30III-701/702가 KC 등록 모델 M374A, M374B 중 어느 쪽인지", "NFC가 없는 모델이 있는지, 아니면 끌 수 있는지"] },
   { to: "공통", items: ["실물을 빌려 QR 영수증 한 장 출력 시간을 직접 재보기"] },
 ];
@@ -265,10 +282,17 @@ export const checks: { item: string; src: string; before: string; after: string;
   { item: "BK3-31 가격", src: "S7", before: "228,000원", after: "228,000원", result: "same" },
   { item: "TM-m30III 가격", src: "S8", before: "352,000원", after: "352,000원 (정상가 450,000원)", result: "same" },
   { item: "SRP-352V 가격", src: "S12", before: "국내가 못 찾음", after: "국내 판매처 없음. 해외 €164.02 (VAT 포함)", result: "new" },
+  { item: "BK3-31 상태 조회", src: "S14", before: "③④ 앱에서 읽는 방법 못 찾음", after: "DLE EOT 명령으로 용지 없음·부족·커버 열림 조회 가능", result: "new" },
+  { item: "SRP-352V 상태 조회", src: "S15", before: "④ 못 찾음", after: "DLE EOT 명령으로 용지 없음·부족·커버 열림 조회 가능", result: "new" },
+  { item: "장기보존 용지", src: "S19", before: "대부분 못 찾음", after: "후보 3개의 권장 용지 P5047이 보존 12년 등급", result: "new" },
+  { item: "SRP-352plusV KC", src: "S20", before: "번호 못 찾음 (①은 탈락)", after: "R-R-BIK-SRP-350plusV 파생모델로 등록", result: "new" },
+  { item: "SRP-382plus KC", src: "S21", before: "번호 못 찾음 (①은 탈락)", after: "R-R-BIK-SRP-380II 파생모델로 등록", result: "new" },
 ];
 
 export const limits = [
   "실물로 출력해보지는 않았어요. 특히 QR 출력 시간은 실측이 필요해요.",
-  "BK3-31과 SRP-352V는 빅솔론 공식 스펙시트를 직접 열어 확인했어요. 헤드·커터 수명처럼 ○로 표시한 일부 값은 조사 문서가 인용한 값이에요.",
+  "BK3-31과 SRP-352V는 빅솔론 공식 스펙시트를 직접 열어 확인했어요. ○로 표시한 값은 조사 문서가 인용한 값이에요.",
+  "재조사한 값은 대부분 제조사 자료 하나에서 확인했어요. 같은 값을 제조사 밖 자료로 한 번 더 맞춰본 건 일부예요.",
+  "못 찾은 값: SRP-352V 국내 판매가, 나라장터 등록 여부, 펌웨어 서명 검증.",
   "가격은 조회한 날 기준이라 바뀔 수 있어요.",
 ];

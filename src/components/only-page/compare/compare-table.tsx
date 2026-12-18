@@ -5,6 +5,7 @@ import { compareCriteria, mustCriteria } from "@/data/criteria";
 import { CRITERIA_CODES, type ModelEvidence } from "@/data/models";
 import { results } from "@/data/results";
 import ModelImage from "./model-image";
+import RecheckLine from "./recheck-line";
 import VerdictDots from "./verdict-dots";
 import s from "./styles.module.scss";
 
@@ -87,6 +88,7 @@ export default function CompareTable({
                         ))}
                       </ul>
                     )}
+                    <RecheckLine model={ev.model.id} code={code} />
                   </td>
                 );
               })}

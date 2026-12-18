@@ -561,3 +561,31 @@
 .zoomText { font-size: 12px; font-weight: 600; fill: $color-text-subtle; }
 .ruler { stroke: $color-text; stroke-width: 3; }
 .sizeNote { margin: 0; font-size: 12px; line-height: 18px; color: $color-text-subtle; }
+
+// ---------- 재조사 ----------
+.recheck {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1.5px solid $color-border;
+  border-radius: $radius-8;
+  background: $color-surface;
+  font-size: 13px;
+  line-height: 19px;
+  color: $color-text;
+}
+
+.rcHead { font-size: 12px; font-weight: 800; }
+.rc_found { border-color: $color-text-success; .rcHead { color: $color-text-success; } }
+.rc_partial { border-color: $color-text-warning; .rcHead { color: $color-text-warning; } }
+.rc_absent { border-color: $color-text-danger; .rcHead { color: $color-text-danger; } }
+
+.rcLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  font-size: 12px;
+  a { color: $color-text-brand-heavy; text-decoration: underline; }
+}

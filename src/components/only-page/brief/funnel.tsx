@@ -34,7 +34,8 @@ export default function Funnel() {
       ))}
       <p className={s.fNote}>
         최종: {left.map((e) => e.model.name).join(", ")}. 기준 여러 개에 걸린 모델은 위쪽 단계에서 한 번만 셌어요. 단계는
-        조사 문서들의 탈락 사유에 적힌 기준으로 나눴어요.
+        조사 문서들의 탈락 사유에 적힌 기준으로 나눴어요. 재조사에서 M8로 빠진 SRP-352plusV와 SRP-382plus의 KC 등록을
+        찾았어요. 후보에 다시 넣을지는 아직 정하지 않았어요.
       </p>
     </div>
   );
