@@ -1,0 +1,24 @@
+.card {
+  border-radius: $radius-20;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  box-shadow: $shadow;
+  transition: all 0.2s ease-in-out;
+
+  &.subtle { background: $color-surface-subtle; border-color: $color-border-subtle; box-shadow: none; }
+  &.brand { background: $color-surface-brand-subtle; border-color: transparent; box-shadow: none; }
+
+  &.p16 { padding: $spacing-16; }
+  &.p20 { padding: $spacing-20; }
+  &.p24 { padding: $spacing-24; }
+  &.p32 { padding: $spacing-32; }
+
+  &.interactive {
+    cursor: pointer;
+    outline: none;
+
+    &:hover { border-color: $color-surface-brand; box-shadow: 0 0 0 3px rgba(69, 193, 255, 0.15); }
+    &:focus-visible { border-color: $color-surface-brand; box-shadow: 0 0 0 3px rgba(69, 193, 255, 0.3); }
+    &:active { transform: scale(0.99); }
+  }
+}

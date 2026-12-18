@@ -1,0 +1,91 @@
+.subtle { color: $color-text-subtle; }
+.bold { font-weight: 700; color: $color-text; }
+.titleIcon { display: inline-flex; color: $color-text-brand; svg { width: 24px; height: 24px; } }
+
+.picks {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-16;
+  @media (max-width: 960px) { grid-template-columns: 1fr; }
+}
+
+.pick { height: 100%; }
+
+.pickModel {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+  padding: $spacing-14 $spacing-16;
+  border-radius: $radius-14;
+  background: $color-surface-subtle;
+}
+
+.recTable {
+  width: 100%;
+  border: 1px solid $color-border;
+  border-radius: $radius-16;
+  overflow: hidden;
+}
+
+.recRow {
+  display: grid;
+  grid-template-columns: 48px 280px 1fr;
+  align-items: center;
+  gap: $spacing-12;
+  padding: $spacing-14 $spacing-16;
+  & + & { border-top: 1px solid $color-border-subtle; }
+  @media (max-width: 768px) { grid-template-columns: 40px 1fr; .recOrigin { display: none; } }
+}
+
+.recNo { font-size: 20px; font-weight: 700; color: $color-text-brand-heavy; }
+.recOrigin { color: $color-text-subtle; }
+
+.grid2 {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-12;
+  @media (max-width: 768px) { grid-template-columns: 1fr; }
+}
+
+.grid3 {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-12;
+  @media (max-width: 960px) { grid-template-columns: 1fr; }
+}
+
+.reasons {
+  margin: 0;
+  padding-left: $spacing-20;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-10;
+  color: $color-text;
+  li::marker { color: $color-text-brand-heavy; font-weight: 700; }
+}
+
+.conflict { display: flex; gap: $spacing-16; align-items: flex-start; color: $color-text; }
+
+.conflictNo {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: $radius-full;
+  background: $color-surface-warning-subtle;
+  color: $color-text-warning;
+  font-weight: 800;
+}
+
+.verdict {
+  padding: $spacing-10 $spacing-14;
+  border-radius: $radius-12;
+  background: $color-surface-brand-subtle;
+}
+
+.verdictText { color: $color-text-brand-heavy; font-weight: 600; }
+.full { width: 100%; }

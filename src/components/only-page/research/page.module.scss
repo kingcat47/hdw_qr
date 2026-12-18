@@ -1,0 +1,33 @@
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid $color-border;
+  border-radius: $radius-16;
+}
+
+.overview {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+  color: $color-text;
+
+  th, td { padding: 14px 16px; text-align: left; vertical-align: top; }
+  th { background: $color-surface-subtle; font-weight: 700; white-space: nowrap; }
+  td { border-top: 1px solid $color-border-subtle; font-weight: 500; }
+
+  tbody tr { cursor: pointer; transition: background 0.15s ease; }
+  tbody tr:hover { background: $color-surface-brand-subtle; }
+}
+
+.no { font-size: 20px; font-weight: 700 !important; color: $color-text-brand-heavy; }
+.muted { color: $color-text-subtle; }
+.legendText { font-size: 13px; color: $color-text-subtle; align-self: center; }
+
+.cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-20;
+  @media (max-width: 960px) { grid-template-columns: 1fr; }
+}

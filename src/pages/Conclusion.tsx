@@ -1,0 +1,268 @@
+import { AlertTriangle, CheckCircle2, HelpCircle, Lightbulb, Sparkles } from "lucide-react";
+import type { ReactNode } from "react";
+
+import { MainLayout } from "@/components/layout";
+import PageHero, { SectionTitle } from "@/components/only-page/common/page-hero";
+import { Badge, Card, HStack, Typo, VStack } from "@/components/ui";
+import ModelImage from "@/components/only-page/compare/model-image";
+import { models } from "@/data/models";
+import { results } from "@/data/results";
+import s from "@/components/only-page/conclusion/styles.module.scss";
+
+// 종합 비교 메시지(5개 결과 비교 분석)를 그대로 옮겨 읽기 좋게 나눴어요.
+
+const imageIdOf: Record<string, string> = {
+  "빅솔론 BK3-31": "bk3-31",
+  "빅솔론 SRP-352V": "srp-352v",
+  "엡손 TM-m30III-701/702": "tm-m30iii",
+};
+
+const finalPicks: {
+  form: string;
+  name: string;
+  status: "거의 확정" | "2개로 좁힘" | "전부 탈락";
+  tone: "success" | "brand" | "danger";
+  picks: { model: string; why: string }[];
+}[] = [
+  {
+    form: "형태 B",
+    name: "키오스크 내장형",
+    status: "거의 확정",
+    tone: "success",
+    picks: [{ model: "빅솔론 BK3-31", why: "5개 결과 전부 후보에 넣었고 4개가 1순위로 꼽았어요. KC 번호도 두 결과가 같은 번호를 찾았어요." }],
+  },
+  {
+    form: "형태 A",
+    name: "단독 영수증 프린터",
+    status: "2개로 좁힘",
+    tone: "brand",
+    picks: [
+      { model: "빅솔론 SRP-352V", why: "KC가 확인됐고 국내 제조사예요. 국내 판매가는 아직 못 찾았어요." },
+      {
+        model: "엡손 TM-m30III-701/702",
+        why: "KC 확인, 35.2만 원. 대신 NFC와 QR 속도를 확인해야 해요.",
+      },
+    ],
+  },
+  {
+    form: "형태 C",
+    name: "프린터 일체형 단말",
+    status: "전부 탈락",
+    tone: "danger",
+    picks: [
+      {
+        model: "추천 없음",
+        why: "꼭 필요하면 무선 없는 미니PC와 BK3-31을 함체 하나에 넣는 방식이 대안이에요.",
+      },
+    ],
+  },
+];
+
+const agreed = [
+  { t: "일체형(Sunmi, iMin)은 전부 Wi-Fi·블루투스가 기본으로 들어 있어서 탈락이에요.", why: "5개 다 같은 판정이에요." },
+  { t: "엡손 TM-T88VII는 180dpi라서 탈락이에요.", why: "고급형인데도 그래요." },
+  {
+    t: "모델명 함정: 빅솔론은 끝자리 350이면 180dpi, 352면 203dpi예요. 330과 332, 380과 382도 같은 식이에요.",
+    why: "국내 판매처에서 350 가격을 352 가격으로 착각하면 안 돼요.",
+  },
+  {
+    t: "다들 감열식보다 나은 방식은 못 찾았어요.",
+    why: "오래 보관해야 하면 프린터를 바꾸는 대신 장기보존 감열지(쾰러 Blue4est 등)를 쓰면 된다는 의견도 같아요.",
+  },
+];
+
+const bk331Reasons = [
+  "5개 결과 전부 후보에 넣었고, 4개가 1순위로 꼽았어요.",
+  "203dpi, 250mm/s, 센서 3종, USB+시리얼이고 무선은 옵션조차 없어요.",
+  "센서 값을 소프트웨어로 읽는 명령(DLE EOT)이 빅솔론 공식 명령어 매뉴얼에 있다고 ①번과 ⑤번이 확인했어요.",
+  "②번이 국립전파연구원(RRA)에서 KC 번호 R-R-WHSS-BK3-31을 찾았고, ⑤번도 다른 경로로 같은 번호를 찾았어요.",
+  "국내 최저가는 22.8만 원으로 ②, ④, ⑤번 값이 같아요.",
+];
+
+const conflicts: { title: string; body: string; verdict: string }[] = [
+  {
+    title: "EU-m30 KC",
+    body: "④번은 내장형 1순위로 추천했는데, ②번은 RRA에서 검색해도 0건이 나와서 국내 정식 유통이 없다고 판단했어요.",
+    verdict: "실제로 RRA를 조회한 ②번이 더 근거가 있어서, EU-m30은 빼는 게 맞아 보여요.",
+  },
+  {
+    title: "SRP-352V KC",
+    body: "②번이 RRA에서 R-R-BIK-SRP-350V를 찾았는데, 여기에 SRP-352V가 파생모델로 같이 등록돼 있어요. 나머지는 KC를 못 찾았다고 했어요.",
+    verdict: "반면 352plusV(①번과 ③번 추천)의 KC 번호는 아무도 못 찾았어요.",
+  },
+  {
+    title: "BK3-31 최대 롤 지름",
+    body: "③번만 120mm라고 했고 나머지 4개는 150mm예요.",
+    verdict: "150이 맞을 가능성이 커요.",
+  },
+  {
+    title: "Star TSP143IV",
+    body: "②, ③, ⑤번 모두 용지 부족 센서가 없다고 했고, ⑤번은 Star 공식 SDK 상태표로 확인했어요.",
+    verdict: "탈락이에요.",
+  },
+  {
+    title: "빅솔론 SRP-Q300",
+    body: "②번은 이 모델에 용지 부족 센서가 없다고 했어요.",
+    verdict: "예전에 우리가 조사할 때는 SRP-Q300II를 통과로 봤으니까, 그때 결론도 다시 봐야 해요.",
+  },
+];
+
+const discoveries: { title: string; src: string; body: string }[] = [
+  {
+    title: "QR 출력 속도 함정",
+    src: "②, ④번",
+    body: "엡손 공식 문서에 따르면 QR 같은 2D 코드는 최대 100mm/s로만 찍혀요. \"250mm/s 이상\"은 글자 기준이라, QR 영수증 한 장에 1.4~2초까지 걸릴 수 있어요. 그래서 실물 테스트가 꼭 필요해요.",
+  },
+  {
+    title: "엡손 네트워크 취약점 CVE-2026-23767",
+    src: "②, ④, ⑤번",
+    body: "랜 포트(9100)로 들어오는 명령에 인증이 없다는 취약점이에요. USB로만 연결하면 이 경로는 막혀요.",
+  },
+  {
+    title: "TM-m30III의 함정",
+    src: "②, ③번",
+    body: "국내 모델 중 741/742는 블루투스가 들어간 모델이라, 701/702만 사야 해요(②번). NFC 태그가 붙어 있다는 지적도 있어요(③번).",
+  },
+];
+
+function Block({ icon, title, desc, children }: { icon: ReactNode; title: string; desc?: string; children: ReactNode }) {
+  return (
+    <VStack gap={16} fullWidth>
+      <SectionTitle
+        title={
+          <HStack gap={8} align="center">
+            <span className={s.titleIcon}>{icon}</span>
+            {title}
+          </HStack>
+        }
+        desc={desc}
+      />
+      {children}
+    </VStack>
+  );
+}
+
+export default function Conclusion() {
+  return (
+    <MainLayout>
+      <PageHero eyebrow="부록 C · 상세 분석 (직접 확인 전 정리)" title="내장형은 BK3-31, 단독형은 두 개로 좁혀졌어요">
+        5개 결과를 서로 비교해서, 다 같이 말한 것과 엇갈린 것을 나눠 정리했어요. 결론마다 왜 그렇게 봤는지 이유를
+        같이 적었어요.
+      </PageHero>
+
+      <div className={s.picks}>
+        {finalPicks.map((p) => (
+          <Card key={p.form} padding={24} className={s.pick}>
+            <VStack gap={16} fullWidth>
+              <HStack justify="between" align="center" fullWidth>
+                <VStack gap={2}>
+                  <Typo.Caption className={s.subtle}>{p.form}</Typo.Caption>
+                  <Typo.BodyLarge className={s.bold}>{p.name}</Typo.BodyLarge>
+                </VStack>
+                <Badge tone={p.tone}>{p.status}</Badge>
+              </HStack>
+              {p.picks.map((m) => (
+                <div key={m.model} className={s.pickModel}>
+                  {imageIdOf[m.model] && (
+                    <ModelImage model={models.find((x) => x.id === imageIdOf[m.model])!} size="sm" />
+                  )}
+                  <Typo.Body className={s.bold}>{m.model}</Typo.Body>
+                  <Typo.Subtext className={s.subtle}>{m.why}</Typo.Subtext>
+                </div>
+              ))}
+            </VStack>
+          </Card>
+        ))}
+      </div>
+
+      <Block icon={<Sparkles />} title="결과별 추천 다시 보기" desc="어떤 파일이 어떤 AI인지 몰라서 추천한 모델로 구분했어요.">
+        <div className={s.recTable}>
+          {results.map((r) => (
+            <div key={r.no} className={s.recRow}>
+              <span className={s.recNo}>{r.mark}</span>
+              <Typo.Subtext className={s.recOrigin}>{r.origin}</Typo.Subtext>
+              <Typo.Subtext className={s.bold}>
+                {r.recommend.A.split(" (")[0]} / {r.recommend.B.split(" (")[0]}
+              </Typo.Subtext>
+            </div>
+          ))}
+        </div>
+      </Block>
+
+      <Block icon={<CheckCircle2 />} title="5개가 모두 같은 말을 한 것" desc="여러 결과가 따로 조사해서 같은 답이 나왔으니 믿어도 되는 부분이에요.">
+        <div className={s.grid2}>
+          {agreed.map((a) => (
+            <Card key={a.t} tone="subtle" padding={20}>
+              <VStack gap={8}>
+                <Typo.Body className={s.bold}>{a.t}</Typo.Body>
+                <Typo.Subtext className={s.subtle}>{a.why}</Typo.Subtext>
+              </VStack>
+            </Card>
+          ))}
+        </div>
+      </Block>
+
+      <Block icon={<CheckCircle2 />} title="BK3-31이 거의 확정인 이유">
+        <Card padding={24} className={s.full}>
+          <ol className={s.reasons}>
+            {bk331Reasons.map((t) => (
+              <li key={t}>
+                <Typo.Body>{t}</Typo.Body>
+              </li>
+            ))}
+          </ol>
+        </Card>
+      </Block>
+
+      <Block icon={<AlertTriangle />} title="결과끼리 엇갈린 것" desc="결과마다 말이 다른 부분이에요. 어느 쪽 근거가 더 센지 같이 적었어요.">
+        <VStack gap={12} fullWidth>
+          {conflicts.map((c, i) => (
+            <Card key={c.title} padding={20} className={s.full}>
+              <div className={s.conflict}>
+                <span className={s.conflictNo}>{i + 1}</span>
+                <VStack gap={8} fullWidth>
+                  <Typo.BodyLarge className={s.bold}>{c.title}</Typo.BodyLarge>
+                  <Typo.Body>{c.body}</Typo.Body>
+                  <div className={s.verdict}>
+                    <Typo.Subtext className={s.verdictText}>판단: {c.verdict}</Typo.Subtext>
+                  </div>
+                </VStack>
+              </div>
+            </Card>
+          ))}
+        </VStack>
+      </Block>
+
+      <Block icon={<Lightbulb />} title="새로 알게 된 중요한 것">
+        <div className={s.grid3}>
+          {discoveries.map((d) => (
+            <Card key={d.title} tone="brand" padding={20}>
+              <VStack gap={8}>
+                <Badge tone="neutral" size="sm">
+                  {d.src}
+                </Badge>
+                <Typo.BodyLarge className={s.bold}>{d.title}</Typo.BodyLarge>
+                <Typo.Subtext>{d.body}</Typo.Subtext>
+              </VStack>
+            </Card>
+          ))}
+        </div>
+      </Block>
+
+      <Block icon={<HelpCircle />} title="아직 아무도 못 찾은 것">
+        <Card tone="subtle" padding={24} className={s.full}>
+          <VStack gap={12}>
+            <Typo.Body>
+              나라장터 등록 여부, 펌웨어 서명 검증, 장기보존 감열지를 공식 지원하는지는 5개 모두 확인하지 못했어요. 이건
+              제조사에 직접 물어봐야 해요. ①번 결과 끝에 빅솔론에 보낼 문의서 초안이 있어서 그대로 쓸 수 있어요.
+            </Typo.Body>
+            <Typo.Subtext className={s.subtle}>
+              참고: 이 정리는 결과에 적힌 내용끼리 비교한 거고, 링크를 하나하나 열어보진 않았어요. 위 KC 번호 세 개
+              (R-R-WHSS-BK3-31, R-R-BIK-SRP-350V, R-R-EKL-BE-M374B)는 RRA에서 진짜인지 한 번 더 확인하는 게 좋아요.
+            </Typo.Subtext>
+          </VStack>
+        </Card>
+      </Block>
+    </MainLayout>
+  );
+}

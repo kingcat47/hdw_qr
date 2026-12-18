@@ -1,0 +1,65 @@
+.formGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-12;
+  @media (max-width: 768px) { grid-template-columns: 1fr; }
+}
+
+.formCode { font-size: 12px; font-weight: 700; color: $color-text-brand-heavy; }
+.formName { font-weight: 700; color: $color-text; }
+.subtle { color: $color-text-subtle; }
+.titleIcon { width: 24px; height: 24px; color: $color-text-brand; }
+
+.grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-16;
+  @media (max-width: 768px) { grid-template-columns: 1fr; }
+}
+
+.item { height: 100%; }
+
+.itemHead { display: flex; align-items: center; gap: $spacing-10; }
+
+.code {
+  padding: 4px 10px;
+  border-radius: $radius-8;
+  font-size: 14px;
+  font-weight: 800;
+  &.must { background: $color-surface-danger-subtle; color: $color-text-danger; }
+  &.compare { background: $color-surface-brand-subtle; color: $color-text-brand-heavy; }
+}
+
+.itemName { font-weight: 700; color: $color-text; }
+
+.line {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+  padding: $spacing-12 $spacing-14;
+  border-radius: $radius-12;
+  background: $color-surface-subtle;
+}
+
+.lineLabel { color: $color-text-subtle; font-weight: 600; }
+.lineText { color: $color-text; font-weight: 600; }
+
+.why {
+  display: flex;
+  gap: $spacing-8;
+  color: $color-text;
+  svg { flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; color: $color-text-warning; }
+}
+
+.note { color: $color-text-brand-heavy; }
+
+.process {
+  margin: 0;
+  padding-left: $spacing-20;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-8;
+  color: $color-text;
+}

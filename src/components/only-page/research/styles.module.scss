@@ -1,0 +1,309 @@
+// ---------- Card ----------
+.card { height: 100%; }
+
+.cardNo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-14;
+  background: $color-surface-brand-subtle;
+  color: $color-text-brand-heavy;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.cardTitle { font-weight: 700; color: $color-text; }
+.subtle { color: $color-text-subtle; }
+.label { color: $color-text-subtle; font-weight: 600; }
+
+.openHint {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-4;
+  font-size: 14px;
+  font-weight: 600;
+  color: $color-text-brand-heavy;
+  svg { width: 16px; height: 16px; }
+}
+
+.recGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-8;
+  @media (max-width: 768px) { grid-template-columns: 1fr; }
+}
+
+.recItem {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+  padding: $spacing-12 $spacing-14;
+  border-radius: $radius-14;
+  background: $color-surface-subtle;
+}
+
+.formTag { font-size: 12px; font-weight: 600; color: $color-text-subtle; }
+.recText { font-size: 15px; font-weight: 600; line-height: 21px; color: $color-text; }
+
+.chips { row-gap: $spacing-6; }
+
+.formMini {
+  width: 22px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: $radius-4;
+  border: 1px solid $color-border;
+  font-size: 11px;
+  font-weight: 700;
+  color: $color-text-subtle;
+}
+
+.metaRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-16;
+  padding-top: $spacing-16;
+  border-top: 1px solid $color-border-subtle;
+  @media (max-width: 768px) { grid-template-columns: 1fr; }
+}
+
+.metaItem {
+  display: flex;
+  gap: $spacing-10;
+  align-items: flex-start;
+  color: $color-text;
+
+  > svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; color: $color-text-brand-heavy; }
+  > div { display: flex; flex-direction: column; gap: $spacing-4; }
+}
+
+.metaLabel { color: $color-text-subtle; font-weight: 600; }
+
+.highlights {
+  margin: 0;
+  padding-left: $spacing-20;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+  color: $color-text;
+  li::marker { color: $color-text-brand; }
+}
+
+// ---------- Modal tools ----------
+.modalTools { display: flex; flex-direction: column; gap: $spacing-12; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-6 $spacing-8;
+  color: $color-text-subtle;
+  > span:not(.dot) { margin-right: $spacing-8; }
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: $radius-4;
+  border: 1px solid $color-border;
+}
+
+.toc {
+  display: flex;
+  gap: $spacing-6;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.tocItem {
+  flex-shrink: 0;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  color: $color-text;
+  border-radius: $radius-full;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:hover { border-color: $color-surface-brand; }
+}
+
+.tocSub { color: $color-text-subtle; }
+.tocActive { background: $color-surface-brand; border-color: $color-surface-brand; color: $color-text-white; }
+
+.caveat {
+  margin-bottom: $spacing-20;
+  padding: $spacing-12 $spacing-16;
+  border-radius: $radius-12;
+  background: $color-surface-warning-subtle;
+  color: $color-text-warning;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+// ---------- Report ----------
+.report {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-12;
+  color: $color-text;
+}
+
+.heading { scroll-margin-top: 8px; color: $color-text; }
+.h1 { font-size: 24px; font-weight: 700; line-height: 32px; }
+.h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 30px;
+  margin-top: $spacing-32;
+  padding-top: $spacing-24;
+  border-top: 1px solid $color-border;
+  &:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+}
+.h3 { font-size: 18px; font-weight: 700; line-height: 26px; margin-top: $spacing-16; color: $color-text-brand-heavy; }
+.h4 { font-size: 16px; font-weight: 600; line-height: 24px; margin-top: $spacing-12; }
+
+.para { font-size: 15px; line-height: 24px; }
+
+.list {
+  margin: 0;
+  padding-left: $spacing-20;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.quote {
+  padding: $spacing-12 $spacing-16;
+  border-left: 3px solid $color-surface-brand;
+  background: $color-surface-brand-subtle;
+  border-radius: $radius-8;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.cite {
+  display: inline-block;
+  margin: 0 1px;
+  padding: 0 4px;
+  border-radius: $radius-4;
+  background: $color-surface-brand-subtle;
+  color: $color-text-brand-heavy;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  vertical-align: 1px;
+  &:hover { background: $color-surface-brand; color: $color-text-white; }
+}
+
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid $color-border;
+  border-radius: $radius-14;
+  // 템플릿이 스크롤바를 숨겨서, 넓은 표에서만 다시 보이게 해요
+  scrollbar-width: thin !important;
+  &::-webkit-scrollbar { display: block; height: 8px; }
+  &::-webkit-scrollbar-thumb { background: $color-border; border-radius: $radius-full; }
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  line-height: 19px;
+
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid $color-border-subtle;
+    border-right: 1px solid $color-border-subtle;
+    &:last-child { border-right: none; }
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  th {
+    position: sticky;
+    top: 0;
+    background: $color-surface-subtle;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  &.candidate {
+    th, td { min-width: 190px; }
+    th:first-child, td:first-child { min-width: 130px; }
+  }
+
+  th:first-child, .rowHead {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: $color-surface-subtle;
+    font-weight: 600;
+  }
+}
+
+.c_ok { background: $color-surface-success-subtle; }
+.c_indirect { background: $color-surface-warning-subtle; }
+.c_mixed { background: #FBF8EE; }
+.c_unknown { background: $color-surface-subtle; color: $color-text-subtle; }
+.c_fail { background: $color-surface-danger-subtle; }
+.c_none { background: $color-surface; }
+
+.verdictRow td { font-weight: 700; font-size: 14px; }
+.v_pass { background: $color-surface-success-subtle; color: $color-text-success; }
+.v_conditional { background: $color-surface-brand-subtle; color: $color-text-brand-heavy; }
+.v_hold { background: $color-surface-warning-subtle; color: $color-text-warning; }
+.v_fail { background: $color-surface-danger-subtle; color: $color-text-danger; }
+
+.sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-8;
+
+  li { display: flex; gap: $spacing-10; align-items: flex-start; }
+}
+
+.srcId {
+  flex-shrink: 0;
+  min-width: 44px;
+  padding: 2px 6px;
+  border-radius: $radius-4;
+  background: $color-surface-subtle;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.srcBody { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.srcLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-4;
+  font-size: 13px;
+  color: $color-text-brand-heavy;
+  word-break: break-all;
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+  svg { flex-shrink: 0; width: 12px; height: 12px; }
+}
+
+.srcNote { font-size: 13px; color: $color-text-subtle; line-height: 19px; }

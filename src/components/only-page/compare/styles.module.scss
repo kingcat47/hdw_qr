@@ -1,0 +1,563 @@
+// ---------- image ----------
+.imgBox {
+  position: relative;
+  width: 100%;
+  border-radius: $radius-12;
+  background: $color-white;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+
+  &.img_sm { height: 96px; }
+  &.img_md { height: 130px; }
+  &.img_lg { height: 180px; }
+}
+
+.illustTag {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  border-radius: $radius-full;
+  background: rgba(21, 21, 21, 0.6);
+  color: $color-text-white;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+// ---------- dots ----------
+.dots { display: flex; gap: 4px; }
+
+.vdot {
+  width: 22px;
+  height: 22px;
+  border-radius: $radius-full;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.vd_pass { background: $color-surface-success-subtle; color: $color-text-success; }
+.vd_conditional { background: $color-surface-brand-subtle; color: $color-text-brand-heavy; }
+.vd_hold { background: $color-surface-warning-subtle; color: $color-text-warning; }
+.vd_fail { background: $color-surface-danger-subtle; color: $color-text-danger; }
+.vd_none { background: $color-surface-subtle; color: $color-text; }
+.vd_absent { background: transparent; color: $color-border; }
+
+// ---------- tile ----------
+.tileGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: $spacing-12;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-6;
+  padding: $spacing-12;
+  border: 1px solid $color-border;
+  border-radius: $radius-16;
+  background: $color-surface-subtle;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  transition: all 0.2s ease-in-out;
+
+  &:hover { border-color: $color-surface-brand; }
+  &:active { transform: scale(0.98); }
+}
+
+.tileOn {
+  border-color: $color-surface-brand;
+  background: $color-surface-brand-subtle;
+  box-shadow: 0 0 0 2px rgba(69, 193, 255, 0.35);
+}
+
+.check {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  border-radius: $radius-full;
+  border: 1.5px solid $color-border;
+  background: $color-white;
+  display: grid;
+  place-items: center;
+  color: $color-text-white;
+  svg { width: 14px; height: 14px; }
+
+  .tileOn & { background: $color-surface-brand; border-color: $color-surface-brand; }
+}
+
+.maker { font-size: 12px; font-weight: 600; color: $color-text-subtle; }
+.name { font-size: 15px; font-weight: 700; color: $color-text; line-height: 20px; }
+
+// ---------- table ----------
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid $color-border;
+  border-radius: $radius-16;
+  scrollbar-width: thin !important;
+  &::-webkit-scrollbar { display: block; height: 8px; }
+  &::-webkit-scrollbar-thumb { background: $color-border; border-radius: $radius-full; }
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: $color-text;
+
+  th, td {
+    min-width: 240px;
+    padding: 12px;
+    vertical-align: top;
+    text-align: left;
+    border-bottom: 1px solid $color-border-subtle;
+    border-right: 1px solid $color-border-subtle;
+    &:last-child { border-right: none; }
+  }
+
+  thead th { background: $color-surface; }
+  tbody tr:last-child td { border-bottom: none; }
+}
+
+.corner, .rowHead {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  min-width: 120px !important;
+  width: 120px;
+  background: $color-surface-subtle !important;
+}
+
+.corner { font-weight: 700; vertical-align: bottom !important; }
+
+.rowHead {
+  span { display: block; }
+}
+
+.code {
+  display: inline-block !important;
+  padding: 2px 8px;
+  border-radius: $radius-8;
+  font-size: 12px;
+  font-weight: 800;
+  background: $color-surface;
+  &.must { background: $color-surface-danger-subtle; color: $color-text-danger; }
+  &.cmp { background: $color-surface-brand-subtle; color: $color-text-brand-heavy; }
+}
+
+.rowName { margin-top: 4px; font-weight: 600; }
+
+.groupStart td { border-top: 2px solid $color-border; }
+
+.colHead {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: $radius-full;
+  background: $color-surface-subtle;
+  color: $color-text-subtle;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  svg { width: 14px; height: 14px; }
+  &:hover { color: $color-text-danger; }
+}
+
+.verdictRow td { background: $color-surface; }
+
+.findings {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .table tbody tr:not(.verdictRow) & { margin-top: 0; }
+
+  li {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    padding: 5px 8px;
+    border-radius: $radius-8;
+    border-left: 3px solid $color-border;
+    background: $color-surface-subtle;
+  }
+}
+
+.mark { flex-shrink: 0; font-weight: 800; color: $color-text-brand-heavy; }
+.sub { color: $color-text-subtle; font-weight: 600; }
+.none { color: $color-border; font-size: 12px; }
+
+.cf_ok { background: $color-surface-success-subtle !important; border-left-color: $color-text-success !important; }
+.cf_indirect { background: $color-surface-warning-subtle !important; border-left-color: $color-text-warning !important; }
+.cf_mixed { background: #FBF8EE !important; border-left-color: #E0C36A !important; }
+.cf_unknown { color: $color-text-subtle; }
+.cf_fail { background: $color-surface-danger-subtle !important; border-left-color: $color-text-danger !important; }
+
+.vt_pass { background: $color-surface-success-subtle !important; border-left-color: $color-text-success !important; color: $color-text-success; font-weight: 600; }
+.vt_conditional { background: $color-surface-brand-subtle !important; border-left-color: $color-text-brand-heavy !important; color: $color-text-brand-heavy; font-weight: 600; }
+.vt_hold { background: $color-surface-warning-subtle !important; border-left-color: $color-text-warning !important; color: $color-text-warning; font-weight: 600; }
+.vt_fail { background: $color-surface-danger-subtle !important; border-left-color: $color-text-danger !important; color: $color-text-danger; font-weight: 600; }
+.vt_none { font-weight: 600; }
+
+// ---------- page ----------
+.tray {
+  position: sticky;
+  top: 74px;
+  z-index: 50;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-8;
+  padding: $spacing-12 $spacing-16;
+  border-radius: $radius-16;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid $color-border;
+  box-shadow: $shadow;
+}
+
+.trayLabel { font-size: 14px; font-weight: 700; color: $color-text; margin-right: $spacing-4; }
+
+.preset {
+  border: 1px solid $color-border;
+  background: $color-surface;
+  color: $color-text;
+  border-radius: $radius-full;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  &:hover { border-color: $color-surface-brand; color: $color-text-brand-heavy; }
+}
+
+.trayCount { margin-left: auto; font-size: 13px; color: $color-text-subtle; }
+
+.formHead { display: flex; align-items: baseline; gap: $spacing-8; }
+.formTitle { font-size: 18px; font-weight: 700; color: $color-text; }
+.formDesc { font-size: 13px; color: $color-text-subtle; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-12;
+  align-items: center;
+  font-size: 13px;
+  color: $color-text-subtle;
+  > span { display: inline-flex; align-items: center; gap: 6px; }
+}
+
+.empty {
+  width: 100%;
+  padding: $spacing-40;
+  text-align: center;
+  border: 1px dashed $color-border;
+  border-radius: $radius-16;
+  color: $color-text-subtle;
+}
+
+// ---------- shop layout ----------
+.shop {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: $spacing-24;
+  align-items: start;
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+.panel {
+  position: sticky;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-20;
+  padding: $spacing-20;
+  border: 1px solid $color-border;
+  border-radius: $radius-16;
+  background: $color-surface;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  @media (max-width: 900px) { position: static; max-height: none; }
+}
+
+.panelHead { display: flex; justify-content: space-between; align-items: center; }
+.panelTitle { font-size: 17px; font-weight: 700; color: $color-text; }
+
+.reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  color: $color-text-subtle;
+  font-size: 13px;
+  cursor: pointer;
+  svg { width: 14px; height: 14px; }
+  &:hover { color: $color-text-brand-heavy; }
+}
+
+.fgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: $spacing-16;
+  border-top: 1px solid $color-border-subtle;
+}
+
+.fgTitle { font-size: 14px; font-weight: 700; color: $color-text; }
+.fgHint { font-size: 12px; color: $color-text-subtle; line-height: 16px; }
+.fgOptions { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.optLabel { font-size: 14px; line-height: 18px; }
+.optCount { color: $color-text-subtle; font-size: 12px; }
+
+.listHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-8;
+  margin-bottom: $spacing-16;
+}
+
+.count { font-size: 15px; font-weight: 700; color: $color-text; margin-right: auto; }
+
+.sortBtn {
+  border: 1px solid $color-border;
+  background: $color-surface;
+  border-radius: $radius-full;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: $color-text-subtle;
+  cursor: pointer;
+}
+.sortOn { background: $color-text; border-color: $color-text; color: $color-text-white; }
+
+.activeChips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: $spacing-16; }
+.activeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  border-radius: $radius-full;
+  padding: 4px 10px;
+  background: $color-surface-brand-subtle;
+  color: $color-text-brand-heavy;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  svg { width: 12px; height: 12px; }
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: $spacing-16;
+}
+
+// ---------- model card ----------
+.mcard {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid $color-border;
+  border-radius: $radius-16;
+  background: $color-surface;
+  overflow: hidden;
+  transition: all 0.2s ease-in-out;
+  &:hover { border-color: $color-surface-brand; }
+}
+
+.mcardImg {
+  border: none;
+  padding: $spacing-12 $spacing-12 0;
+  background: $color-surface;
+  cursor: zoom-in;
+}
+
+.mcardBody { display: flex; flex-direction: column; gap: 8px; padding: $spacing-12 $spacing-16 $spacing-16; flex: 1; }
+.mcardTop { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+
+.reasons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 17px;
+
+  li {
+    display: flex;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: $radius-8;
+    border-left: 3px solid $color-border;
+    background: $color-surface-subtle;
+  }
+}
+
+.blockers { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.blockLabel { font-size: 12px; font-weight: 700; color: $color-text-subtle; margin-right: 2px; }
+.blocker {
+  padding: 2px 8px;
+  border-radius: $radius-full;
+  background: $color-surface-danger-subtle;
+  color: $color-text-danger;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mcardActions { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; }
+.actionMain, .actionSub {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 9px 10px;
+  border-radius: $radius-12;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid $color-border;
+  transition: all 0.2s ease-in-out;
+  svg { width: 14px; height: 14px; }
+  &:active { transform: scale(0.96); }
+}
+.actionMain { background: $color-surface-brand; border-color: $color-surface-brand; color: $color-text-white; }
+.actionSub { background: $color-surface; color: $color-text; }
+.actionOn { background: $color-surface-brand-subtle; border-color: $color-surface-brand; color: $color-text-brand-heavy; }
+
+// ---------- detail ----------
+.detail {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: $spacing-24;
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+.detailSide {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-12;
+  @media (max-width: 900px) { position: static; }
+}
+
+.detailMain { display: flex; flex-direction: column; gap: $spacing-32; min-width: 0; }
+.detailH { font-weight: 700; color: $color-text; }
+.subtle { color: $color-text-subtle; }
+
+.whyCard {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: $spacing-14 $spacing-16;
+  border: 1px solid $color-border;
+  border-radius: $radius-14;
+}
+
+.whyMark { font-size: 18px; font-weight: 800; color: $color-text-brand-heavy; }
+
+.whyList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 21px;
+  color: $color-text;
+  li { display: flex; flex-direction: column; gap: 2px; }
+}
+
+.whySec { font-size: 11px; font-weight: 700; color: $color-text-subtle; }
+
+.specGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-10;
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+.specRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: $spacing-12;
+  border-radius: $radius-12;
+  border: 1px solid $color-border-subtle;
+  font-size: 13px;
+  line-height: 19px;
+  color: $color-text;
+  .findings { margin-top: 0; }
+}
+
+.specHead { display: flex; align-items: center; gap: 6px; .rowName { margin-top: 0; } }
+
+// ---------- size compare ----------
+.tabs { display: flex; gap: 6px; }
+.sizeWrap { display: flex; flex-direction: column; gap: $spacing-12; width: 100%; }
+.sizePick { display: flex; flex-wrap: wrap; gap: 6px; }
+.sizeScenes {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: $spacing-12;
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+.scene, .sceneZoom {
+  border: 1px solid $color-border;
+  border-radius: $radius-14;
+  background: $color-surface-subtle;
+  padding: $spacing-12;
+  svg { width: 100%; height: auto; display: block; }
+}
+.sceneZoom { display: flex; flex-direction: column; gap: 6px; }
+.person { fill: #C9CED6; }
+.desk { fill: #D9C3A5; }
+.ground { stroke: $color-border; stroke-width: 6; }
+.devBox { fill: rgba(69, 193, 255, 0.35); stroke: $color-surface-brand; stroke-width: 6; vector-effect: non-scaling-stroke; }
+.sceneZoom .devBox { stroke-width: 1.5; }
+.callout { stroke: $color-surface-brand; stroke-width: 5; }
+.sceneLabel { font-size: 64px; font-weight: 700; fill: $color-text; }
+.sceneSub { font-size: 48px; fill: $color-text-subtle; }
+.zoomText { font-size: 12px; font-weight: 600; fill: $color-text-subtle; }
+.ruler { stroke: $color-text; stroke-width: 3; }
+.sizeNote { margin: 0; font-size: 12px; line-height: 18px; color: $color-text-subtle; }
