@@ -41,6 +41,7 @@ export const sources: Source[] = [
   { id: "S19", title: "Mitsubishi HiTec 감열지 등급표 2025-05 (P5047 보존 12년)", url: "https://www.mitsubishi-paper.com/fileadmin/user_upload/downloads/Thermoscript/thermoscript_grade_overview_5_2025.pdf" },
   { id: "S20", title: "국립전파연구원 적합성평가: SRP-350plusV, 파생모델 SRP-352plusV", url: "https://www.rra.go.kr/ko/license/A_b_popup.do?app_no=202217210000222133" },
   { id: "S21", title: "국립전파연구원 적합성평가: SRP-380II, 파생모델 SRP-382plus", url: "https://www.rra.go.kr/ko/license/A_b_popup.do?app_no=202317210000118279" },
+  { id: "S22", title: "BarCodeSite: SRP-352plusVK/BEG (USB+이더넷)", url: "https://www.barcodesite.eu/bixolon-srp-350plusv-srp-352plusvk-beg.html" },
 ];
 
 export interface Cell {
@@ -244,16 +245,25 @@ export const rows: Row[] = [
 
 // 깔때기: 탈락 판정 문장에 나온 기준을 이 순서로 봐요. 여러 기준에 걸린 모델은 앞 단계에서 한 번만 세요.
 export const funnelOrder = [
-  { code: "M5", label: "무선이 기본으로 들어 있음" },
-  { code: "M1", label: "해상도 180dpi" },
+  { code: "M5", label: "Wi-Fi·블루투스가 기본으로 들어 있음" },
+  { code: "M1", label: "해상도 180dpi이거나 확인 안 됨" },
   { code: "M3", label: "용지 부족 센서가 없거나 확인 안 됨" },
-  { code: "M8", label: "KC 인증을 못 찾음" },
+  { code: "M8", label: "KC 등록이 없거나 확인 안 됨" },
 ];
 
+// 재조사(recheck.ts)로 조사 문서의 탈락 사유가 바뀐 모델.
+// cleared: 확인돼서 더는 탈락 사유가 아닌 기준 / added: 새로 걸린 기준
+// 국내 판매 여부는 필수 기준이 아니라서 탈락 사유로 쓰지 않아요.
+export const funnelRecheck: Record<string, { cleared?: string[]; added?: string[] }> = {
+  "srp-352plusv": { cleared: ["M3", "M8"] },
+  "srp-382plus": { cleared: ["M8"] },
+  vkp80iii: { cleared: ["M1"] },
+  "tm-t20iv": { added: ["M8"] },
+};
+
 export const funnelLast = {
-  label: "국내 판매 확인 안 됨",
-  ids: ["tm-t20iv"],
-  note: "한국엡손 POS 라인업에 없다고 조사 ②가 확인했어요.",
+  label: "필수 기준은 통과. 같은 빅솔론 단독형은 확인된 가격이 가장 낮은 SRP-352V로 대표 비교",
+  ids: ["srp-352plusv", "srp-382plus"],
 };
 
 export const decisions: { q: string; why: string }[] = [

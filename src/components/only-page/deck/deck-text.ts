@@ -21,21 +21,21 @@ export const finalText: FinalItem[] = [
   {
     id: "bk3-31",
     tag: "내장형",
-    specs: [["속도", "250mm/s"], ["최대 롤", "150mm"], ["무선", "없음"], ["가격", "228,000원"]],
+    specs: [["속도", "250mm/s"], ["최대 롤", "150mm"], ["무선", "없음"], ["국내가", "228,000원"], ["해외가", "-"]],
     pros: "롤 지름 최대, 무선 옵션 없음",
     cons: "함체·전원 별도, KC 명의가 판매사",
   },
   {
     id: "srp-352v",
     tag: "단독형",
-    specs: [["속도", "270mm/s"], ["최대 롤", "83mm"], ["무선", "없음"], ["가격", "€164.02 (약 236,000원)"]],
+    specs: [["속도", "270mm/s"], ["최대 롤", "83mm"], ["무선", "없음"], ["국내가", "미확인"], ["해외가", "약 236,000원"]],
     pros: "빅솔론 명의 KC, 함체 불필요",
-    cons: "국내 판매처 없음, 해외 가격만 확인",
+    cons: "국내 견적 필요 (해외가 €164.02는 참고용)",
   },
   {
     id: "tm-m30iii",
     tag: "단독형",
-    specs: [["속도", "300mm/s"], ["최대 롤", "83mm"], ["무선", "NFC 탑재"], ["가격", "352,000원"]],
+    specs: [["속도", "300mm/s"], ["최대 롤", "83mm"], ["무선", "NFC 탑재"], ["국내가", "352,000원"], ["해외가", "-"]],
     pros: "이더넷 기본 탑재, iOS SDK 제공",
     cons: "NFC(약 10mm) 허용 여부 결정 필요",
   },
@@ -60,22 +60,23 @@ export interface CaseInfo {
 }
 
 export const caseIpad: CaseInfo = {
-  title: "경우 1. iPad 고정: 이더넷 기본 탑재 TM-m30III가 가격 유리",
+  title: "경우 1. iPad 고정: 국내가 확인 모델 중 TM-m30III 유리",
   rows: [
     { name: "TM-m30III", how: "유선 랜 또는 USB 직결", price: "352,000원 (추가금 없음)", cond: "NFC 허용 필요, USB용 PPID 발급 여부 엡손 확인", best: true },
     { name: "BK3-31", how: "이더넷 옵션 + 유선 랜", price: "해외 약 30~67만 원대", cond: "국내 견적, iOS SDK 지원 여부 빅솔론 확인" },
-    { name: "SRP-352V", how: "이더넷 모델 + 유선 랜", price: "견적 필요", cond: "참고: SRP-350V 이더넷 추가금 133,000원" },
+    { name: "SRP-352V", how: "이더넷 모델 + 유선 랜", price: "국내가·해외가 미확인", cond: "참고: SRP-350V 이더넷 추가금 133,000원" },
+    { name: "SRP-352plusV (예비)", how: "이더넷 기본 탑재 + 유선 랜", price: "해외 약 285,000원", cond: "무선 없는 기본형, 국내 견적 필요. 해외 판매처 품절" },
   ],
   pros: ["단말 구매비 없음", "보유 기기와 잠금 설정 유지"],
-  cons: ["빅솔론 가격 장점 대부분 소멸", "랜 사용 시 취약점 대응, USB 사용 시 승인 2~3주"],
-  source: "코스모스몰, koncept-l.pl(BK3-31ZC), 아이포스몰(SRP-350V), 엡손 iOS 앱 승인 절차",
+  cons: ["빅솔론 이더넷형은 국내가 미확인, 견적 필요", "랜 사용 시 취약점 대응, USB 사용 시 승인 2~3주"],
+  source: "코스모스몰, koncept-l.pl(BK3-31ZC), 아이포스몰(SRP-350V), 엡손 iOS 앱 승인 절차, BarCodeSite(€198.05, VAT 포함)",
 };
 
 export const caseAndroid: CaseInfo = {
   title: "경우 2. Android 전환: BK3-31 기본형 228,000원, USB 직결",
   rows: [
     { name: "BK3-31", how: "기본형 USB 직결", price: "228,000원", cond: "함체·전원 별도 준비", best: true },
-    { name: "SRP-352V", how: "기본형 USB 직결", price: "약 236,000원 (해외)", cond: "국내 구매 경로 확인" },
+    { name: "SRP-352V", how: "기본형 USB 직결", price: "국내가 미확인 (해외 약 236,000원)", cond: "국내 견적 필요, 해외가는 참고용" },
     { name: "TM-m30III", how: "USB 직결", price: "352,000원", cond: "NFC 허용 필요" },
   ],
   pros: ["이더넷 추가금과 Apple 승인 불필요", "USB만 사용해 랜 포트 취약점 회피"],
@@ -86,15 +87,15 @@ export const caseAndroid: CaseInfo = {
 export const priceRows: { name: string; ipad: string; android: string; diff: string; best?: "ipad" | "android" }[] = [
   { name: "TM-m30III", ipad: "352,000원", android: "720,500원", diff: "동일 (352,000원)", best: "ipad" },
   { name: "BK3-31", ipad: "해외 약 30~67만 원대", android: "596,500원", diff: "Android가 약 7만~44만 원 저렴", best: "android" },
-  { name: "SRP-352V", ipad: "견적 필요 (이더넷 모델)", android: "약 604,500원", diff: "견적 후 비교" },
+  { name: "SRP-352V", ipad: "미확인 (견적 필요)", android: "약 604,500원 (해외가 기준)", diff: "견적 후 비교" },
 ];
 
 export const funnelText: Record<string, string> = {
-  M5: "무선 기본 탑재",
-  M1: "해상도 180dpi",
+  M5: "Wi-Fi·Bluetooth 기본 탑재",
+  M1: "해상도 180dpi·미확인",
   M3: "용지 부족 센서 없음·미확인",
-  M8: "KC 미확인",
-  last: "국내 판매 미확인",
+  M8: "KC 등록 없음·미확인",
+  last: "필수 기준 충족, 빅솔론 단독형은 확인 가격 최저인 SRP-352V로 대표 비교",
 };
 
 // 공식 출처로 확정한 값 (출처 id는 brief.ts sources)
@@ -124,7 +125,7 @@ export const decisionText: { q: string; why: string }[] = [
 
 export const nextText = [
   "엡손 확인: TM-m30III USB용 PPID 발급, NFC 비활성화 가능 여부",
-  "빅솔론 확인: 이더넷 모델 국내 견적, BK3-31 iOS SDK 지원 여부",
+  "빅솔론 확인: SRP-352V·352plusV와 이더넷 모델 국내 견적, BK3-31 iOS SDK 지원 여부",
   "실물 대여 후 QR 영수증 출력 시간 측정 (목표 1매 2초 이내)",
   "일일 투표자 수 기준 롤 교체 필요 여부 산정",
   "최종 1개 확정 및 조달 경로 확인",

@@ -19,7 +19,7 @@ export default function Brief() {
           <span className={s.verdictEyebrow}>기표소용 QR 영수증 프린터 조사 · 결론</span>
           <h1 className={s.verdictTitle}>내장형은 BK3-31, 단독형은 SRP-352V를 추천해요</h1>
           <p className={s.verdictDesc}>
-            모델 {evidences.length}개를 필수 기준 8개로 걸렀더니 3개가 남았어요. 핵심 값은 국립전파연구원과 제조사 공식
+            모델 {evidences.length}개를 필수 기준 8개로 거르고, 남은 모델 중 3개를 골라 비교했어요. 핵심 값은 국립전파연구원과 제조사 공식
             페이지에서 다시 확인했어요({CHECKED_AT}). 확인하다가 엡손 TM-m30III에 NFC가 달린 걸 찾아서, 단독형은
             SRP-352V를 앞에 두고 TM-m30III는 대안으로 남겼어요. 형태(내장형/단독형)만 정해주시면 바로 실물 테스트로 넘어갈 수
             있어요.

@@ -89,7 +89,7 @@ const conflicts: { title: string; body: string; verdict: string }[] = [
   {
     title: "SRP-352V KC",
     body: "②번이 RRA에서 R-R-BIK-SRP-350V를 찾았는데, 여기에 SRP-352V가 파생모델로 같이 등록돼 있어요. 나머지는 KC를 못 찾았다고 했어요.",
-    verdict: "반면 352plusV(①번과 ③번 추천)의 KC 번호는 아무도 못 찾았어요.",
+    verdict: "352plusV(①번과 ③번 추천)의 KC도 재조사에서 찾았어요(SRP-350plusV의 파생모델).",
   },
   {
     title: "BK3-31 최대 롤 지름",

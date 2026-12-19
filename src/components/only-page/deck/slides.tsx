@@ -145,7 +145,7 @@ export const slides: Slide[] = [
   },
   {
     section: "후보 압축",
-    title: `Claude 종합 결과, 후보 ${funnel.total}개 중 3개 잔존`,
+    title: `Claude 종합 결과, 모델 ${funnel.total}개 중 ${funnel.steps.at(-2)!.remain}개가 필수 기준 충족, 3개 최종 비교`,
     body: (
       <div className={s.funnel}>
         <div className={s.fRow}>
@@ -170,11 +170,11 @@ export const slides: Slide[] = [
         ))}
       </div>
     ),
-    source: "조사 결과 ①~⑤ 탈락 사유 기준. SRP-352plusV·SRP-382plus는 이후 KC 등록 확인, 후보 복귀 여부 미정",
+    source: "조사 결과 ①~⑤ 및 공식 출처 확인. 국내 판매 여부는 탈락 기준 아님. TM-m30III는 NFC 허용 여부 결정 전까지 유지",
   },
   {
     section: "최종 후보",
-    title: "최종 후보 3개: 내장형 1개, 단독형 2개",
+    title: "최종 후보 3개: 내장형 1개, 단독형 2개. SRP-352V는 국내가 미확인",
     body: (
       <div className={s.threeCol}>
         {finalText.map((f) => (
@@ -233,7 +233,7 @@ export const slides: Slide[] = [
   })),
   {
     section: "단말별 비교",
-    title: "기표소 1곳 초기 비용은 iPad 고정이 유리. 최저 352,000원 대 596,500원",
+    title: "기표소 1곳 초기 비용은 iPad 고정이 유리. 국내가 기준 352,000원 대 596,500원",
     body: (
       <>
         <table className={`${s.table} ${s.tableLg}`}>
@@ -259,7 +259,7 @@ export const slides: Slide[] = [
         <div className={s.note}>
           <Bullets
             items={[
-              "초록 칸은 경우별 확정 가격 중 최저. iPad는 보유 기기 사용 전제",
+              "초록 칸은 국내가 확인 모델 중 최저. iPad는 보유 기기 사용 전제",
               "태블릿은 갤럭시 탭 A9+ 출시가 368,500원 적용. 현재가와 다를 수 있어 견적 필요",
               "iPad USB 직결 시 Apple Developer Program 연 $99 별도 (개발사 계정당, 대수 무관)",
               "제외 항목: BK3-31 함체, iPad용 이더넷 어댑터, 거치대, 용지, 예비기",
