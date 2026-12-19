@@ -1,30 +1,93 @@
 // 슬라이드 전용 문구. 보고서 개조식(결론 먼저, 한 줄 한 내용, 명사형·~함/~임 종결, 숫자 앞세우기)으로 통일.
 
-export const pickText: Record<string, { pros: string[]; cons: string[] }> = {
-  "bk3-31": {
-    pros: [
-      "조사 5건 전원 후보 선정, 필수 기준 8개 전 항목 충족",
-      "무선 옵션 부재 (USB·시리얼 유선 연결)",
-      "최대 롤 지름 150mm, 후보 중 최대",
-      "국내 최저가 228,000원",
-    ],
-    cons: [
-      "KC 명의가 빅솔론 아닌 판매사(더블에이치솔루션), 구매 경로 일치 여부 확인 필요",
-      "모듈형 제품, 함체·전원·베젤 별도 준비 필요",
-    ],
+export const aiTools = ["Claude", "GPT", "Gemini", "Pikle", "Muse"];
+
+export const methodText: { t: string; items: string[] }[] = [
+  { t: "조건 설정", items: ["필수 기준 8개 (미충족 시 탈락)", "비교 기준 8개", "단독형·내장형·일체형 조사"] },
+  { t: "AI 5개 조사", items: ["Claude, GPT, Gemini, Pikle, Muse", "같은 기준표로 각자 조사", "모델 29개 수집"] },
+  { t: "Claude 종합", items: ["결과 5건 교차 비교", "일치·불일치 항목 구분", "탈락 사유별 후보 압축"] },
+  { t: "공식 출처 확인", items: ["KC: 국립전파연구원 조회", "사양: 제조사 매뉴얼", "가격: 판매처 페이지"] },
+];
+
+export interface FinalItem {
+  id: string;
+  tag: string;
+  specs: [string, string][];
+  pros: string;
+  cons: string;
+}
+
+export const finalText: FinalItem[] = [
+  {
+    id: "bk3-31",
+    tag: "내장형",
+    specs: [["속도", "250mm/s"], ["최대 롤", "150mm"], ["무선", "없음"], ["가격", "228,000원"]],
+    pros: "롤 지름 최대, 무선 옵션 없음",
+    cons: "함체·전원 별도, KC 명의가 판매사",
   },
-  "srp-352v": {
-    pros: [],
-    cons: [
-      "국내 판매처 없음 (다나와·쿠팡·컴퓨존 등 검색 시 SRP-350V만 유통). 해외 판매가 €164.02, 수입 또는 빅솔론 직접 문의 필요",
-      "국내 유통 SRP-350V(187,000원)는 180dpi로 M1 미달, 모델명 끝자리 352 확인 필요",
-    ],
+  {
+    id: "srp-352v",
+    tag: "단독형",
+    specs: [["속도", "270mm/s"], ["최대 롤", "83mm"], ["무선", "없음"], ["가격", "€164.02 (약 236,000원)"]],
+    pros: "빅솔론 명의 KC, 함체 불필요",
+    cons: "국내 판매처 없음, 해외 가격만 확인",
   },
-  "tm-m30iii": {
-    pros: [],
-    cons: ["공식 사양 'NFC: Yes', 무선 기준(M5) 해당 여부 판단 필요", "USB 동글 장착 시 Wi-Fi 활성, 동글 장착 차단 관리 필요"],
+  {
+    id: "tm-m30iii",
+    tag: "단독형",
+    specs: [["속도", "300mm/s"], ["최대 롤", "83mm"], ["무선", "NFC 탑재"], ["가격", "352,000원"]],
+    pros: "이더넷 기본 탑재, iOS SDK 제공",
+    cons: "NFC(약 10mm) 허용 여부 결정 필요",
   },
+];
+
+// 두 경우에서 달라지는 것
+export const caseRows: { k: string; ipad: string; android: string }[] = [
+  { k: "USB 직결", ipad: "MFi 칩 탑재 프린터 + 네이티브 앱만 가능", android: "일반 USB 프린터 바로 연결" },
+  { k: "웹 연결", ipad: "Safari WebUSB 미지원, USB 불가", android: "Chrome WebUSB 사용 가능" },
+  { k: "유선 랜", ipad: "이더넷 모델 + USB-C 어댑터", android: "가능 (USB 사용 시 불필요)" },
+  { k: "승인 절차", ipad: "USB 직결 시 PPID 발급·심사 2~3주, 연 $99", android: "없음" },
+  { k: "보안", ipad: "랜 사용 시 CVE-2026-23767 대응 필요", android: "USB만 사용, 랜 포트 취약점 회피" },
+  { k: "추가 구매", ipad: "없음 (보유 iPad 사용)", android: "태블릿 또는 미니PC, 잠금(MDM) 재설정" },
+];
+
+export interface CaseInfo {
+  title: string;
+  rows: { name: string; how: string; price: string; cond: string; best?: boolean }[];
+  pros: string[];
+  cons: string[];
+  source: string;
+}
+
+export const caseIpad: CaseInfo = {
+  title: "경우 1. iPad 고정: 이더넷 기본 탑재 TM-m30III가 가격 유리",
+  rows: [
+    { name: "TM-m30III", how: "유선 랜 또는 USB 직결", price: "352,000원 (추가금 없음)", cond: "NFC 허용 필요, USB용 PPID 발급 여부 엡손 확인", best: true },
+    { name: "BK3-31", how: "이더넷 옵션 + 유선 랜", price: "해외 약 30~67만 원대", cond: "국내 견적, iOS SDK 지원 여부 빅솔론 확인" },
+    { name: "SRP-352V", how: "이더넷 모델 + 유선 랜", price: "견적 필요", cond: "참고: SRP-350V 이더넷 추가금 133,000원" },
+  ],
+  pros: ["단말 구매비 없음", "보유 기기와 잠금 설정 유지"],
+  cons: ["빅솔론 가격 장점 대부분 소멸", "랜 사용 시 취약점 대응, USB 사용 시 승인 2~3주"],
+  source: "코스모스몰, koncept-l.pl(BK3-31ZC), 아이포스몰(SRP-350V), 엡손 iOS 앱 승인 절차",
 };
+
+export const caseAndroid: CaseInfo = {
+  title: "경우 2. Android 전환: BK3-31 기본형 228,000원, USB 직결",
+  rows: [
+    { name: "BK3-31", how: "기본형 USB 직결", price: "228,000원", cond: "함체·전원 별도 준비", best: true },
+    { name: "SRP-352V", how: "기본형 USB 직결", price: "약 236,000원 (해외)", cond: "국내 구매 경로 확인" },
+    { name: "TM-m30III", how: "USB 직결", price: "352,000원", cond: "NFC 허용 필요" },
+  ],
+  pros: ["이더넷 추가금과 Apple 승인 불필요", "USB만 사용해 랜 포트 취약점 회피"],
+  cons: ["단말 구매비 추가 (태블릿 참고가 368,500원)", "키오스크 잠금(MDM) 재설정"],
+  source: "에누리, Industry-Electronics(€164.02 환산), 코스모스몰, 디지털데일리(갤럭시 탭 A9+ 출시가)",
+};
+
+export const priceRows: { name: string; ipad: string; android: string; diff: string; best?: "ipad" | "android" }[] = [
+  { name: "TM-m30III", ipad: "352,000원", android: "720,500원", diff: "동일 (352,000원)", best: "ipad" },
+  { name: "BK3-31", ipad: "해외 약 30~67만 원대", android: "596,500원", diff: "Android가 약 7만~44만 원 저렴", best: "android" },
+  { name: "SRP-352V", ipad: "견적 필요 (이더넷 모델)", android: "약 604,500원", diff: "견적 후 비교" },
+];
 
 export const funnelText: Record<string, string> = {
   M5: "무선 기본 탑재",
@@ -52,14 +115,16 @@ export const confirmedText: { item: string; value: string; src: string }[] = [
 ];
 
 export const decisionText: { q: string; why: string }[] = [
-  { q: "형태 결정: 내장형(B) / 단독형(A)", why: "내장형 선택 시 함체 별도 제작 필요" },
+  { q: "단말 방향: iPad 고정 / Android 전환", why: "추천 모델과 비용 구조 결정" },
+  { q: "형태: 내장형 / 단독형", why: "내장형 선택 시 함체 별도 제작 필요" },
   { q: "영수증 보존 기간", why: "후보 3개 모두 보존 12년 등급 용지(P5047) 권장 목록에 포함" },
   { q: "투표소별 일일 투표자 수 기준", why: "단독형 롤 지름 83mm 충분 여부 판단 근거" },
-  { q: "NFC 등 근접 무선의 탈락 기준 포함 여부", why: "TM-m30III 대안 유지 여부 결정" },
+  { q: "NFC(근거리 무선) 허용 여부", why: "불허 시 TM-m30III 제외" },
 ];
 
 export const nextText = [
-  "제조사 확인: SRP-352V 국내 판매가, TM-m30III 모델 구분·NFC",
+  "엡손 확인: TM-m30III USB용 PPID 발급, NFC 비활성화 가능 여부",
+  "빅솔론 확인: 이더넷 모델 국내 견적, BK3-31 iOS SDK 지원 여부",
   "실물 대여 후 QR 영수증 출력 시간 측정 (목표 1매 2초 이내)",
   "일일 투표자 수 기준 롤 교체 필요 여부 산정",
   "최종 1개 확정 및 조달 경로 확인",

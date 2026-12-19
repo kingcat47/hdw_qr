@@ -1,12 +1,8 @@
 import type { ReactNode } from "react";
 
-import { candidates, rows } from "@/data/brief";
 import { models } from "@/data/models";
+import { caseRows, type FinalItem } from "./deck-text";
 import s from "./styles.module.scss";
-
-const cand = (id: string) => candidates.find((c) => c.id === id)!;
-const cell = (code: string, id: string) => rows.find((r) => r.code === code)!.cells[id];
-const img = (id: string) => models.find((m) => m.id === id)?.image;
 
 export function Bullets({ items }: { items: ReactNode[] }) {
   return (
@@ -18,30 +14,52 @@ export function Bullets({ items }: { items: ReactNode[] }) {
   );
 }
 
-export function Pick({ id }: { id: string }) {
-  const c = cand(id);
+export function FinalCard({ id, tag, specs, pros, cons }: FinalItem) {
+  const m = models.find((x) => x.id === id)!;
   return (
-    <div className={s.pick}>
-      <div className={s.pickImg}>{img(id) && <img src={img(id)} alt={c.name} />}</div>
-      <div className={s.pickBody}>
-        <span className={s.pickRank}>{c.rank}</span>
-        <strong className={s.pickName}>
-          {c.maker} {c.name}
-        </strong>
-        <div className={s.specs}>
-          {["M1", "M6", "M5", "M7", "M8", "C5"].map((code) => {
-            const r = rows.find((x) => x.code === code)!;
-            const v = cell(code, id);
-            return (
-              <div key={code} className={v.level === "warn" ? s.specWarn : v.level === "unknown" ? s.specBad : ""}>
-                <span>{r.label}</span>
-                <b>{v.value}</b>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+    <div className={s.final}>
+      <div className={s.pickImg}>{m.image && <img src={m.image} alt={m.name} />}</div>
+      <span className={s.pickRank}>{tag}</span>
+      <strong className={s.pickName}>
+        {m.maker} {m.name}
+      </strong>
+      <dl>
+        {specs.map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>
+        <b className={s.ok}>장점</b> {pros}
+      </p>
+      <p>
+        <b className={s.warnTxt}>확인</b> {cons}
+      </p>
     </div>
   );
 }
 
+export function CaseTable({ rows }: { rows: typeof caseRows }) {
+  return (
+    <table className={`${s.table} ${s.tableLg}`}>
+      <thead>
+        <tr>
+          <th />
+          <th>경우 1. iPad 고정</th>
+          <th>경우 2. Android 전환</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.k}>
+            <th>{r.k}</th>
+            <td>{r.ipad}</td>
+            <td>{r.android}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}

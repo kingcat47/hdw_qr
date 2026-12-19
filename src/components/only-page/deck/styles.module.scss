@@ -170,11 +170,7 @@ $navy: #13294B;
 .twoCol { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
 .twoEven { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
 .colHead { display: block; margin-bottom: 12px; font-size: 16px; font-weight: 800; color: $color-text-brand-heavy; }
-.chipBox { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
-.chipX { padding: 6px 12px; border-radius: 999px; background: #FDECEC; color: #B42318; font-size: 15px; font-weight: 600; text-decoration: line-through; }
-
 // pick card
-.pick { display: grid; grid-template-columns: 170px 1fr; gap: 20px; }
 .pickImg {
   height: 170px;
   border-radius: 10px;
@@ -183,21 +179,8 @@ $navy: #13294B;
   place-items: center;
   img { max-width: 90%; max-height: 90%; object-fit: contain; }
 }
-.pickBody { display: flex; flex-direction: column; gap: 4px; }
 .pickRank { font-size: 14px; font-weight: 800; color: $color-text-brand-heavy; }
 .pickName { font-size: 24px; color: $navy; }
-.specs {
-  margin-top: 6px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px 14px;
-  font-size: 14px;
-  line-height: 20px;
-  div { display: flex; flex-direction: column; }
-  span { color: #6B7280; font-size: 12px; }
-}
-.specWarn b { color: #B54708; }
-.specBad b { color: #B42318; }
 .caution {
   margin-top: 18px;
   padding: 14px 18px;
@@ -221,6 +204,7 @@ $navy: #13294B;
   i { font-style: normal; font-size: 13px; }
 }
 .tableSm { font-size: 14px; line-height: 20px; th, td { padding: 6px 10px; } tbody th { width: auto; } }
+.tableLg { font-size: 19px; line-height: 28px; th, td { padding: 14px 12px; } thead th { font-size: 19px; } }
 .t_verified i { color: #12A150; }
 .t_report i { color: #9CA3AF; }
 .t_warn { background: #FFF8EB; i { color: #B54708; } }
@@ -253,4 +237,60 @@ $navy: #13294B;
   line-height: 20px;
   b { color: $color-text-brand-heavy; margin-right: 6px; }
   small { display: block; font-size: 11px; line-height: 15px; color: #9CA3AF; word-break: break-all; max-height: 30px; overflow: hidden; }
+}
+
+// 최종본 추가
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  > div { padding: 30px 24px; border-radius: 12px; background: #F1F6FD; min-height: 400px; }
+  span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: $navy; color: #fff; font-weight: 800; }
+  b { display: block; margin: 20px 0 18px; font-size: 25px; color: $navy; }
+  .bullets { padding-left: 18px; font-size: 19px; line-height: 29px; word-break: keep-all; }
+}
+.aiRow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+  b { padding: 14px 0; border-radius: 10px; background: $navy; color: #fff; font-size: 21px; text-align: center; }
+}
+.threeCol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.final {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  .pickImg { height: 150px; margin-bottom: 12px; background: #fff; img { max-height: 140px; } }
+  dl { margin: 10px 0; font-size: 16px; line-height: 24px; }
+  dl div { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #E5E7EB; }
+  dt { color: #6B7280; }
+  dd { margin: 0; font-weight: 700; }
+  p { margin: 4px 0 0; font-size: 16px; line-height: 23px; }
+}
+.best { background: #F1F6FD; }
+.bestCell { background: #E8F6EE; font-weight: 700; }
+.gapTop { margin-top: 22px; }
+.plus {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #E8F6EE;
+  font-size: 16px;
+  line-height: 24px;
+  > b { display: block; margin-bottom: 6px; color: #12A150; }
+  .bullets { gap: 6px; }
+}
+.verdict {
+  padding: 32px 32px;
+  min-height: 360px;
+  font-size: 20px;
+  line-height: 30px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  &:first-child { background: #F1F6FD; box-shadow: inset 0 0 0 2px $navy; }
+  span { font-size: 16px; font-weight: 800; color: $color-text-brand-heavy; }
+  strong { display: block; margin: 6px 0 20px; font-size: 27px; line-height: 36px; color: $navy; }
 }
