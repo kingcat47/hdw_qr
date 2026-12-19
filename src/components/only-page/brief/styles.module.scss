@@ -35,9 +35,7 @@
   background: $color-surface-brand-subtle;
   @media (max-width: 900px) { grid-template-columns: 1fr; }
 }
-.verdictEyebrow { font-size: 13px; font-weight: 700; color: $color-text-brand-heavy; }
 .verdictTitle { margin: 6px 0 10px; font-size: 32px; line-height: 42px; font-weight: 800; color: $color-text; @media (max-width: 768px) { font-size: 25px; line-height: 33px; } }
-.verdictDesc { margin: 0; font-size: 16px; line-height: 26px; color: $color-text; max-width: 720px; }
 .stats { display: flex; gap: $spacing-12; }
 .stat {
   min-width: 96px;

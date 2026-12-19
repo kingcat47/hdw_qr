@@ -27,78 +27,6 @@
   font-weight: 600;
 }
 
-// ---------- dots ----------
-.dots { display: flex; gap: 4px; }
-
-.vdot {
-  width: 22px;
-  height: 22px;
-  border-radius: $radius-full;
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.vd_pass { background: $color-surface-success-subtle; color: $color-text-success; }
-.vd_conditional { background: $color-surface-brand-subtle; color: $color-text-brand-heavy; }
-.vd_hold { background: $color-surface-warning-subtle; color: $color-text-warning; }
-.vd_fail { background: $color-surface-danger-subtle; color: $color-text-danger; }
-.vd_none { background: $color-surface-subtle; color: $color-text; }
-.vd_absent { background: transparent; color: $color-border; }
-
-// ---------- tile ----------
-.tileGrid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-  gap: $spacing-12;
-}
-
-.tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: $spacing-6;
-  padding: $spacing-12;
-  border: 1px solid $color-border;
-  border-radius: $radius-16;
-  background: $color-surface-subtle;
-  cursor: pointer;
-  text-align: left;
-  font: inherit;
-  transition: all 0.2s ease-in-out;
-
-  &:hover { border-color: $color-surface-brand; }
-  &:active { transform: scale(0.98); }
-}
-
-.tileOn {
-  border-color: $color-surface-brand;
-  background: $color-surface-brand-subtle;
-  box-shadow: 0 0 0 2px rgba(69, 193, 255, 0.35);
-}
-
-.check {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  z-index: 1;
-  width: 22px;
-  height: 22px;
-  border-radius: $radius-full;
-  border: 1.5px solid $color-border;
-  background: $color-white;
-  display: grid;
-  place-items: center;
-  color: $color-text-white;
-  svg { width: 14px; height: 14px; }
-
-  .tileOn & { background: $color-surface-brand; border-color: $color-surface-brand; }
-}
-
 .maker { font-size: 12px; font-weight: 600; color: $color-text-subtle; }
 .name { font-size: 15px; font-weight: 700; color: $color-text; line-height: 20px; }
 
@@ -363,6 +291,22 @@
 }
 .sortOn { background: $color-text; border-color: $color-text; color: $color-text-white; }
 
+.jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: $radius-full;
+  background: $color-surface-brand-subtle;
+  color: $color-text-brand-heavy;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  svg { width: 14px; height: 14px; }
+}
+.anchor { scroll-margin-top: 90px; }
+
 .activeChips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: $spacing-16; }
 .activeChip {
   display: inline-flex;
@@ -397,67 +341,44 @@
   &:hover { border-color: $color-surface-brand; }
 }
 
-.mcardImg {
-  border: none;
-  padding: $spacing-12 $spacing-12 0;
-  background: $color-surface;
-  cursor: zoom-in;
-}
+.mcardFinal { border: 2px solid $color-text-success; }
 
-.mcardBody { display: flex; flex-direction: column; gap: 8px; padding: $spacing-12 $spacing-16 $spacing-16; flex: 1; }
-.mcardTop { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-
-.reasons {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.mcardMain {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
-  line-height: 17px;
-
-  li {
-    display: flex;
-    gap: 6px;
-    padding: 4px 8px;
-    border-radius: $radius-8;
-    border-left: 3px solid $color-border;
-    background: $color-surface-subtle;
-  }
-}
-
-.blockers { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-.blockLabel { font-size: 12px; font-weight: 700; color: $color-text-subtle; margin-right: 2px; }
-.blocker {
-  padding: 2px 8px;
-  border-radius: $radius-full;
-  background: $color-surface-danger-subtle;
-  color: $color-text-danger;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.mcardActions { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; }
-.actionMain, .actionSub {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 9px 10px;
-  border-radius: $radius-12;
-  font-size: 13px;
-  font-weight: 600;
+  gap: 8px;
+  padding: $spacing-12 $spacing-16;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
-  border: 1px solid $color-border;
-  transition: all 0.2s ease-in-out;
-  svg { width: 14px; height: 14px; }
-  &:active { transform: scale(0.96); }
+  .name { display: flex; align-items: center; gap: 2px; font-size: 17px; line-height: 23px; svg { width: 16px; height: 16px; color: $color-text-subtle; } }
 }
-.actionMain { background: $color-surface-brand; border-color: $color-surface-brand; color: $color-text-white; }
-.actionSub { background: $color-surface; color: $color-text; }
-.actionOn { background: $color-surface-brand-subtle; border-color: $color-surface-brand; color: $color-text-brand-heavy; }
+
+.mcardWhy { font-size: 13px; line-height: 19px; color: $color-text-subtle; word-break: keep-all; }
+.mcardPick { padding: $spacing-10 $spacing-16; label, span { font-size: 14px; } border-top: 1px solid $color-border-subtle; }
+
+.price {
+  width: 100%;
+  strong { font-size: 19px; line-height: 26px; font-weight: 800; color: $color-text; }
+  small { display: block; font-size: 12px; line-height: 17px; color: $color-text-subtle; word-break: keep-all; }
+  .priceNone { color: $color-text-subtle; font-weight: 700; }
+}
+.priceTag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 7px;
+  border-radius: $radius-full;
+  background: $color-surface-subtle;
+  font-size: 12px;
+  font-weight: 700;
+  color: $color-text-subtle;
+  vertical-align: 2px;
+}
+
+.mcardTop { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 
 // ---------- detail ----------
 .detail {

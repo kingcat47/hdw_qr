@@ -2,7 +2,7 @@ import { ArrowRight, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import { MainLayout } from "@/components/layout";
-import PageHero, { SectionTitle } from "@/components/only-page/common/page-hero";
+import { SectionTitle } from "@/components/only-page/common/section-title";
 import CriteriaItem from "@/components/only-page/criteria/criteria-item";
 import { Button, Card, HStack, Typo, VStack } from "@/components/ui";
 import { compareCriteria, forms, mustCriteria, process } from "@/data/criteria";
@@ -13,11 +13,6 @@ export default function Criteria() {
 
   return (
     <MainLayout>
-      <PageHero eyebrow="1. 평가기준" title="기표소용 QR 영수증 프린터, 이렇게 골라요">
-        투표자가 기표소에서 QR 영수증을 한 장씩 받는 상황을 기준으로 정했어요. 필수 8개는 하나라도 못 하면 탈락이고,
-        비교 8개는 점수로 비교해요. 숫자 옆 (안)은 제안값이라 같이 정하면 되는 값이에요.
-      </PageHero>
-
       <VStack gap={16} fullWidth>
         <SectionTitle title="조사한 기계 형태 3가지" desc="다섯 AI 모두 같은 형태 구분으로 후보를 찾았어요." />
         <div className={s.formGrid}>

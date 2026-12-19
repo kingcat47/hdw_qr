@@ -5,8 +5,10 @@ import { compareCriteria, mustCriteria } from "@/data/criteria";
 import { CRITERIA_CODES, type ModelEvidence } from "@/data/models";
 import { results } from "@/data/results";
 import ModelImage from "./model-image";
+import { Badge } from "@/components/ui";
+import { finalOf, finalTone } from "@/data/final";
+import PriceLine from "./price-line";
 import RecheckLine from "./recheck-line";
-import VerdictDots from "./verdict-dots";
 import s from "./styles.module.scss";
 
 const nameOf = Object.fromEntries([...mustCriteria, ...compareCriteria].map((c) => [c.code, c.name]));
@@ -43,11 +45,38 @@ export default function CompareTable({
           <tr className={s.verdictRow}>
             <td className={s.rowHead}>
               <span className={s.code}>판정</span>
-              <span className={s.rowName}>결과별 판정</span>
+              <span className={s.rowName}>최종 판정</span>
+            </td>
+            {list.map((ev) => {
+              const v = finalOf(ev.model.id);
+              return (
+                <td key={ev.model.id}>
+                  <Badge size="sm" tone={finalTone[v.status]}>
+                    {v.label}
+                  </Badge>
+                  <p className={s.mcardWhy}>{v.why}</p>
+                </td>
+              );
+            })}
+          </tr>
+          <tr className={s.verdictRow}>
+            <td className={s.rowHead}>
+              <span className={s.code}>가격</span>
+              <span className={s.rowName}>확인된 가격</span>
             </td>
             {list.map((ev) => (
               <td key={ev.model.id}>
-                <VerdictDots ev={ev} />
+                <PriceLine model={ev.model.id} />
+              </td>
+            ))}
+          </tr>
+          <tr className={s.verdictRow}>
+            <td className={s.rowHead}>
+              <span className={s.code}>의견</span>
+              <span className={s.rowName}>AI별 처음 의견</span>
+            </td>
+            {list.map((ev) => (
+              <td key={ev.model.id}>
                 <ul className={s.findings}>
                   {ev.verdicts.map((v) => (
                     <li key={v.resultNo} className={s[`vt_${v.verdict}`]}>

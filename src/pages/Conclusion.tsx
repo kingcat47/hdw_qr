@@ -2,7 +2,7 @@ import { AlertTriangle, CheckCircle2, GitFork, HelpCircle, Lightbulb, Radio, Spa
 import type { ReactNode } from "react";
 
 import { MainLayout } from "@/components/layout";
-import PageHero, { SectionTitle } from "@/components/only-page/common/page-hero";
+import { SectionTitle } from "@/components/only-page/common/section-title";
 import { Badge, Card, HStack, Typo, VStack } from "@/components/ui";
 import { ComboTable, CostCards, EthernetCost, NfcCard, TrackCards } from "@/components/only-page/connect";
 import ModelImage from "@/components/only-page/compare/model-image";
@@ -181,11 +181,6 @@ function Block({ icon, title, desc, children }: { icon: ReactNode; title: string
 export default function Conclusion() {
   return (
     <MainLayout>
-      <PageHero eyebrow="부록 C · 상세 분석 (직접 확인 전 정리)" title="내장형은 BK3-31, 단독형은 두 개로 좁혀졌어요">
-        5개 결과를 서로 비교해서, 다 같이 말한 것과 엇갈린 것을 나눠 정리했어요. 결론마다 왜 그렇게 봤는지 이유를
-        같이 적었어요.
-      </PageHero>
-
       <div className={s.picks}>
         {finalPicks.map((p) => (
           <Card key={p.form} padding={24} className={s.pick}>

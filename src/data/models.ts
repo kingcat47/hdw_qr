@@ -246,39 +246,6 @@ const mentionKeys: Record<string, string[]> = {
 
 export const keysOf = (m: ModelInfo) => mentionKeys[m.id] ?? [m.name];
 
-export function codesInText(text: string): string[] {
-  const out = new Set<string>();
-  for (const g of text.matchAll(/M\d(?:\s*[·,]\s*M?\d)*/g)) {
-    for (const d of g[0].matchAll(/\d/g)) out.add(`M${d[0]}`);
-  }
-  return [...out].sort();
-}
-
-export type BestVerdict = "pass" | "conditional" | "hold" | "fail";
-
-export function bestVerdict(ev: ModelEvidence): BestVerdict {
-  const vs = ev.verdicts.map((v) => v.verdict);
-  if (vs.includes("pass")) return "pass";
-  if (vs.includes("conditional")) return "conditional";
-  if (vs.includes("hold")) return "hold";
-  return "fail";
-}
-
-// 탈락·보류 판정에 나온 기준 코드 (어느 결과가 말했는지 포함)
-export function blockersOf(ev: ModelEvidence): { code: string; marks: string[] }[] {
-  const map = new Map<string, string[]>();
-  for (const v of ev.verdicts) {
-    if (v.verdict !== "fail" && v.verdict !== "hold" && v.verdict !== "conditional") continue;
-    for (const c of codesInText(v.text)) map.set(c, [...(map.get(c) ?? []), v.mark]);
-  }
-  return [...map.entries()].sort().map(([code, marks]) => ({ code, marks }));
-}
-
-export function scoreOf(ev: ModelEvidence) {
-  const w = { pass: 3, conditional: 2, hold: 1, fail: 0, none: 0 } as const;
-  return ev.verdicts.reduce((n, v) => n + w[v.verdict], 0) + ev.verdicts.length * 0.1;
-}
-
 export interface Mention {
   resultNo: number;
   mark: string;

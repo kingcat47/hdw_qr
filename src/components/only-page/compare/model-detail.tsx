@@ -1,22 +1,20 @@
-import { Check, Plus, Ruler } from "lucide-react";
+import { Check, Plus } from "lucide-react";
 import { useState } from "react";
 
 import RichText from "@/components/only-page/research/rich-text";
 import { Badge, Button, HStack, Modal, Typo, VStack } from "@/components/ui";
 import { compareCriteria, mustCriteria } from "@/data/criteria";
+import { finalOf, finalTone } from "@/data/final";
 import {
-  bestVerdict,
-  blockersOf,
   CRITERIA_CODES,
   mentionsOf,
   type ModelEvidence,
 } from "@/data/models";
 import { results } from "@/data/results";
-import { bestLabel } from "./labels";
 import ModelImage from "./model-image";
+import PriceLine from "./price-line";
 import RecheckLine from "./recheck-line";
 import SizeCompare from "./size-compare";
-import VerdictDots from "./verdict-dots";
 import s from "./styles.module.scss";
 
 const nameOf = Object.fromEntries(
@@ -47,8 +45,7 @@ export default function ModelDetail({
   const [tab, setTab] = useState<"why" | "size">("why");
   if (!ev) return null;
   const m = ev.model;
-  const best = bestVerdict(ev);
-  const blockers = blockersOf(ev);
+  const v = finalOf(m.id);
   const mentions = mentionsOf(m);
 
   return (
@@ -56,7 +53,7 @@ export default function ModelDetail({
       open
       onClose={onClose}
       title={`${m.maker} ${m.name}`}
-      description={`형태 ${m.form} · 결과 5개 중 ${ev.verdicts.length}개가 조사했어요. 아래 문장과 값은 원문 그대로이고, "재조사" 칸만 2026-12-18에 다시 찾은 값이에요.`}
+      description={`형태 ${m.form} · 결과 5개 중 ${ev.verdicts.length}개가 조사했어요.`}
     >
       <div className={s.detail}>
         <div className={s.detailSide}>
@@ -66,30 +63,9 @@ export default function ModelDetail({
               ? `사진: ${m.imageNote}`
               : "실물 사진을 못 구해서 형태별 일러스트로 대신했어요."}
           </Typo.Caption>
-          <Badge tone={bestLabel[best].tone}>{bestLabel[best].text}</Badge>
-          <VerdictDots ev={ev} />
-          {blockers.length > 0 && (
-            <VStack gap={6} fullWidth>
-              <Typo.Caption className={s.fgTitle}>걸린 기준</Typo.Caption>
-              <div className={s.blockers}>
-                {blockers.map((b) => (
-                  <span key={b.code} className={s.blocker}>
-                    {b.code} {nameOf[b.code]} · {b.marks.join("")}
-                  </span>
-                ))}
-              </div>
-            </VStack>
-          )}
-          <Button
-            fullWidth
-            variant="secondary"
-            leadingIcon={<Ruler />}
-            onClick={() => setTab(tab === "size" ? "why" : "size")}
-          >
-            {tab === "size"
-              ? "판정 이유로 돌아가기"
-              : "사람(170cm)이랑 크기 비교"}
-          </Button>
+          <Badge tone={finalTone[v.status]}>{v.label}</Badge>
+          <Typo.Caption>{v.why}</Typo.Caption>
+          <PriceLine model={m.id} />
           <Button
             fullWidth
             variant={selected ? "secondary" : "primary"}
@@ -106,7 +82,7 @@ export default function ModelDetail({
               className={`${s.sortBtn} ${tab === "why" ? s.sortOn : ""}`}
               onClick={() => setTab("why")}
             >
-              판정 이유 · 기준별 값
+              조사 내용
             </button>
             <button
               className={`${s.sortBtn} ${tab === "size" ? s.sortOn : ""}`}
@@ -126,16 +102,16 @@ export default function ModelDetail({
             <>
               <VStack gap={10} fullWidth>
                 <Typo.BodyLarge className={s.detailH}>
-                  왜 이런 판정이 나왔나요
+                  AI별 처음 의견 (원문 그대로, 최종 판정은 왼쪽)
                 </Typo.BodyLarge>
-                {ev.verdicts.map((v) => {
-                  const why = mentions.filter((x) => x.resultNo === v.resultNo);
+                {ev.verdicts.map((o) => {
+                  const why = mentions.filter((x) => x.resultNo === o.resultNo);
                   return (
-                    <div key={v.resultNo} className={s.whyCard}>
+                    <div key={o.resultNo} className={s.whyCard}>
                       <HStack gap={8} align="center" wrap>
-                        <span className={s.whyMark}>{v.mark}</span>
-                        <Badge size="sm" tone={toneOf[v.verdict]}>
-                          {v.text}
+                        <span className={s.whyMark}>{o.mark}</span>
+                        <Badge size="sm" tone={toneOf[o.verdict]}>
+                          {o.text}
                         </Badge>
                       </HStack>
                       {why.length > 0 ? (
@@ -163,7 +139,7 @@ export default function ModelDetail({
               </VStack>
 
               <VStack gap={10} fullWidth>
-                <Typo.BodyLarge className={s.detailH}>기준별 값</Typo.BodyLarge>
+                <Typo.BodyLarge className={s.detailH}>기준별 값 (테두리 있는 칸이 나중에 다시 확인한 값)</Typo.BodyLarge>
                 <div className={s.specGrid}>
                   {CRITERIA_CODES.map((code) => (
                     <div key={code} className={s.specRow}>

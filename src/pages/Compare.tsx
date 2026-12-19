@@ -1,16 +1,17 @@
-import { X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ArrowDown, X } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
 
 import { MainLayout } from "@/components/layout";
-import PageHero, { SectionTitle } from "@/components/only-page/common/page-hero";
+import { SectionTitle } from "@/components/only-page/common/section-title";
 import CompareTable from "@/components/only-page/compare/compare-table";
 import FilterPanel, { type FilterGroup } from "@/components/only-page/compare/filter-panel";
-import { bestLabel } from "@/components/only-page/compare/labels";
 import ModelCard from "@/components/only-page/compare/model-card";
 import ModelDetail from "@/components/only-page/compare/model-detail";
 import { VStack } from "@/components/ui";
-import { forms, mustCriteria } from "@/data/criteria";
-import { type BestVerdict, bestVerdict, blockersOf, evidences, type ModelEvidence, scoreOf } from "@/data/models";
+import { funnelOrder } from "@/data/brief";
+import { forms } from "@/data/criteria";
+import { finalOf, type FinalStatus, prices } from "@/data/final";
+import { evidences, type ModelEvidence } from "@/data/models";
 import s from "@/components/only-page/compare/styles.module.scss";
 
 const FINAL = ["bk3-31", "srp-352v", "tm-m30iii"];
@@ -23,13 +24,19 @@ const presets: { label: string; ids: () => string[] }[] = [
 
 const SORTS = [
   { key: "score", label: "추천순" },
-  { key: "count", label: "조사 많은 순" },
+  { key: "price", label: "국내가 낮은 순" },
   { key: "name", label: "이름순" },
 ] as const;
 type SortKey = (typeof SORTS)[number]["key"];
 
-const best = Object.fromEntries(evidences.map((e) => [e.model.id, bestVerdict(e)])) as Record<string, BestVerdict>;
-const blocks = Object.fromEntries(evidences.map((e) => [e.model.id, blockersOf(e).map((b) => b.code)]));
+const verdicts = Object.fromEntries(evidences.map((e) => [e.model.id, finalOf(e.model.id)]));
+const priceNum = (e: ModelEvidence) => prices[e.model.id]?.krNum ?? Infinity;
+const byRank = (a: ModelEvidence, b: ModelEvidence) =>
+  verdicts[b.model.id].step - verdicts[a.model.id].step || b.verdicts.length - a.verdicts.length;
+// 국내가가 없는 모델은 맨 뒤로 보내요.
+const byPrice = (a: ModelEvidence, b: ModelEvidence) =>
+  priceNum(a) === priceNum(b) ? byRank(a, b) : priceNum(a) - priceNum(b);
+const statusLabel: Record<FinalStatus, string> = { final: "최종 후보", spare: "예비 후보 (기준 통과)", out: "탈락" };
 const makers = [...new Set(evidences.map((e) => e.model.maker))];
 const countOf = (pred: (e: ModelEvidence) => boolean) => evidences.filter(pred).length;
 
@@ -40,30 +47,25 @@ const groups: FilterGroup[] = [
     options: forms.map((f) => ({ value: f.code, label: `${f.code} · ${f.name}`, count: countOf((e) => e.model.form === f.code) })),
   },
   {
-    key: "best",
-    title: "판정",
-    hint: "결과 5개 중 가장 좋은 판정 기준이에요.",
-    options: (["pass", "conditional", "hold", "fail"] as BestVerdict[]).map((v) => ({
+    key: "status",
+    title: "최종 판정",
+    options: (["final", "spare", "out"] as FinalStatus[]).map((v) => ({
       value: v,
-      label: bestLabel[v].text,
-      count: countOf((e) => best[e.model.id] === v),
+      label: statusLabel[v],
+      count: countOf((e) => verdicts[e.model.id].status === v),
     })),
   },
   {
-    key: "exclude",
-    title: "이 기준에 걸린 모델 빼기",
-    hint: "체크한 기준 때문에 탈락·보류된 적 있는 모델을 숨겨요.",
-    options: mustCriteria
-      .map((c) => ({ value: c.code, label: `${c.code} ${c.name}`, count: countOf((e) => blocks[e.model.id].includes(c.code)) }))
+    key: "code",
+    title: "탈락한 기준",
+    options: funnelOrder
+      .map((c) => ({ value: c.code, label: `${c.code} ${c.label}`, count: countOf((e) => verdicts[e.model.id].code === c.code) }))
       .filter((o) => o.count > 0),
   },
   {
-    key: "coverage",
-    title: "조사 범위",
-    options: [
-      { value: "multi", label: "2개 이상 결과가 조사한 모델만", count: countOf((e) => e.verdicts.length >= 2) },
-      { value: "photo", label: "실물 사진 있는 모델만", count: countOf((e) => !!e.model.image) },
-    ],
+    key: "price",
+    title: "가격",
+    options: [{ value: "kr", label: "국내가 있는 모델만", count: countOf((e) => !!prices[e.model.id]?.kr) }],
   },
   {
     key: "maker",
@@ -80,6 +82,7 @@ export default function Compare() {
   const [sort, setSort] = useState<SortKey>("score");
   const [selected, setSelected] = useState<string[]>(FINAL);
   const [detailId, setDetailId] = useState<string | null>(null);
+  const tableRef = useRef<HTMLDivElement>(null);
 
   const toggle = (id: string) =>
     setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -89,19 +92,18 @@ export default function Compare() {
     const list = evidences.filter((e) => {
       const id = e.model.id;
       if (f("form").length && !f("form").includes(e.model.form)) return false;
-      if (f("best").length && !f("best").includes(best[id])) return false;
-      if (f("exclude").some((c) => blocks[id].includes(c))) return false;
-      if (f("coverage").includes("multi") && e.verdicts.length < 2) return false;
-      if (f("coverage").includes("photo") && !e.model.image) return false;
+      if (f("status").length && !f("status").includes(verdicts[id].status)) return false;
+      if (f("code").length && !f("code").includes(verdicts[id].code ?? "")) return false;
+      if (f("price").length && !prices[id]?.kr) return false;
       if (f("maker").length && !f("maker").includes(e.model.maker)) return false;
       return true;
     });
     return [...list].sort((a, b) =>
       sort === "name"
         ? a.model.name.localeCompare(b.model.name)
-        : sort === "count"
-          ? b.verdicts.length - a.verdicts.length || scoreOf(b) - scoreOf(a)
-          : scoreOf(b) - scoreOf(a),
+        : sort === "price"
+          ? byPrice(a, b)
+          : byRank(a, b),
     );
   }, [filters, sort]);
 
@@ -111,11 +113,6 @@ export default function Compare() {
 
   return (
     <MainLayout>
-      <PageHero eyebrow="부록 A · 모델 전체" title="쇼핑하듯 골라 보고, 왜 떨어졌는지 바로 확인해요">
-        왼쪽에서 옵션을 고르면 모델이 걸러져요. 카드마다 ①~⑤ 결과가 내린 판정과 걸린 기준이 바로 보이고, “자세히 보기”를
-        누르면 그 모델에 대해 각 결과가 쓴 문장과 기준별 값을 원문 그대로 볼 수 있어요.
-      </PageHero>
-
       <div className={s.shop}>
         <FilterPanel
           groups={groups}
@@ -134,6 +131,11 @@ export default function Compare() {
                 {o.label}
               </button>
             ))}
+            {selected.length > 0 && (
+              <button className={s.jump} onClick={() => tableRef.current?.scrollIntoView({ behavior: "smooth" })}>
+                {selected.length}개 비교표 보기 <ArrowDown />
+              </button>
+            )}
           </div>
 
           {chips.length > 0 && (
@@ -144,7 +146,7 @@ export default function Compare() {
                   className={s.activeChip}
                   onClick={() => setFilters((p) => ({ ...p, [k]: p[k].filter((x) => x !== v) }))}
                 >
-                  {k === "exclude" ? `${v} 걸린 모델 빼기` : labelOf(k, v)} <X />
+                  {labelOf(k, v)} <X />
                 </button>
               ))}
             </div>
@@ -168,10 +170,11 @@ export default function Compare() {
         </div>
       </div>
 
+      <div ref={tableRef} className={s.anchor} />
       <VStack gap={12} fullWidth>
         <SectionTitle
           title="나란히 비교"
-          desc="카드에서 “비교 담기”를 누르면 여기에 열로 추가돼요. 셀 색: 초록 ✅ 공식 확인 · 노랑 🟡 간접 근거 · 회색 ❓ 확인 못 함 · 빨강 미충족. 테두리 있는 “재조사” 칸은 2026-12-18에 다시 찾은 값이에요."
+          desc="카드에서 “나란히 비교”를 체크한 모델이에요. 셀 색: 초록 ✅ 공식 확인 · 노랑 🟡 간접 근거 · 회색 ❓ 확인 못 함 · 빨강 미충족. 테두리 있는 “재조사” 칸은 2026-12-18에 다시 찾은 값이에요."
         />
         <div className={s.tray}>
           <span className={s.trayLabel}>빠르게 고르기</span>
@@ -189,7 +192,7 @@ export default function Compare() {
         {compareList.length ? (
           <CompareTable list={compareList} onRemove={toggle} />
         ) : (
-          <div className={s.empty}>위 카드에서 “비교 담기”를 눌러 모델을 골라주세요.</div>
+          <div className={s.empty}>위 카드에서 “나란히 비교”를 체크해 주세요.</div>
         )}
       </VStack>
 

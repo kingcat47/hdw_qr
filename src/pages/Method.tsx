@@ -1,7 +1,7 @@
 import { ShieldCheck, SlidersHorizontal } from "lucide-react";
 
 import { MainLayout } from "@/components/layout";
-import PageHero, { SectionTitle } from "@/components/only-page/common/page-hero";
+import { SectionTitle } from "@/components/only-page/common/section-title";
 import SrcRef from "@/components/only-page/brief/src-ref";
 import CriteriaItem from "@/components/only-page/criteria/criteria-item";
 import { Card, HStack, VStack } from "@/components/ui";
@@ -23,11 +23,6 @@ const resultLabel = { same: "같음", diff: "다름", new: "새로 발견" };
 export default function Method() {
   return (
     <MainLayout>
-      <PageHero eyebrow="조사 방법" title="이렇게 조사하고, 이렇게 확인했어요">
-        AI 하나에 물어보고 끝낸 게 아니라, 5개가 따로 조사한 결과를 서로 맞춰보고, 마지막에 공식 출처로 직접 다시
-        확인했어요.
-      </PageHero>
-
       <div className={s.steps}>
         {steps.map((st, i) => (
           <div key={st.t} className={s.step}>

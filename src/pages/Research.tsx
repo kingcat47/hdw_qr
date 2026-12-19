@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { MainLayout } from "@/components/layout";
-import PageHero, { SectionTitle } from "@/components/only-page/common/page-hero";
+import { SectionTitle } from "@/components/only-page/common/section-title";
 import ResultCard from "@/components/only-page/research/result-card";
 import ResultModal from "@/components/only-page/research/result-modal";
 import { Badge, HStack, VStack } from "@/components/ui";
@@ -14,13 +14,8 @@ export default function Research() {
 
   return (
     <MainLayout>
-      <PageHero eyebrow="부록 B · 조사 원문" title="다섯 AI는 각각 어떻게 조사했을까">
-        Claude, GPT, Gemini, Pikle, Muse에 같은 프롬프트로 조사를 시킨 결과 5개예요. 파일마다 어느 AI인지 적혀 있지 않아서
-        결과 ①~⑤로 부르고, 추천한 모델로 구분했어요. 카드를 누르면 기준별 값, 확신도, 출처가 담긴 원문 표가 팝업으로 열려요.
-      </PageHero>
-
       <VStack gap={16} fullWidth>
-        <SectionTitle title="한눈에 보기" desc="줄을 누르면 해당 결과의 상세 표가 열려요." />
+        <SectionTitle title="한눈에 보기" desc="Claude, GPT, Gemini, Pikle, Muse가 조사한 결과예요. 어느 결과가 어느 AI 것인지는 기록이 없어서 ①~⑤로 불러요. 줄을 누르면 상세 표가 열려요." />
         <div className={s.tableWrap}>
           <table className={s.overview}>
             <thead>

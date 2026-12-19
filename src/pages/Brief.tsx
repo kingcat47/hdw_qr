@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { MainLayout } from "@/components/layout";
-import { SectionTitle } from "@/components/only-page/common/page-hero";
+import { SectionTitle } from "@/components/only-page/common/section-title";
 import BriefTable from "@/components/only-page/brief/brief-table";
 import CandidateCard from "@/components/only-page/brief/candidate-card";
 import Funnel from "@/components/only-page/brief/funnel";
@@ -14,16 +14,9 @@ import s from "@/components/only-page/brief/styles.module.scss";
 export default function Brief() {
   return (
     <MainLayout>
-      <section className={s.verdict} style={{ marginTop: 40 }}>
+      <section className={s.verdict}>
         <div>
-          <span className={s.verdictEyebrow}>기표소용 QR 영수증 프린터 조사 · 결론</span>
-          <h1 className={s.verdictTitle}>내장형은 BK3-31, 단독형은 SRP-352V를 추천해요</h1>
-          <p className={s.verdictDesc}>
-            모델 {evidences.length}개를 필수 기준 8개로 거르고, 남은 모델 중 3개를 골라 비교했어요. 핵심 값은 국립전파연구원과 제조사 공식
-            페이지에서 다시 확인했어요({CHECKED_AT}). 확인하다가 엡손 TM-m30III에 NFC가 달린 걸 찾아서, 단독형은
-            SRP-352V를 앞에 두고 TM-m30III는 대안으로 남겼어요. 형태(내장형/단독형)만 정해주시면 바로 실물 테스트로 넘어갈 수
-            있어요.
-          </p>
+          <h1 className={s.verdictTitle}>Android로 바꾸면 BK3-31, iPad 그대로면 TM-m30III (NFC 허용 시)</h1>
         </div>
         <div className={s.stats}>
           <div className={s.stat}>
