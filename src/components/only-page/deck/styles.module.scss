@@ -17,7 +17,7 @@ $navy: #13294B;
   overflow-y: auto;
   position: sticky;
   top: 94px;
-  @media (max-width: 900px) { flex-direction: row; position: static; overflow-x: auto; }
+  @media (max-width: 900px) { flex-direction: row; position: static; overflow-x: auto; overscroll-behavior-x: contain; }
 }
 .thumb {
   display: flex;
@@ -27,11 +27,12 @@ $navy: #13294B;
   background: none;
   cursor: pointer;
   text-align: left;
-  @media (max-width: 900px) { flex: 0 0 140px; }
+  @media (max-width: 900px) { flex: 0 0 140px; min-width: 0; }
 }
 .thumbNo { width: 16px; font-size: 12px; font-weight: 700; color: $color-text-subtle; }
 .thumbFrame {
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   border: 2px solid $color-border;
   border-radius: $radius-8;

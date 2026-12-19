@@ -8,6 +8,7 @@
 .text{
   font-size: 18px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .icon {
@@ -15,6 +16,11 @@
   height: 20px;
 }
 @media (max-width: 768px) {
+  .text { font-size: 15px; }
+  .icon { display: none; }
+}
+
+@media (min-width: 769px) and (max-width: 1150px) {
   .text { font-size: 15px; }
   .icon { display: none; }
 }

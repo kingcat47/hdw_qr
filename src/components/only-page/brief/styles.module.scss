@@ -141,7 +141,8 @@
 }
 .table {
   width: 100%;
-  min-width: 820px;
+  min-width: 640px;
+  overflow-wrap: anywhere;
   border-collapse: collapse;
   font-size: 14px;
   th, td { padding: 12px 14px; border-bottom: 1px solid $color-border-subtle; vertical-align: top; text-align: left; }

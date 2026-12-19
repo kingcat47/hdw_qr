@@ -114,6 +114,7 @@
 }
 
 .logoText {
+  white-space: nowrap;
   font-size: 17px;
   font-weight: 700;
   @media (max-width: 768px) { display: none; }
@@ -130,5 +131,12 @@
   font-size: 12px;
   font-weight: 700;
   color: $color-text-subtle;
+  white-space: nowrap;
   @media (max-width: 768px) { display: none; }
+}
+
+// 창이 좁으면 메뉴 글자가 두 줄로 깨지지 않게 간격을 줄여요.
+@media (min-width: 769px) and (max-width: 1150px) {
+  .right, .desktop_only, .items { gap: $spacing-16; }
+  .logoText { font-size: 15px; }
 }
