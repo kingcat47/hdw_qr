@@ -1,9 +1,10 @@
-import { AlertTriangle, CheckCircle2, HelpCircle, Lightbulb, Sparkles, Wallet } from "lucide-react";
+import { AlertTriangle, CheckCircle2, GitFork, HelpCircle, Lightbulb, Sparkles, Tablet, Wallet } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { MainLayout } from "@/components/layout";
 import PageHero, { SectionTitle } from "@/components/only-page/common/page-hero";
 import { Badge, Card, HStack, Typo, VStack } from "@/components/ui";
+import { ComboTable, CostCards, TrackCards } from "@/components/only-page/connect";
 import ModelImage from "@/components/only-page/compare/model-image";
 import { models } from "@/data/models";
 import { results } from "@/data/results";
@@ -209,6 +210,26 @@ export default function Conclusion() {
           </Card>
         ))}
       </div>
+
+      <Block
+        icon={<GitFork />}
+        title="먼저 정할 것: iPad를 계속 쓸지"
+        desc="보안 때문에 USB 유선 직결을 쓰려는데 지금 가진 단말이 iPad예요. 어떤 단말을 쓰느냐에 따라 살 프린터, 비용, 기간이 달라져요."
+      >
+        <TrackCards />
+      </Block>
+
+      <Block
+        icon={<Tablet />}
+        title="단말 × 연결 방식 비교"
+        desc="기존 조사(M1~M8)는 프린터 사양만 봤어요. 여기서는 단말, 연결 방식, 배포 방식을 같이 봐요."
+      >
+        <ComboTable />
+      </Block>
+
+      <Block icon={<Wallet />} title="모델별 연결 방식과 총비용" desc="같은 프린터도 iPad에 연결하면 이더넷 모델이나 앱 승인이 더 필요할 수 있어요. 가격은 2026-12-19에 정리했어요.">
+        <CostCards />
+      </Block>
 
       <Block icon={<Wallet />} title="가격 정리 (원화 환산)" desc="2026-12-17 기준이에요.">
         <Card padding={24} className={s.full}>

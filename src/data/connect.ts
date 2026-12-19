@@ -1,0 +1,173 @@
+// 단말(iPad / Android) × 연결 방식(USB / 유선 LAN) × 배포 방식(웹 / 앱) 비교.
+// 사용자가 정리한 명세를 옮기고, 2026-12-19에 공개 자료와 맞춰봤어요. 자료로 확인 못 한 내용은 check에 적었어요.
+
+export interface Link {
+  title: string;
+  url: string;
+}
+
+const L = {
+  caniuse: { title: "caniuse WebUSB", url: "https://caniuse.com/webusb" },
+  caniuseSerial: { title: "caniuse Web Serial", url: "https://caniuse.com/web-serial" },
+  epsonMfi: { title: "엡손 iOS 앱 승인 절차", url: "https://epson.com/Support/wa00791" },
+  apple: { title: "Apple Developer Program", url: "https://developer.apple.com/programs/whats-included/" },
+  m30: { title: "TM-m30III 기술참조문서 Rev.I", url: "https://files.support.epson.com/pdf/pos/bulk/tm-m30iii_trg_en_revi.pdf" },
+  epsonSdk: { title: "Epson ePOS SDK for iOS 안내", url: "https://download3.ebz.epson.net/dsc/f/03/00/14/80/60/ce1530b7e30c588375132d41f8596bd7a0593105/ov_ePOS_SDK_iOS_v2.24.0a.pdf" },
+  bk3: { title: "빅솔론 BK3 시리즈 브로슈어", url: "https://www.advanced-automationinc.com/content/product_downloads/other/Bixolon%20BK3%20Series%20Kiosk%20Printer%20Brochure.pdf" },
+  bk3z: { title: "BK3-31ZC 판매 페이지 (koncept-l.pl)", url: "https://www.koncept-l.pl/en/kiosk-printer-bixolon-bk3-31zc-3-usb-serial-ether/3-153-39836" },
+  enuri: { title: "에누리 BK3-31", url: "https://price.enuri.com/catalog/98481655" },
+  cosmos: { title: "코스모스몰 TM-m30III", url: "https://www.cosmosmall.co.kr/shop.php?g_code=20200408141312337&goPage=GoodDetail" },
+  v352: { title: "SRP-352VK/BEG 판매 페이지", url: "https://industry-electronics.de/bixolon/srp-352vk-beg-352v-usb-vi-sensor-lieske_1310040.htm" },
+  v350s: { title: "SRP-350V USB+시리얼 (아이포스몰)", url: "https://iposmall.com/goods/goods_view.php?goodsNo=1000001575" },
+  v350e: { title: "SRP-350V USB+이더넷 (아이포스몰)", url: "https://iposmall.com/goods/goods_view.php?goodsNo=1000001574" },
+  cve: { title: "NVD CVE-2026-23767", url: "https://nvd.nist.gov/vuln/detail/CVE-2026-23767" },
+} satisfies Record<string, Link>;
+
+export type Fit = "ok" | "cond" | "no";
+export const fitLabel: Record<Fit, string> = { ok: "가능", cond: "조건부", no: "불가" };
+
+export interface Combo {
+  device: string;
+  deploy: string;
+  usb: { fit: Fit; text: string };
+  lan: { fit: Fit; text: string };
+  links: Link[];
+}
+
+export const combos: Combo[] = [
+  {
+    device: "iPad",
+    deploy: "웹 (Safari)",
+    usb: { fit: "no", text: "iPadOS Safari가 WebUSB와 Web Serial을 지원하지 않아요." },
+    lan: { fit: "cond", text: "이더넷이 있는 프린터와 웹용 SDK가 필요해요. 엡손은 JavaScript SDK가 있어요." },
+    links: [L.caniuse, L.caniuseSerial, L.m30],
+  },
+  {
+    device: "iPad",
+    deploy: "네이티브 앱",
+    usb: { fit: "cond", text: "프린터에 Apple MFi 인증 칩이 있어야 해요. 정식 배포할 때는 PPID 승인도 받아야 해요." },
+    lan: { fit: "cond", text: "MFi와 PPID가 필요 없어요. 대신 랜 포트 취약점(CVE-2026-23767)을 막아야 해요." },
+    links: [L.epsonMfi, L.cve],
+  },
+  {
+    device: "Android · 미니PC",
+    deploy: "웹 (Chrome)",
+    usb: { fit: "ok", text: "Chrome의 WebUSB로 바로 연결할 수 있어요." },
+    lan: { fit: "cond", text: "연결은 되지만, 랜을 쓰면 취약점 대응이 필요해요." },
+    links: [L.caniuse, L.cve],
+  },
+  {
+    device: "Android · 미니PC",
+    deploy: "네이티브 앱",
+    usb: { fit: "ok", text: "USB Host API나 제조사 SDK로 바로 연결할 수 있어요. MFi와 PPID가 필요 없어요." },
+    lan: { fit: "cond", text: "연결은 되지만, 랜을 쓰면 취약점 대응이 필요해요." },
+    links: [L.bk3, L.cve],
+  },
+];
+
+export const constraints: { title: string; body: string; check?: string; links: Link[] }[] = [
+  {
+    title: "MFi 칩은 코드로 우회할 수 없어요",
+    body: "iPad 앱에서 USB로 직접 연결하려면 프린터 안에 Apple MFi 인증 칩이 있어야 해요. App Store나 B2B로 정식 배포할 때는 제조사를 통해 Apple PPID 승인을 받아요. 개발용 빌드와 TestFlight에서는 PPID 없이 시험할 수 있어요.",
+    check: "TestFlight 예외는 엡손이나 Apple 공식 문서에서 못 찾았어요.",
+    links: [L.epsonMfi],
+  },
+  {
+    title: "PPID는 2~3주, 연 $99 (엡손 기준)",
+    body: "PPID 발급 수수료는 따로 없고, Apple Developer Program(연 $99, 약 14만 원)이 필요해요. 엡손 접수부터 PPID 발급까지 보통 5영업일, 그다음 App Store 심사가 1~2주 걸려요.",
+    check: "엡손 안내에 수수료 얘기는 없어요. 무료라고 적힌 것도 아니에요.",
+    links: [L.epsonMfi, L.apple],
+  },
+  {
+    title: "랜 포트(RJ45)와 돈통 포트(RJ11)는 달라요",
+    body: "유선 랜은 8핀 RJ45예요. 프린터 뒷면의 RJ11(4~6핀)은 돈통용이라 랜선을 꽂으면 안 돼요. iPad에는 랜 포트가 없어서 USB-C 이더넷 어댑터가 필요해요.",
+    links: [],
+  },
+];
+
+export interface CostRow {
+  id: string; // models.ts id
+  name: string;
+  kind: string;
+  ipad: { how: string; cost: string };
+  android: { how: string; cost: string };
+  notes: string[];
+  check?: string;
+  links: Link[];
+}
+
+export const costs: CostRow[] = [
+  {
+    id: "tm-m30iii",
+    name: "엡손 TM-m30III-701/702",
+    kind: "단독 완제품",
+    ipad: { how: "USB 직결 또는 유선 랜", cost: "352,000원 + USB 직결이면 PPID (연 $99, 2~3주)" },
+    android: { how: "USB 직결 또는 유선 랜", cost: "352,000원" },
+    notes: [
+      "이더넷(RJ45)이 기본이라 랜 버전 추가금이 없어요.",
+      "Epson ePOS SDK를 iOS, Android, JavaScript용으로 무료로 받을 수 있어요.",
+      "2D 코드인 QR은 최대 100mm/s로 찍혀요. NFC가 들어 있고, 랜을 쓰면 CVE-2026-23767을 막아야 해요.",
+    ],
+    check: "iPad USB 통신은 엡손 매뉴얼과 iOS SDK에 나와요. 그런데 엡손 미국의 앱 승인 페이지는 USB 지원 모델에 TM-m30II와 TM-m50만 적었어요. TM-m30III도 USB용 PPID를 받을 수 있는지 엡손에 물어봐야 해요.",
+    links: [L.cosmos, L.m30, L.epsonSdk, L.epsonMfi],
+  },
+  {
+    id: "bk3-31",
+    name: "빅솔론 BK3-31",
+    kind: "키오스크 내장형 부품",
+    ipad: { how: "이더넷 옵션(BK3-31ZC) + 유선 랜", cost: "해외 약 30~67만 원대, 국내는 견적 필요" },
+    android: { how: "기본형 USB 직결", cost: "228,000원" },
+    notes: [
+      "BK3 브로슈어의 SDK는 Android, Windows, Linux용이에요. iOS는 없어요.",
+      "그래서 iPad에서는 USB 직결 대신 이더넷 옵션이 필요해요.",
+    ],
+    check: "빅솔론 iOS SDK가 BK3-31을 랜으로 지원하는지는 못 찾았어요. 이더넷 모델을 사기 전에 빅솔론에 물어봐야 해요.",
+    links: [L.enuri, L.bk3, L.bk3z],
+  },
+  {
+    id: "srp-352v",
+    name: "빅솔론 SRP-352V",
+    kind: "단독 완제품",
+    ipad: { how: "이더넷 모델 + 유선 랜", cost: "가격 못 찾음 (견적 필요)" },
+    android: { how: "기본형 USB 직결", cost: "€164.02, 약 236,000원 (해외)" },
+    notes: [
+      "USB가 기본이고 이더넷은 따로 주문하는 모델이에요. iPad에서 유선으로 쓰려면 이더넷 모델이 필요해요.",
+      "참고: 국내에서 파는 SRP-350V(180dpi)는 시리얼 187,000원, 이더넷 320,000원이에요. 13만 원 정도 차이 나요.",
+    ],
+    check: "SRP-352VK/BEG는 이더넷이 아니라 USB 모델이에요. 이더넷 모델의 정확한 번호와 가격은 못 찾았어요.",
+    links: [L.v352, L.v350s, L.v350e],
+  },
+];
+
+export interface Track {
+  no: string;
+  title: string;
+  when: string;
+  options: { name: string; body: string }[];
+  good: string[];
+  cost: string[];
+}
+
+export const tracks: Track[] = [
+  {
+    no: "트랙 1",
+    title: "지금 있는 iPad를 그대로 써요",
+    when: "기기를 새로 사기 어려울 때",
+    options: [
+      { name: "① 유선 랜(이더넷) 연결", body: "MFi와 PPID가 필요 없어요. CVE-2026-23767 대응과 USB-C 이더넷 어댑터가 필요해요." },
+      { name: "② TM-m30III USB 직결 + 네이티브 앱", body: "랜을 안 써도 돼요. PPID 승인과 심사에 2~3주, 연 $99가 들어요. TM-m30III가 USB용 PPID를 받을 수 있는지 먼저 엡손에 확인해야 해요." },
+    ],
+    good: ["단말을 새로 안 사도 돼요."],
+    cost: ["웹만으로는 USB 직결이 안 돼요.", "고를 수 있는 프린터가 적어요."],
+  },
+  {
+    no: "트랙 2",
+    title: "Android 태블릿이나 미니PC를 새로 사요",
+    when: "보안과 개발 속도가 더 중요할 때",
+    options: [
+      { name: "일반 USB 프린터 직결", body: "BK3-31 기본형(228,000원)을 바로 꽂아 써요. 앱은 USB Host API, 웹은 Chrome WebUSB로 연결해요." },
+    ],
+    good: ["MFi와 PPID가 필요 없어요.", "USB만 쓰니까 랜 포트 취약점을 피해요."],
+    cost: ["기기를 사는 비용이 들어요.", "키오스크 잠금(MDM)을 다시 설정해야 해요."],
+  },
+];
