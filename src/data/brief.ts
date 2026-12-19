@@ -118,7 +118,7 @@ export const candidates: Candidate[] = [
       "용지 부족 센서가 기본으로 달려 있어요.",
     ],
     cautions: [
-      "한국엡손 공식 페이지에 'NFC: Yes'로 나와 있어요. 무선 기준(M5)에 걸리는지 정해야 해요.",
+      "한국엡손 공식 페이지에 'NFC: Yes'로 나와 있어요. 폰으로 프린터 정보를 읽는 태그이고 거리는 약 10mm지만, 무선은 맞아요. 유선만 쓰는 기준(M5)에 걸리는지 정해야 해요.",
       "Wi-Fi는 USB 동글을 꽂으면 생겨요. 동글을 못 꽂게 관리해야 해요.",
       "QR 같은 2D 코드는 최대 100mm/s로 찍힌다고 해요 (조사 ④).",
     ],
@@ -183,7 +183,7 @@ export const rows: Row[] = [
     cells: {
       "bk3-31": { value: "없음 (옵션도 없음)", level: "verified", src: ["S11"] },
       "srp-352v": { value: "없음", level: "verified", src: ["S5"], note: "조사 ②는 무선 옵션이 있다고 했지만, 공식 페이지 옵션에는 무선이 없어요." },
-      "tm-m30iii": { value: "NFC 있음 · Wi-Fi 동글 옵션", level: "warn", src: ["S6"], note: "조사 ②는 '무선 없음'이라고 했는데, 공식 페이지에 'NFC: Yes'가 있어요." },
+      "tm-m30iii": { value: "NFC 있음 · Wi-Fi 동글 옵션", level: "warn", src: ["S6"], note: "조사 ②는 '무선 없음'이라고 했는데, 공식 페이지에 'NFC: Yes'가 있어요. 매뉴얼에서 끄는 설정은 못 찾았어요." },
     },
   },
   {
@@ -265,7 +265,7 @@ export const decisions: { q: string; why: string }[] = [
 
 export const askMakers: { to: string; items: string[] }[] = [
   { to: "빅솔론", items: ["판매사 이름으로 된 KC와 빅솔론에서 직접 사는 제품이 같은지", "SRP-352V 국내 판매가와 조달 등록 여부"] },
-  { to: "한국엡손", items: ["TM-m30III-701/702가 KC 등록 모델 M374A, M374B 중 어느 쪽인지", "NFC가 없는 모델이 있는지, 아니면 끌 수 있는지"] },
+  { to: "한국엡손", items: ["TM-m30III-701/702가 KC 등록 모델 M374A, M374B 중 어느 쪽인지", "NFC가 없는 모델이 있는지, 끌 수 있는지, 태그 내용을 밖에서 바꿀 수 있는지"] },
   { to: "공통", items: ["실물을 빌려 QR 영수증 한 장 출력 시간을 직접 재보기"] },
 ];
 

@@ -1,10 +1,10 @@
-import { AlertTriangle, CheckCircle2, GitFork, HelpCircle, Lightbulb, Sparkles, Tablet, Wallet } from "lucide-react";
+import { AlertTriangle, CheckCircle2, GitFork, HelpCircle, Lightbulb, Radio, Sparkles, Tablet, Wallet } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { MainLayout } from "@/components/layout";
 import PageHero, { SectionTitle } from "@/components/only-page/common/page-hero";
 import { Badge, Card, HStack, Typo, VStack } from "@/components/ui";
-import { ComboTable, CostCards, TrackCards } from "@/components/only-page/connect";
+import { ComboTable, CostCards, EthernetCost, NfcCard, TrackCards } from "@/components/only-page/connect";
 import ModelImage from "@/components/only-page/compare/model-image";
 import { models } from "@/data/models";
 import { results } from "@/data/results";
@@ -41,7 +41,7 @@ const finalPicks: {
       { model: "빅솔론 SRP-352V", why: "KC가 확인됐고 국내 제조사예요. 국내 판매처가 없어서 해외 가격(약 23.6만 원)만 확인했어요." },
       {
         model: "엡손 TM-m30III-701/702",
-        why: "KC 확인, 35.2만 원(정상가 45만 원). 대신 NFC와 QR 속도를 확인해야 해요.",
+        why: "KC 확인, 35.2만 원(정상가 45만 원). 대신 NFC(근거리 무선)가 들어 있어서 유선만 쓰는 원칙에 맞는지 정해야 해요. QR 속도도 확인이 필요해요.",
       },
     ],
   },
@@ -122,7 +122,7 @@ const discoveries: { title: string; src: string; body: string }[] = [
   {
     title: "TM-m30III의 함정",
     src: "②, ③번",
-    body: "국내 모델 중 741/742는 블루투스가 들어간 모델이라, 701/702만 사야 해요(②번). NFC 태그가 붙어 있다는 지적도 있어요(③번).",
+    body: "국내 모델 중 741/742는 블루투스가 들어간 모델이라, 701/702만 사야 해요(②번). 701/702에도 NFC 태그가 있어요(③번, 한국엡손 공식 페이지에서 확인).",
   },
 ];
 
@@ -228,7 +228,20 @@ export default function Conclusion() {
       </Block>
 
       <Block icon={<Wallet />} title="모델별 연결 방식과 총비용" desc="같은 프린터도 iPad에 연결하면 이더넷 모델이나 앱 승인이 더 필요할 수 있어요. 가격은 2026-12-19에 정리했어요.">
+        <EthernetCost />
+        <Typo.Subtext className={s.subtle}>
+          iPad를 계속 쓰면 빅솔론의 가격 장점이 거의 사라져요. 빅솔론을 싸게 쓰려면 Android나 미니PC에 USB로 연결하는 트랙 2가 맞아요.
+          BK3-31은 국내 가격과 해외 가격을 비교한 거라, 정확한 차이는 국내 견적을 받아야 알 수 있어요.
+        </Typo.Subtext>
         <CostCards />
+      </Block>
+
+      <Block
+        icon={<Radio />}
+        title="엡손 TM-m30III의 NFC, 괜찮을까"
+        desc="Wi-Fi와 블루투스가 없는 701/702에도 NFC가 들어 있어요. 유선만 쓰기로 했다면 허용할지 따로 정해야 해요."
+      >
+        <NfcCard />
       </Block>
 
       <Block icon={<Wallet />} title="가격 정리 (원화 환산)" desc="2026-12-17 기준이에요.">

@@ -20,7 +20,6 @@
   thead th { background: $color-surface-subtle; font-size: 14px; font-weight: 700; color: $color-text-subtle; }
   tbody tr { border-top: 1px solid $color-border-subtle; }
   tbody th { width: 26%; font-weight: 700; }
-  td { width: 37%; }
   td p { margin: 6px 0 0; }
 }
 
@@ -75,6 +74,28 @@
   b { color: $color-text-warning; }
 }
 
+.warn {
+  margin: 0;
+  padding: $spacing-10 $spacing-14;
+  border-radius: $radius-12;
+  background: $color-surface-danger-subtle;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  color: $color-text-danger;
+}
+
+.up { font-weight: 700; color: $color-text-danger; }
+
+.nfc {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-20;
+  ul { margin: $spacing-10 0; }
+  @media (max-width: 768px) { grid-template-columns: 1fr; }
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -105,5 +126,5 @@
   ul { margin-top: 6px; }
   @media (max-width: 480px) { grid-template-columns: 1fr; }
 }
-.good { color: $color-text-success; }
+.good { font-weight: 700; color: $color-text-success; }
 .bad { color: $color-text-warning; }

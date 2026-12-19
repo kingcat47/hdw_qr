@@ -92,9 +92,31 @@ export interface CostRow {
   ipad: { how: string; cost: string };
   android: { how: string; cost: string };
   notes: string[];
+  warn?: string;
   check?: string;
   links: Link[];
 }
+
+// 같은 프린터를 USB로 쓸 때와 유선 랜으로 쓸 때의 가격 차이
+export const ethernetCost: { name: string; usb: string; lan: string; diff: string; tone: "up" | "same"; links: Link[] }[] = [
+  { name: "빅솔론 BK3-31", usb: "228,000원", lan: "약 30~67만 원대 (해외)", diff: "약 7만~44만 원 더 비쌈", tone: "up", links: [L.enuri, L.bk3z] },
+  { name: "빅솔론 SRP-350V (SRP-352V 참고용, 180dpi)", usb: "187,000원", lan: "320,000원", diff: "133,000원 더 비쌈", tone: "up", links: [L.v350s, L.v350e] },
+  { name: "엡손 TM-m30III-701/702", usb: "352,000원", lan: "352,000원", diff: "추가금 없음 (기본 탑재)", tone: "same", links: [L.cosmos] },
+];
+
+export const nfc = {
+  facts: [
+    "프린터에 NFC 태그가 들어 있어요. 13.56MHz 전파를 쓰니까 무선이 맞아요.",
+    "폰을 대면 어떤 프린터인지 알려주는 정보를 읽어요. 인쇄 데이터는 NFC가 아니라 네트워크나 블루투스로 보내요.",
+    "엡손 매뉴얼에 적힌 통신 거리는 약 10mm예요. 보장하는 값은 아니에요.",
+  ],
+  todo: [
+    "엡손에 물어보기: NFC를 끌 수 있는지, 태그 내용을 밖에서 바꿀 수 있는지, NFC가 없는 모델이 있는지. 매뉴얼에서는 끄는 설정을 못 찾았어요.",
+    "끌 수 없으면 NFC 위치를 차폐하거나 손이 안 닿는 함체에 넣는 조건을 걸어요.",
+    "근거리 무선도 안 된다고 정하면 TM-m30III는 후보에서 빠져요.",
+  ],
+  links: [L.m30],
+};
 
 export const costs: CostRow[] = [
   {
@@ -106,8 +128,9 @@ export const costs: CostRow[] = [
     notes: [
       "이더넷(RJ45)이 기본이라 랜 버전 추가금이 없어요.",
       "Epson ePOS SDK를 iOS, Android, JavaScript용으로 무료로 받을 수 있어요.",
-      "2D 코드인 QR은 최대 100mm/s로 찍혀요. NFC가 들어 있고, 랜을 쓰면 CVE-2026-23767을 막아야 해요.",
+      "2D 코드인 QR은 최대 100mm/s로 찍혀요. 랜을 쓰면 CVE-2026-23767을 막아야 해요.",
     ],
+    warn: "NFC가 들어 있어서 \"유선만\" 원칙과 부딪힐 수 있어요. 아래 NFC 설명을 봐 주세요.",
     check: "iPad USB 통신은 엡손 매뉴얼과 iOS SDK에 나와요. 그런데 엡손 미국의 앱 승인 페이지는 USB 지원 모델에 TM-m30II와 TM-m50만 적었어요. TM-m30III도 USB용 PPID를 받을 수 있는지 엡손에 물어봐야 해요.",
     links: [L.cosmos, L.m30, L.epsonSdk, L.epsonMfi],
   },
@@ -121,6 +144,7 @@ export const costs: CostRow[] = [
       "BK3 브로슈어의 SDK는 Android, Windows, Linux용이에요. iOS는 없어요.",
       "그래서 iPad에서는 USB 직결 대신 이더넷 옵션이 필요해요.",
     ],
+    warn: "iPad에 연결하면 이더넷 옵션 때문에 더 비싸져서 가격 장점이 거의 사라져요.",
     check: "빅솔론 iOS SDK가 BK3-31을 랜으로 지원하는지는 못 찾았어요. 이더넷 모델을 사기 전에 빅솔론에 물어봐야 해요.",
     links: [L.enuri, L.bk3, L.bk3z],
   },
@@ -134,6 +158,7 @@ export const costs: CostRow[] = [
       "USB가 기본이고 이더넷은 따로 주문하는 모델이에요. iPad에서 유선으로 쓰려면 이더넷 모델이 필요해요.",
       "참고: 국내에서 파는 SRP-350V(180dpi)는 시리얼 187,000원, 이더넷 320,000원이에요. 13만 원 정도 차이 나요.",
     ],
+    warn: "iPad에 연결하면 이더넷 모델을 사야 해서 더 비싸져요.",
     check: "SRP-352VK/BEG는 이더넷이 아니라 USB 모델이에요. 이더넷 모델의 정확한 번호와 가격은 못 찾았어요.",
     links: [L.v352, L.v350s, L.v350e],
   },
@@ -158,7 +183,7 @@ export const tracks: Track[] = [
       { name: "② TM-m30III USB 직결 + 네이티브 앱", body: "랜을 안 써도 돼요. PPID 승인과 심사에 2~3주, 연 $99가 들어요. TM-m30III가 USB용 PPID를 받을 수 있는지 먼저 엡손에 확인해야 해요." },
     ],
     good: ["단말을 새로 안 사도 돼요."],
-    cost: ["웹만으로는 USB 직결이 안 돼요.", "고를 수 있는 프린터가 적어요."],
+    cost: ["웹만으로는 USB 직결이 안 돼요.", "빅솔론은 이더넷 모델을 사야 해서 더 비싸져요.", "TM-m30III를 고르면 NFC(근거리 무선)를 허용할지 정해야 해요."],
   },
   {
     no: "트랙 2",
@@ -167,7 +192,7 @@ export const tracks: Track[] = [
     options: [
       { name: "일반 USB 프린터 직결", body: "BK3-31 기본형(228,000원)을 바로 꽂아 써요. 앱은 USB Host API, 웹은 Chrome WebUSB로 연결해요." },
     ],
-    good: ["MFi와 PPID가 필요 없어요.", "USB만 쓰니까 랜 포트 취약점을 피해요."],
+    good: ["빅솔론을 싼 기본형으로 쓸 수 있어요.", "MFi와 PPID가 필요 없어요.", "USB만 쓰니까 랜 포트 취약점을 피해요."],
     cost: ["기기를 사는 비용이 들어요.", "키오스크 잠금(MDM)을 다시 설정해야 해요."],
   },
 ];

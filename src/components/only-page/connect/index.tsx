@@ -1,7 +1,7 @@
 import { Badge, Card, Typo, VStack } from "@/components/ui";
 import type { BadgeTone } from "@/components/ui/badge";
 import ModelImage from "@/components/only-page/compare/model-image";
-import { combos, constraints, costs, fitLabel, tracks, type Fit, type Link } from "@/data/connect";
+import { combos, constraints, costs, ethernetCost, fitLabel, nfc, tracks, type Fit, type Link } from "@/data/connect";
 import { models } from "@/data/models";
 import s from "./styles.module.scss";
 
@@ -106,11 +106,59 @@ export function CostCards() {
               <li key={n}>{n}</li>
             ))}
           </ul>
+          {c.warn && <p className={s.warn}>{c.warn}</p>}
           <Check text={c.check} />
           <Links items={c.links} />
         </Card>
       ))}
     </div>
+  );
+}
+
+// 이더넷 옵션을 붙이면 얼마나 비싸지는지
+export function EthernetCost() {
+  return (
+    <div className={s.scroll}>
+      <table className={s.table}>
+        <thead>
+          <tr>
+            <th scope="col">모델</th>
+            <th scope="col">USB로 쓸 때</th>
+            <th scope="col">유선 랜으로 쓸 때</th>
+            <th scope="col">차이</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ethernetCost.map((r) => (
+            <tr key={r.name}>
+              <th scope="row">
+                {r.name}
+                <Links items={r.links} />
+              </th>
+              <td>{r.usb}</td>
+              <td>{r.lan}</td>
+              <td className={r.tone === "up" ? s.up : s.good}>{r.diff}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function NfcCard() {
+  return (
+    <Card padding={24} className={s.nfc}>
+      <div>
+        <Typo.Body className={s.bold}>확인한 것</Typo.Body>
+        <ul className={s.list}>{nfc.facts.map((x) => <li key={x}>{x}</li>)}</ul>
+        <Links items={nfc.links} />
+      </div>
+      <div>
+        <Typo.Body className={s.bold}>정하거나 물어볼 것</Typo.Body>
+        <ul className={s.list}>{nfc.todo.map((x) => <li key={x}>{x}</li>)}</ul>
+      </div>
+    </Card>
   );
 }
 
