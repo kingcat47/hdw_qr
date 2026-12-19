@@ -1,5 +1,6 @@
-import { ArrowDown, X } from "lucide-react";
+import { ArrowDown, Search, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 import { MainLayout } from "@/components/layout";
 import { SectionTitle } from "@/components/only-page/common/section-title";
@@ -7,13 +8,15 @@ import CompareTable from "@/components/only-page/compare/compare-table";
 import FilterPanel, { type FilterGroup } from "@/components/only-page/compare/filter-panel";
 import ModelCard from "@/components/only-page/compare/model-card";
 import ModelDetail from "@/components/only-page/compare/model-detail";
-import { VStack } from "@/components/ui";
+import { Input, VStack } from "@/components/ui";
 import { funnelOrder } from "@/data/brief";
 import { forms } from "@/data/criteria";
 import { fxLine } from "@/data/fx";
 import { finalOf, type FinalStatus, priceNum, prices, SHOP_CHECKED } from "@/data/final";
 import { evidences, type ModelEvidence } from "@/data/models";
 import s from "@/components/only-page/compare/styles.module.scss";
+
+const norm = (v: string) => v.toLowerCase().replace(/[\s-]/g, "");
 
 const FINAL = ["bk3-31", "srp-352v", "tm-m30iii"];
 
@@ -83,6 +86,8 @@ export default function Compare() {
   const [sort, setSort] = useState<SortKey>("score");
   const [selected, setSelected] = useState<string[]>(FINAL);
   const [detailId, setDetailId] = useState<string | null>(null);
+  const [params, setParams] = useSearchParams();
+  const query = params.get("q") ?? "";
   const tableRef = useRef<HTMLDivElement>(null);
 
   const toggle = (id: string) =>
@@ -90,7 +95,10 @@ export default function Compare() {
 
   const shown = useMemo(() => {
     const f = (k: string) => filters[k] ?? [];
+    const q = norm(query);
     const list = evidences.filter((e) => {
+      // 이름으로 찾을 때는 필터와 상관없이 다 보여줘요.
+      if (q) return norm(e.model.maker + e.model.name).includes(q);
       const id = e.model.id;
       if (f("form").length && !f("form").includes(e.model.form)) return false;
       if (f("status").length && !f("status").includes(verdicts[id].status)) return false;
@@ -106,7 +114,7 @@ export default function Compare() {
           ? byPrice(a, b)
           : byRank(a, b),
     );
-  }, [filters, sort]);
+  }, [filters, sort, query]);
 
   const chips = Object.entries(filters).flatMap(([k, vs]) => vs.map((v) => ({ k, v })));
   const compareList = selected.map((id) => evidences.find((e) => e.model.id === id)!).filter(Boolean);
@@ -123,6 +131,16 @@ export default function Compare() {
         />
 
         <div>
+          <div className={s.search}>
+            <Input
+              fullWidth
+              leftIcon={<Search />}
+              placeholder="모델 이름이나 제조사로 찾기 (예: CB125)"
+              aria-label="모델 찾기"
+              value={query}
+              onChange={(e) => setParams(e.target.value ? { q: e.target.value } : {}, { replace: true })}
+            />
+          </div>
           <div className={s.listHead}>
             <span className={s.count}>
               {evidences.length}개 중 {shown.length}개
@@ -143,7 +161,7 @@ export default function Compare() {
             해외가는 {fxLine}로 환산했고 배송비·관세는 빠져 있어요. 판매 페이지는 {SHOP_CHECKED}에 확인했어요.
           </p>
 
-          {chips.length > 0 && (
+          {!query && chips.length > 0 && (
             <div className={s.activeChips}>
               {chips.map(({ k, v }) => (
                 <button
@@ -170,7 +188,7 @@ export default function Compare() {
               ))}
             </div>
           ) : (
-            <div className={s.empty}>조건에 맞는 모델이 없어요. 필터를 조금 풀어보세요.</div>
+            <div className={s.empty}>{query ? `"${query}"로 찾은 모델이 없어요.` : "조건에 맞는 모델이 없어요. 필터를 조금 풀어보세요."}</div>
           )}
         </div>
       </div>
