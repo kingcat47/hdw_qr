@@ -90,14 +90,6 @@ export const priceRows: { name: string; ipad: string; android: string; diff: str
   { name: "SRP-352V", ipad: "미확인 (견적 필요)", android: "약 604,500원 (해외가 기준)", diff: "견적 후 비교" },
 ];
 
-export const funnelText: Record<string, string> = {
-  M5: "Wi-Fi·Bluetooth 기본 탑재",
-  M1: "해상도 180dpi·미확인",
-  M3: "용지 부족 센서 없음·미확인",
-  M8: "KC 등록 없음·미확인",
-  last: "필수 기준 충족, 빅솔론 단독형은 확인 가격 최저인 SRP-352V로 대표 비교",
-};
-
 // 공식 출처로 확정한 값 (출처 id는 brief.ts sources)
 export const confirmedText: { item: string; value: string; src: string }[] = [
   { item: "BK3-31 KC", value: "R-R-WHSS-BK3-31 (제조 빅솔론, 2026-09-03 등록)", src: "S1" },

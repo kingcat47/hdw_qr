@@ -243,28 +243,51 @@ export const rows: Row[] = [
   },
 ];
 
-// 깔때기: 탈락 판정 문장에 나온 기준을 이 순서로 봐요. 여러 기준에 걸린 모델은 앞 단계에서 한 번만 세요.
+// 깔때기: 필수 기준을 M1부터 M8까지 순서대로 적용해요.
+// 미충족이거나 확인이 안 되면 그 단계에서 빠지고, 여러 기준에 걸려도 처음 걸린 단계에서 한 번만 세요.
+// 조사 문서 ①~⑤의 표에 재조사(recheck.ts)를 반영한 판정이에요. 국내 판매 여부는 필수 기준이 아니라서 쓰지 않아요.
 export const funnelOrder = [
-  { code: "M5", label: "Wi-Fi·블루투스가 기본으로 들어 있음" },
-  { code: "M1", label: "해상도 180dpi이거나 확인 안 됨" },
-  { code: "M3", label: "용지 부족 센서가 없거나 확인 안 됨" },
-  { code: "M8", label: "KC 등록이 없거나 확인 안 됨" },
+  { code: "M1", label: "해상도", line: "203dpi 이상" },
+  { code: "M2", label: "자동 커터", line: "있음" },
+  { code: "M3", label: "상태 센서", line: "용지 없음·부족·커버 열림" },
+  { code: "M4", label: "연결", line: "유선 USB" },
+  { code: "M5", label: "무선", line: "Wi-Fi·블루투스 미탑재" },
+  { code: "M6", label: "출력 속도", line: "150mm/s 이상 (안)" },
+  { code: "M7", label: "하루 용지", line: "최대 롤 83mm 이상 (안)" },
+  { code: "M8", label: "KC 인증", line: "등록 확인" },
 ];
 
-// 재조사(recheck.ts)로 조사 문서의 탈락 사유가 바뀐 모델.
-// cleared: 확인돼서 더는 탈락 사유가 아닌 기준 / added: 새로 걸린 기준
-// 국내 판매 여부는 필수 기준이 아니라서 탈락 사유로 쓰지 않아요.
-export const funnelRecheck: Record<string, { cleared?: string[]; added?: string[] }> = {
-  "srp-352plusv": { cleared: ["M3", "M8"] },
-  "srp-382plus": { cleared: ["M8"] },
-  vkp80iii: { cleared: ["M1"] },
-  "tm-t20iv": { added: ["M8"] },
+export const dropReasons: Record<string, { code: string; why: string }> = {
+  "srp-330iii": { code: "M1", why: "180dpi" },
+  "tm-t88vii": { code: "M1", why: "180dpi" },
+  "tm-t88vi-dt2": { code: "M1", why: "180dpi" },
+  "k-215r2": { code: "M1", why: "해상도 미공개" },
+  k2: { code: "M1", why: "해상도 미공개 (Wi-Fi도 기본 탑재)" },
+  tsp143iv: { code: "M3", why: "용지 부족 센서 없음" },
+  "ct-s310ii": { code: "M3", why: "용지 부족 센서 없음" },
+  vkp80iii: { code: "M3", why: "용지 부족 센서가 별매 옵션" },
+  pmu3300: { code: "M3", why: "용지 부족 센서가 별매 옵션" },
+  "x-80": { code: "M3", why: "용지 부족 센서가 별매 옵션" },
+  "slk-cb125": { code: "M3", why: "용지 부족을 앱에서 읽는 명령 미확인" },
+  smk3s: { code: "M3", why: "센서 상태를 앱에서 읽는 명령 미확인" },
+  "imin-d4-pro": { code: "M3", why: "개발 문서에 용지 부족 값 없음 (Wi-Fi도 기본 탑재)" },
+  swan2: { code: "M3", why: "개발 문서에 용지 부족 값 없음 (Wi-Fi도 기본 탑재)" },
+  "swan2-pro": { code: "M3", why: "용지 부족 조회 미확인 (Wi-Fi도 기본 탑재)" },
+  "t3-pro-max": { code: "M3", why: "개발 문서에 용지 부족 값 없음 (Wi-Fi도 기본 탑재)" },
+  t2s: { code: "M3", why: "개발 문서에 용지 부족 값 없음 (Wi-Fi도 기본 탑재)" },
+  "d3-mini": { code: "M3", why: "개발 문서에 용지 부족 값 없음 (Wi-Fi도 기본 탑재)" },
+  "imin-d4": { code: "M5", why: "Wi-Fi·블루투스 기본 탑재" },
+  "tm-t20iv": { code: "M8", why: "KC 등록부 검색 결과 없음" },
+  "bk3-21": { code: "M8", why: "KC 등록부 검색 결과 없음" },
+  "bk5-31": { code: "M8", why: "KC 등록부 검색 결과 없음" },
+  "eu-m30": { code: "M8", why: "KC 등록부 검색 결과 없음" },
+  "sk1-311": { code: "M8", why: "KC 등록부 검색 결과 없음" },
+  // 필수 기준은 통과. 같은 빅솔론 단독형이라 확인된 가격이 가장 낮은 SRP-352V로 대표 비교
+  "srp-352plusv": { code: "대표", why: "필수 기준 통과, SRP-352V로 대표 비교" },
+  "srp-382plus": { code: "대표", why: "필수 기준 통과, SRP-352V로 대표 비교" },
 };
 
-export const funnelLast = {
-  label: "필수 기준은 통과. 같은 빅솔론 단독형은 확인된 가격이 가장 낮은 SRP-352V로 대표 비교",
-  ids: ["srp-352plusv", "srp-382plus"],
-};
+export const funnelLast = { code: "대표", label: "모델 선정", line: "빅솔론 단독형은 최저가 1개만" };
 
 export const decisions: { q: string; why: string }[] = [
   { q: "어떤 형태로 갈까요? 키오스크 함체에 넣는 내장형(B), 아니면 기표소에 따로 두는 단독형(A)", why: "형태가 정해져야 후보가 하나로 줄어요. 내장형은 함체를 따로 만들어야 해요." },

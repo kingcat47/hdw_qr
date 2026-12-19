@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { candidates, CHECKED_AT, rows, sources } from "@/data/brief";
+import { candidates, CHECKED_AT, dropReasons, rows, sources } from "@/data/brief";
 import { mustCriteria } from "@/data/criteria";
 import { evidences } from "@/data/models";
 import { results } from "@/data/results";
@@ -14,7 +14,6 @@ import {
   criteriaWhy,
   decisionText,
   finalText,
-  funnelText,
   methodText,
   nextText,
   priceRows,
@@ -33,6 +32,10 @@ export interface Slide {
 const funnel = buildFunnel();
 const mark = { verified: "●", report: "○", warn: "▲", unknown: "✕" } as const;
 const short = (x: string) => x.split(" (")[0];
+const dropList = funnel.steps.flatMap((st) =>
+  st.dropped.map((e) => ({ code: st.code, name: short(e.model.name), why: dropReasons[e.model.id].why })),
+);
+const half = Math.ceil(dropList.length / 2);
 
 export const slides: Slide[] = [
   {
@@ -145,32 +148,39 @@ export const slides: Slide[] = [
   },
   {
     section: "후보 압축",
-    title: `Claude 종합 결과, 모델 ${funnel.total}개 중 ${funnel.steps.at(-2)!.remain}개가 필수 기준 충족, 3개 최종 비교`,
+    title: `필수 기준을 M1부터 순서대로 적용: ${funnel.total}개 → ${funnel.passed}개 충족 → 최종 ${funnel.left.length}개`,
     body: (
-      <div className={s.funnel}>
-        <div className={s.fRow}>
-          <div className={s.fBar} style={{ width: "100%" }}>
-            {funnel.total}
-          </div>
-          <span className={s.fLabel}>조사한 모델</span>
+      <div className={s.gate}>
+        <div className={s.gateHead}>
+          <span>기준 (통과선)</span>
+          <span>남은 모델 (시작 {funnel.total}개)</span>
+          <span>탈락 모델</span>
         </div>
         {funnel.steps.map((st, i) => (
-          <div key={i} className={s.fRow}>
-            <div className={`${s.fBar} ${i === funnel.steps.length - 1 ? s.fEnd : ""}`} style={{ width: `${Math.max(8, (st.remain / funnel.total) * 100)}%` }}>
-              {st.remain}
-            </div>
-            <span className={s.fLabel}>
+          <div key={st.code} className={st.dropped.length ? "" : s.gateSame}>
+            <span>
               <b>
-                −{st.dropped.length} {st.code ? `${st.code} ` : ""}
-                {funnelText[st.code ?? "last"]}
+                {st.code} {st.label}
               </b>
-              <small>{st.dropped.map((e) => e.model.name).join(", ")}</small>
+              <small>{st.line}</small>
+            </span>
+            <span className={s.gateTrack}>
+              <i
+                className={i === funnel.steps.length - 1 ? s.fEnd : ""}
+                style={{ width: `${Math.max(12, (st.remain / funnel.total) * 100)}%` }}
+              >
+                {st.remain}
+              </i>
+            </span>
+            <span>
+              <b>{st.dropped.length ? `−${st.dropped.length}` : "전부 통과"}</b>
+              {st.dropped.map((e) => short(e.model.name)).join(", ")}
             </span>
           </div>
         ))}
       </div>
     ),
-    source: "조사 결과 ①~⑤ 및 공식 출처 확인. 국내 판매 여부는 탈락 기준 아님. TM-m30III는 NFC 허용 여부 결정 전까지 유지",
+    source: "AI 조사 결과 ①~⑤, 공식 자료 확인. 미충족·미확인 시 탈락, 처음 걸린 단계에서 1회 집계. (안)은 제안값. TM-m30III는 NFC 허용 여부 결정 전까지 유지",
   },
   {
     section: "최종 후보",
@@ -331,7 +341,31 @@ export const slides: Slide[] = [
   },
   {
     section: "부록",
-    title: "[부록 1] 최종 후보 사양 비교",
+    title: `[부록 1] 모델별 제외 사유 ${dropList.length}건`,
+    body: (
+      <div className={s.twoEven}>
+        {[dropList.slice(0, half), dropList.slice(half)].map((list, i) => (
+          <table key={i} className={`${s.table} ${s.tableSm}`}>
+            <tbody>
+              {list.map((d) => (
+                <tr key={d.name}>
+                  <td>
+                    <b>{d.code}</b>
+                  </td>
+                  <th>{d.name}</th>
+                  <td>{d.why}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ))}
+      </div>
+    ),
+    source: "AI 조사 결과 ①~⑤, 제조사 공식 자료, 국립전파연구원 적합성평가 검색",
+  },
+  {
+    section: "부록",
+    title: "[부록 2] 최종 후보 사양 비교",
     body: (
       <table className={s.table}>
         <thead>
@@ -370,7 +404,7 @@ export const slides: Slide[] = [
   },
   {
     section: "부록",
-    title: `[부록 2] 공식 출처로 확정한 값 ${confirmedText.length}개`,
+    title: `[부록 3] 공식 출처로 확정한 값 ${confirmedText.length}개`,
     body: (
       <table className={`${s.table} ${s.tableSm}`}>
         <thead>
@@ -395,7 +429,7 @@ export const slides: Slide[] = [
   },
   {
     section: "부록",
-    title: "[부록 3] 직접 확인 출처",
+    title: "[부록 4] 직접 확인 출처",
     body: (
       <ul className={s.srcList}>
         {sources.map((x) => (

@@ -143,29 +143,6 @@ $navy: #13294B;
   color: $navy;
 }
 
-// funnel
-.funnel { display: flex; flex-direction: column; gap: 9px; }
-.fRow { display: grid; grid-template-columns: 430px 1fr; gap: 24px; align-items: center; }
-.fBar {
-  height: 40px;
-  display: grid;
-  place-items: center;
-  justify-self: center;
-  border-radius: 6px;
-  background: #D7E3F4;
-  color: $navy;
-  font-weight: 800;
-}
-.fEnd { background: $navy; color: #fff; }
-.fLabel {
-  display: flex;
-  flex-direction: column;
-  font-size: 16px;
-  line-height: 21px;
-  b { color: #B42318; }
-  small { font-size: 13px; color: #6B7280; }
-}
-
 // columns
 .twoCol { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
 .twoEven { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
@@ -293,4 +270,30 @@ $navy: #13294B;
   &:first-child { background: #F1F6FD; box-shadow: inset 0 0 0 2px $navy; }
   span { font-size: 16px; font-weight: 800; color: $color-text-brand-heavy; }
   strong { display: block; margin: 6px 0 20px; font-size: 27px; line-height: 36px; color: $navy; }
+}
+
+// M1~M8 순차 적용
+.gate {
+  > div {
+    display: grid;
+    grid-template-columns: 290px 340px 1fr;
+    gap: 24px;
+    align-items: center;
+    min-height: 48px;
+    padding: 3px 0;
+    border-bottom: 1px solid #E5E7EB;
+    font-size: 14px;
+    line-height: 19px;
+  }
+  > .gateHead { min-height: 34px; border-bottom: 2px solid $navy; font-size: 15px; font-weight: 800; color: $navy; }
+  b { margin-right: 8px; font-size: 16px; color: $navy; }
+  small { display: block; font-size: 13px; color: #6B7280; }
+  > div:not(.gateHead) > span:last-child b { color: #B42318; }
+  > div.gateSame:not(.gateHead) > span:last-child b { color: #12A150; }
+}
+.gateTrack {
+  display: flex;
+  justify-content: center;
+  i { padding: 6px 0; border-radius: 6px; background: #D9E4F3; font-style: normal; font-size: 16px; font-weight: 800; text-align: center; color: $navy; }
+  .fEnd { background: $navy; color: #fff; }
 }
