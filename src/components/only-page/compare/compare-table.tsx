@@ -7,7 +7,7 @@ import { results } from "@/data/results";
 import ModelImage from "./model-image";
 import { Badge } from "@/components/ui";
 import { finalOf, finalTone } from "@/data/final";
-import PriceLine from "./price-line";
+import PriceLine, { ShopLinks } from "./price-line";
 import RecheckLine from "./recheck-line";
 import s from "./styles.module.scss";
 
@@ -67,6 +67,7 @@ export default function CompareTable({
             {list.map((ev) => (
               <td key={ev.model.id}>
                 <PriceLine model={ev.model.id} />
+                <ShopLinks model={ev.model.id} />
               </td>
             ))}
           </tr>

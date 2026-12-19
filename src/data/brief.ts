@@ -42,6 +42,7 @@ export const sources: Source[] = [
   { id: "S20", title: "국립전파연구원 적합성평가: SRP-350plusV, 파생모델 SRP-352plusV", url: "https://www.rra.go.kr/ko/license/A_b_popup.do?app_no=202217210000222133" },
   { id: "S21", title: "국립전파연구원 적합성평가: SRP-380II, 파생모델 SRP-382plus", url: "https://www.rra.go.kr/ko/license/A_b_popup.do?app_no=202317210000118279" },
   { id: "S22", title: "BarCodeSite: SRP-352plusVK/BEG (USB+이더넷)", url: "https://www.barcodesite.eu/bixolon-srp-350plusv-srp-352plusvk-beg.html" },
+  { id: "S23", title: "RISolutions: SRP-352plusVSK/BEG (USB+시리얼+이더넷)", url: "https://www.risolutions.eu/en/srp-352plusvsk-beg.html" },
 ];
 
 export interface Cell {
@@ -100,7 +101,7 @@ export const candidates: Candidate[] = [
       "국내 제조사라 A/S 받기 쉬워요.",
     ],
     cautions: [
-      "국내 판매처가 없어요. 해외 판매가는 €164.02(VAT 포함)라서 빅솔론이나 대리점에 직접 문의해야 해요.",
+      "국내 판매처가 없어요. 해외 판매가는 약 236,000원(€164.02, VAT 포함)이라서 빅솔론이나 대리점에 직접 문의해야 해요.",
       "이름이 비슷한 SRP-350V는 180dpi라서 안 돼요. 끝자리 352를 꼭 확인해야 해요.",
     ],
   },
@@ -228,7 +229,7 @@ export const rows: Row[] = [
     label: "가격",
     cells: {
       "bk3-31": { value: "228,000원", level: "verified", src: ["S7"], note: "에누리 최저가, 2026-12-18 조회." },
-      "srp-352v": { value: "€164.02 (해외)", level: "warn", src: ["S12", "S9", "S13"], note: "국내 판매처 없음(다나와·쿠팡·컴퓨존·아이포스몰 검색). 독일 유통사 VAT 포함가, 배송비 별도. 국내 유통 형제 모델 SRP-350V(180dpi)는 187,000원." },
+      "srp-352v": { value: "약 236,000원 (해외)", level: "warn", src: ["S12", "S9", "S13"], note: "국내 판매처 없음(다나와·쿠팡·컴퓨존·아이포스몰 검색). 독일 유통사 €164.02, VAT 포함, 배송비 별도. 국내 유통 형제 모델 SRP-350V(180dpi)는 187,000원." },
       "tm-m30iii": { value: "352,000원", level: "verified", src: ["S8"], note: "코스모스몰 판매가 (정상가 450,000원). 701/702 표기는 없어요." },
     },
   },
@@ -314,7 +315,7 @@ export const checks: { item: string; src: string; before: string; after: string;
   { item: "TM-m30III 해상도·속도·롤", src: "S6", before: "203dpi · 300mm/s · 83mm", after: "같음", result: "same" },
   { item: "BK3-31 가격", src: "S7", before: "228,000원", after: "228,000원", result: "same" },
   { item: "TM-m30III 가격", src: "S8", before: "352,000원", after: "352,000원 (정상가 450,000원)", result: "same" },
-  { item: "SRP-352V 가격", src: "S12", before: "국내가 못 찾음", after: "국내 판매처 없음. 해외 €164.02 (VAT 포함)", result: "new" },
+  { item: "SRP-352V 가격", src: "S12", before: "국내가 못 찾음", after: "국내 판매처 없음. 해외 약 236,000원 (€164.02, VAT 포함)", result: "new" },
   { item: "BK3-31 상태 조회", src: "S14", before: "③④ 앱에서 읽는 방법 못 찾음", after: "DLE EOT 명령으로 용지 없음·부족·커버 열림 조회 가능", result: "new" },
   { item: "SRP-352V 상태 조회", src: "S15", before: "④ 못 찾음", after: "DLE EOT 명령으로 용지 없음·부족·커버 열림 조회 가능", result: "new" },
   { item: "장기보존 용지", src: "S19", before: "대부분 못 찾음", after: "후보 3개의 권장 용지 P5047이 보존 12년 등급", result: "new" },

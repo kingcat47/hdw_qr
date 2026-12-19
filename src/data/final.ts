@@ -1,5 +1,6 @@
 // 모델별 최종 판정과 가격. PPT와 같은 데이터(brief.ts의 dropReasons)를 써서 서로 어긋나지 않아요.
 import { dropReasons, funnelLast, funnelOrder } from "@/data/brief";
+import { type Currency, original, toKrw, won } from "@/data/fx";
 
 export type FinalStatus = "final" | "spare" | "out";
 
@@ -29,37 +30,78 @@ export function finalOf(id: string): FinalVerdict {
   return { status: "out", step: i, code: d.code, label: `탈락 · ${d.code} ${funnelOrder[i].label}`, why: d.why };
 }
 
-export interface Price {
-  kr?: string; // 국내가
-  krNum?: number; // 정렬용
-  abroad?: string; // 해외가
-  note?: string;
-  src?: string;
+export interface Shop {
+  name: string;
+  url: string;
+  state: string; // 2026-12-19에 열어본 상태
 }
 
-// 국내가가 있으면 국내가를, 없으면 해외가를 크게 보여줘요. 조사 번호만 있는 값은 다시 확인하지 않은 값이에요.
+export interface Price {
+  kr?: number; // 국내가 (원)
+  abroad?: { amount: number; cur: Currency }; // 해외가 (원화로 환산해서 보여줘요)
+  from?: boolean; // 시작가
+  note?: string;
+  shops: Shop[];
+}
+
+export const SHOP_CHECKED = "2026-12-19";
+
+export const priceText = (p?: Price) => {
+  if (!p || (!p.kr && !p.abroad)) return null;
+  const tail = p.from ? "부터" : "";
+  return p.kr ? won(p.kr) + tail : `약 ${won(toKrw(p.abroad!.amount, p.abroad!.cur))}${tail}`;
+};
+// 국내가와 환산한 해외가를 섞어서 정렬할 때 써요
+export const priceNum = (p?: Price) => p?.kr ?? (p?.abroad ? toKrw(p.abroad.amount, p.abroad.cur) : Infinity);
+export const originalText = (p: Price) => (p.abroad && !p.kr ? original(p.abroad.amount, p.abroad.cur) : null);
+
+const BLOCKED = "접속 확인 화면 때문에 값을 다시 못 봤음";
+
+// 국내가가 있으면 국내가를, 없으면 해외가를 원화로 환산해서 보여줘요. 링크는 전부 판매 페이지예요.
 export const prices: Record<string, Price> = {
-  "bk3-31": { kr: "228,000원", krNum: 228000, note: "이더넷형은 해외 약 30~67만 원대", src: "에누리 최저가 (2026-12-18)" },
-  "srp-352v": { abroad: "€164.02 (약 236,000원)", note: "이더넷형 가격은 미확인", src: "Industry-Electronics, VAT 포함" },
-  "tm-m30iii": { kr: "352,000원", krNum: 352000, note: "이더넷 포함 가격", src: "코스모스몰" },
-  "srp-352plusv": { abroad: "€198.05 (약 285,000원)", note: "이더넷 포함 가격, 해외 품절", src: "BarCodeSite, VAT 포함" },
-  "srp-330iii": { kr: "129,000원", krNum: 129000, src: "조사 ⑤" },
-  "tm-t20iv": { abroad: "$212.99", src: "조사 ④" },
-  "tm-t88vii": { kr: "234,000~319,000원", krNum: 234000, src: "조사 ③" },
-  tsp143iv: { abroad: "$319", src: "조사 ⑤" },
-  "ct-s310ii": { kr: "390,100원", krNum: 390100, note: "오래된 자료", src: "조사 ⑤" },
-  "slk-cb125": { abroad: "$145.60~147.72", src: "조사 ⑤" },
-  "bk3-21": { abroad: "$137.25", src: "조사 ①" },
-  "bk5-31": { kr: "332,500원", krNum: 332500, src: "조사 ②" },
-  "eu-m30": { abroad: "£249.41", src: "조사 ⑤" },
-  vkp80iii: { abroad: "€496.60", src: "조사 ③" },
-  "sk1-311": { abroad: "$346~386.99", src: "조사 ⑤" },
-  pmu3300: { abroad: "£274.79", src: "조사 ⑤" },
-  smk3s: { abroad: "$259~306.32", src: "조사 ⑤" },
-  "imin-d4-pro": { abroad: "€772.27", src: "조사 ⑤" },
-  "swan2-pro": { abroad: "£732.96부터", src: "조사 ⑤" },
-  "t3-pro-max": { abroad: "€1,650.88", src: "조사 ⑤" },
-  t2s: { abroad: "$716.10", src: "조사 ③" },
-  "d3-mini": { abroad: "$389.43", src: "조사 ⑤" },
-  "k-215r2": { kr: "3,146,000원", krNum: 3146000, note: "2024년 소비자가", src: "조사 ③" },
+  "bk3-31": {
+    kr: 228000,
+    note: "USB 기본형. 이더넷형은 해외 약 30~67만 원대",
+    shops: [
+      { name: "에누리", url: "https://price.enuri.com/catalog/98481655", state: "G마켓 최저가, 무료배송" },
+      { name: "다나와", url: "https://prod.danawa.com/info/?pcode=17580554", state: "G마켓·옥션, 무료배송" },
+    ],
+  },
+  "srp-352v": {
+    abroad: { amount: 164.02, cur: "EUR" },
+    note: "VAT 포함, 배송비 약 73,000원 별도. 이더넷형 가격은 미확인",
+    shops: [{ name: "Industry-Electronics", url: "https://industry-electronics.de/bixolon/srp-352vk-beg-352v-usb-vi-sensor-lieske_1310040.htm", state: "독일, 재고 4대" }],
+  },
+  "tm-m30iii": {
+    kr: 352000,
+    note: "이더넷 포함 가격. 주문할 때 옵션에서 이더넷 선택",
+    shops: [{ name: "코스모스몰", url: "https://www.cosmosmall.co.kr/shop.php?g_code=20200408141312337&goPage=GoodDetail", state: "무료배송" }],
+  },
+  "srp-352plusv": {
+    abroad: { amount: 193.59, cur: "EUR" },
+    note: "이더넷 포함 가격, VAT 포함",
+    shops: [{ name: "RISolutions", url: "https://www.risolutions.eu/en/srp-352plusvsk-beg.html", state: "유럽, 재고 13대" }],
+  },
+  "srp-330iii": { kr: 129000, shops: [{ name: "다나와 검색", url: "https://search.danawa.com/dsearch.php?query=SRP-330III", state: "쿠팡 등 판매 중" }] },
+  "tm-t20iv": { abroad: { amount: 212.99, cur: "USD" }, shops: [{ name: "CDW", url: "https://www.cdw.com/product/epson-tm-t20iv-receipt-printer-b-w-thermal-line/8304483", state: "미국, 주문 가능" }] },
+  "tm-t88vii": { kr: 295500, note: "USB+패러럴+유선랜 모델", shops: [{ name: "다나와", url: "https://prod.danawa.com/info/?pcode=18445052", state: "하이하이몰 최저가, 무료배송" }] },
+  tsp143iv: { abroad: { amount: 319, cur: "USD" }, shops: [{ name: "Square Shop", url: "https://squareup.com/shop/hardware/us/en/products/receipt-printer-usb-ethernet", state: "미국" }] },
+  "ct-s310ii": { abroad: { amount: 164.99, cur: "USD" }, note: "예전 국내가는 390,100원(조사 ⑤)", shops: [{ name: "Spartan POS", url: "https://spartanpos.com/products/ct-s310ii-u-bk", state: "미국, 주문 가능" }] },
+  "slk-cb125": { abroad: { amount: 147.72, cur: "USD" }, from: true, shops: [{ name: "Barcodes Inc.", url: "https://www.barcodesinc.com/sewoo/cb125.htm", state: "미국, 일부 모델 재고 있음" }] },
+  "bk3-21": { abroad: { amount: 137.25, cur: "USD" }, from: true, shops: [{ name: "Barcode Factory", url: "https://www.barcodefactory.com/kiosk-printer", state: "미국, 목록에서 BK3-21BA" }] },
+  "bk5-31": { kr: 332500, shops: [{ name: "에누리", url: "https://price.enuri.com/catalog/98481655", state: "BK3-31과 같은 페이지, 무료배송" }] },
+  "eu-m30": { abroad: { amount: 249.41, cur: "GBP" }, note: "VAT 포함, 전원·케이블 별도", shops: [{ name: "Epson UK", url: "https://www.epson.co.uk/en_GB/products/printers/pos-printers/pos-printers/kiosk-printers-%26-mechanisms/epson-eu-m30-%28002%29%3A-usb-%2B-serial%2C-nes%2C-black%2C-no-psu%2C-no-cable/p/32772", state: "영국" }] },
+  vkp80iii: { abroad: { amount: 480.47, cur: "EUR" }, shops: [{ name: "DistriNode", url: "https://distrinode.it/custom-stampante-vkp80iii-usb-rs232-connettore-posteriore-915dx011700300", state: "이탈리아, 주문 가능" }] },
+  "sk1-311": { abroad: { amount: 346, cur: "USD" }, shops: [{ name: "Scan Technology", url: "https://www.scantec.com/p/star-micronics-37963784", state: "미국, 재고 32대" }] },
+  pmu3300: { abroad: { amount: 274.79, cur: "GBP" }, note: "VAT 포함, 전원 별도", shops: [{ name: "The Barcode Warehouse", url: "https://www.thebarcodewarehouse.co.uk/barcode-printers-label-printers/kiosk-printers/citizen-pmu3300u3uxxx/", state: "영국, 2~5일 배송" }] },
+  smk3s: { abroad: { amount: 287.65, cur: "USD" }, shops: [{ name: "Barcodes Inc.", url: "https://www.barcodesinc.com/sewoo/part-smk3s-h120.htm", state: "미국, 재고 있음" }] },
+  "imin-d4-pro": { abroad: { amount: 772.27, cur: "EUR" }, note: "가격은 조사 ⑤ 값", shops: [{ name: "wlw (MagicPOS)", url: "https://www.wlw.at/en/company/magicpos-kassen-it-fachhandel-gmbh-1825847/products/156-zoll-android-imin-d4-pro-touch-kassenhardware-mit-gms-80mm-thermobondrucker-38834194", state: BLOCKED }] },
+  swan2: { abroad: { amount: 571.68, cur: "GBP" }, from: true, note: "VAT 포함. 58mm·80mm 모델 중 최저가", shops: [{ name: "Posso", url: "https://www.posso.co.uk/shop/android-pos", state: "영국, 목록에서 Swan 2 Printer" }] },
+  "swan2-pro": { abroad: { amount: 732.96, cur: "GBP" }, from: true, note: "VAT 포함", shops: [{ name: "Posso", url: "https://www.posso.co.uk/shop/android-pos", state: "영국, 목록에서 Swan 2 Pro Printer" }] },
+  "t3-pro-max": { abroad: { amount: 1650.88, cur: "EUR" }, shops: [{ name: "Shop NFC", url: "https://shopnfc.com/en/sunmi-nfc-terminals/608-sunmi-t3-pro-max-desktop-pos-one-screen-156.html?SubmitCurrency=1&id_currency=1", state: "유럽, 품절" }] },
+  t2s: { abroad: { amount: 716.1, cur: "USD" }, note: "가격은 조사 ③ 값", shops: [{ name: "POSGlobal", url: "https://www.posglobal.com/SUN-P01224009.html", state: BLOCKED }] },
+  "d3-mini": { abroad: { amount: 389.43, cur: "USD" }, from: true, note: "58mm·80mm 모델 중 최저가", shops: [{ name: "Barcodes Inc.", url: "https://www.barcodesinc.com/sunmi/d3-mini.htm", state: "미국, 입고 대기" }] },
+  k2: { abroad: { amount: 1500, cur: "EUR" }, from: true, note: "벽걸이형 24인치", shops: [{ name: "Jarltech", url: "https://jarltech.com/en/sunmi-k2", state: "독일 도매, 재고 0" }] },
+  "k-215r2": { kr: 3146000, note: "2024년 소비자가, 설치비 포함", shops: [{ name: "가격 안내 글", url: "https://blog.naver.com/PostView.naver?blogId=wise4pos&logNo=223403349638", state: "판매 페이지가 아니라 안내 글" }] },
+  "tm-t88vi-dt2": { abroad: { amount: 2122.71, cur: "USD" }, shops: [{ name: "Barcode Hero", url: "https://barcodehero.com/c31ch64a9521", state: "미국, 품절" }] },
 };

@@ -30,7 +30,7 @@ export const finalText: FinalItem[] = [
     tag: "단독형",
     specs: [["속도", "270mm/s"], ["최대 롤", "83mm"], ["무선", "없음"], ["국내가", "미확인"], ["해외가", "약 236,000원"]],
     pros: "빅솔론 명의 KC, 함체 불필요",
-    cons: "국내 견적 필요 (해외가 €164.02는 참고용)",
+    cons: "국내 견적 필요 (해외가는 참고용)",
   },
   {
     id: "tm-m30iii",
@@ -46,7 +46,7 @@ export const caseRows: { k: string; ipad: string; android: string }[] = [
   { k: "USB 직결", ipad: "MFi 칩 탑재 프린터 + 네이티브 앱만 가능", android: "일반 USB 프린터 바로 연결" },
   { k: "웹 연결", ipad: "Safari WebUSB 미지원, USB 불가", android: "Chrome WebUSB 사용 가능" },
   { k: "유선 랜", ipad: "이더넷 모델 + USB-C 어댑터", android: "가능 (USB 사용 시 불필요)" },
-  { k: "승인 절차", ipad: "USB 직결 시 PPID 발급·심사 2~3주, 연 $99", android: "없음" },
+  { k: "승인 절차", ipad: "USB 직결 시 PPID 발급·심사 2~3주, 연 약 13만 원", android: "없음" },
   { k: "보안", ipad: "랜 사용 시 CVE-2026-23767 대응 필요", android: "USB만 사용, 랜 포트 취약점 회피" },
   { k: "추가 구매", ipad: "없음 (보유 iPad 사용)", android: "태블릿 또는 미니PC, 잠금(MDM) 재설정" },
 ];
@@ -65,11 +65,11 @@ export const caseIpad: CaseInfo = {
     { name: "TM-m30III", how: "유선 랜 또는 USB 직결", price: "352,000원 (추가금 없음)", cond: "NFC 허용 필요, USB용 PPID 발급 여부 엡손 확인", best: true },
     { name: "BK3-31", how: "이더넷 옵션 + 유선 랜", price: "해외 약 30~67만 원대", cond: "국내 견적, iOS SDK 지원 여부 빅솔론 확인" },
     { name: "SRP-352V", how: "이더넷 모델 + 유선 랜", price: "국내가·해외가 미확인", cond: "참고: SRP-350V 이더넷 추가금 133,000원" },
-    { name: "SRP-352plusV (예비)", how: "이더넷 기본 탑재 + 유선 랜", price: "해외 약 285,000원", cond: "무선 없는 기본형, 국내 견적 필요. 해외 판매처 품절" },
+    { name: "SRP-352plusV (예비)", how: "이더넷 기본 탑재 + 유선 랜", price: "해외 약 279,000원", cond: "무선 없는 기본형, 국내 견적 필요. 해외 재고 13대" },
   ],
   pros: ["단말 구매비 없음", "보유 기기와 잠금 설정 유지"],
   cons: ["빅솔론 이더넷형은 국내가 미확인, 견적 필요", "랜 사용 시 취약점 대응, USB 사용 시 승인 2~3주"],
-  source: "코스모스몰, koncept-l.pl(BK3-31ZC), 아이포스몰(SRP-350V), 엡손 iOS 앱 승인 절차, BarCodeSite(€198.05, VAT 포함)",
+  source: "코스모스몰, koncept-l.pl(BK3-31ZC), 아이포스몰(SRP-350V), 엡손 iOS 앱 승인 절차, RISolutions(€193.59 환산, VAT 포함)",
 };
 
 export const caseAndroid: CaseInfo = {
@@ -100,7 +100,7 @@ export const confirmedText: { item: string; value: string; src: string }[] = [
   { item: "SRP-352V KC", value: "R-R-BIK-SRP-350V 파생모델 (2022-07-15)", src: "S2" },
   { item: "SRP-352V 해상도·속도", value: "203dpi · 270mm/s", src: "S10" },
   { item: "SRP-352V 인터페이스", value: "USB + 시리얼·패러렐·이더넷 중 택1, 무선 없음", src: "S10" },
-  { item: "SRP-352V 가격", value: "국내 판매처 없음 / 해외 €164.02 (VAT 포함)", src: "S12" },
+  { item: "SRP-352V 가격", value: "국내 판매처 없음 / 해외 약 236,000원 (VAT 포함)", src: "S12" },
   { item: "TM-m30III KC", value: "R-R-EKL-BE-M374B (파생 TM-m30III M374A)", src: "S3" },
   { item: "TM-m30III 사양", value: "203dpi · 300mm/s · 롤 83mm", src: "S6" },
   { item: "TM-m30III 무선", value: "NFC 탑재, Wi-Fi는 USB 동글 옵션", src: "S6" },
@@ -133,3 +133,12 @@ export const criteriaWhy: Record<string, string> = {
   M7: "롤 교체 위한 기표소 출입은 비밀투표 저해",
   M8: "미보유 시 공공 납품 불가",
 };
+
+// 구매처. 2026-12-19에 열어본 판매 페이지
+export const shopRows: { name: string; type: string; price: string; state: string; shop: string; url: string }[] = [
+  { name: "BK3-31", type: "USB 기본형", price: "228,000원", state: "국내, 무료배송", shop: "에누리 (G마켓)", url: "https://price.enuri.com/catalog/98481655" },
+  { name: "BK3-31ZC", type: "이더넷형", price: "약 466,000원", state: "폴란드, 재고 0 (주문 문의)", shop: "koncept-l.pl", url: "https://www.koncept-l.pl/en/kiosk-printer-bixolon-bk3-31zc-3-usb-serial-ether/3-153-39836" },
+  { name: "SRP-352V", type: "USB형", price: "약 236,000원", state: "독일, 재고 4대, 배송비 약 73,000원", shop: "Industry-Electronics", url: "https://industry-electronics.de/bixolon/srp-352vk-beg-352v-usb-vi-sensor-lieske_1310040.htm" },
+  { name: "TM-m30III", type: "이더넷 포함", price: "352,000원", state: "국내, 무료배송", shop: "코스모스몰", url: "https://www.cosmosmall.co.kr/shop.php?g_code=20200408141312337&goPage=GoodDetail" },
+  { name: "SRP-352plusV (예비)", type: "이더넷 포함", price: "약 279,000원", state: "유럽, 재고 13대", shop: "RISolutions", url: "https://www.risolutions.eu/en/srp-352plusvsk-beg.html" },
+];

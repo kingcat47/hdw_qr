@@ -73,8 +73,8 @@ export const constraints: { title: string; body: string; check?: string; links: 
     links: [L.epsonMfi],
   },
   {
-    title: "PPID는 2~3주, 연 $99 (엡손 기준)",
-    body: "PPID 발급 수수료는 따로 없고, Apple Developer Program(연 $99, 약 14만 원)이 필요해요. 엡손 접수부터 PPID 발급까지 보통 5영업일, 그다음 App Store 심사가 1~2주 걸려요.",
+    title: "PPID는 2~3주, 연 약 13만 원 (엡손 기준)",
+    body: "PPID 발급 수수료는 따로 없고, Apple Developer Program(연 약 13만 원, $99)이 필요해요. 엡손 접수부터 PPID 발급까지 보통 5영업일, 그다음 App Store 심사가 1~2주 걸려요.",
     check: "엡손 안내에 수수료 얘기는 없어요. 무료라고 적힌 것도 아니에요.",
     links: [L.epsonMfi, L.apple],
   },
@@ -123,7 +123,7 @@ export const costs: CostRow[] = [
     id: "tm-m30iii",
     name: "엡손 TM-m30III-701/702",
     kind: "단독 완제품",
-    ipad: { how: "USB 직결 또는 유선 랜", cost: "352,000원 + USB 직결이면 PPID (연 $99, 2~3주)" },
+    ipad: { how: "USB 직결 또는 유선 랜", cost: "352,000원 + USB 직결이면 PPID (연 약 13만 원, 2~3주)" },
     android: { how: "USB 직결 또는 유선 랜", cost: "352,000원" },
     notes: [
       "이더넷(RJ45)이 기본이라 랜 버전 추가금이 없어요.",
@@ -153,7 +153,7 @@ export const costs: CostRow[] = [
     name: "빅솔론 SRP-352V",
     kind: "단독 완제품",
     ipad: { how: "이더넷 모델 + 유선 랜", cost: "가격 못 찾음 (견적 필요)" },
-    android: { how: "기본형 USB 직결", cost: "€164.02, 약 236,000원 (해외)" },
+    android: { how: "기본형 USB 직결", cost: "약 236,000원 (해외)" },
     notes: [
       "USB가 기본이고 이더넷은 따로 주문하는 모델이에요. iPad에서 유선으로 쓰려면 이더넷 모델이 필요해요.",
       "참고: 국내에서 파는 SRP-350V(180dpi)는 시리얼 187,000원, 이더넷 320,000원이에요. 13만 원 정도 차이 나요.",
@@ -180,7 +180,7 @@ export const tracks: Track[] = [
     when: "기기를 새로 사기 어려울 때",
     options: [
       { name: "① 유선 랜(이더넷) 연결", body: "MFi와 PPID가 필요 없어요. CVE-2026-23767 대응과 USB-C 이더넷 어댑터가 필요해요." },
-      { name: "② TM-m30III USB 직결 + 네이티브 앱", body: "랜을 안 써도 돼요. PPID 승인과 심사에 2~3주, 연 $99가 들어요. TM-m30III가 USB용 PPID를 받을 수 있는지 먼저 엡손에 확인해야 해요." },
+      { name: "② TM-m30III USB 직결 + 네이티브 앱", body: "랜을 안 써도 돼요. PPID 승인과 심사에 2~3주, 연 약 13만 원이 들어요. TM-m30III가 USB용 PPID를 받을 수 있는지 먼저 엡손에 확인해야 해요." },
     ],
     good: ["단말을 새로 안 사도 돼요."],
     cost: ["웹만으로는 USB 직결이 안 돼요.", "빅솔론은 이더넷 모델을 사야 해서 더 비싸져요.", "TM-m30III를 고르면 NFC(근거리 무선)를 허용할지 정해야 해요."],

@@ -358,6 +358,22 @@
 }
 
 .mcardWhy { font-size: 13px; line-height: 19px; color: $color-text-subtle; word-break: keep-all; }
+.mcardShop { padding: 0 $spacing-16 $spacing-12; }
+.shops { display: flex; flex-wrap: wrap; gap: 6px; }
+.shopLink {
+  display: block;
+  padding: 6px 10px;
+  border: 1px solid $color-border;
+  border-radius: $radius-12;
+  text-decoration: none;
+  color: $color-text;
+  b { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; color: $color-text-brand-heavy; }
+  svg { width: 14px; height: 14px; }
+  small { display: block; font-size: 11px; line-height: 15px; color: $color-text-subtle; word-break: keep-all; }
+  &:hover { background: $color-surface-brand-subtle; }
+}
+.shopNone { font-size: 12px; color: $color-text-subtle; }
+
 .mcardPick { padding: $spacing-10 $spacing-16; label, span { font-size: 14px; } border-top: 1px solid $color-border-subtle; }
 
 .price {
@@ -510,3 +526,5 @@
   font-size: 12px;
   a { color: $color-text-brand-heavy; text-decoration: underline; }
 }
+
+.fxNote { margin: 0 0 $spacing-12; font-size: 12px; line-height: 18px; color: $color-text-subtle; word-break: keep-all; }

@@ -10,7 +10,8 @@ import ModelDetail from "@/components/only-page/compare/model-detail";
 import { VStack } from "@/components/ui";
 import { funnelOrder } from "@/data/brief";
 import { forms } from "@/data/criteria";
-import { finalOf, type FinalStatus, prices } from "@/data/final";
+import { fxLine } from "@/data/fx";
+import { finalOf, type FinalStatus, priceNum, prices, SHOP_CHECKED } from "@/data/final";
 import { evidences, type ModelEvidence } from "@/data/models";
 import s from "@/components/only-page/compare/styles.module.scss";
 
@@ -24,18 +25,18 @@ const presets: { label: string; ids: () => string[] }[] = [
 
 const SORTS = [
   { key: "score", label: "추천순" },
-  { key: "price", label: "국내가 낮은 순" },
+  { key: "price", label: "가격 낮은 순" },
   { key: "name", label: "이름순" },
 ] as const;
 type SortKey = (typeof SORTS)[number]["key"];
 
 const verdicts = Object.fromEntries(evidences.map((e) => [e.model.id, finalOf(e.model.id)]));
-const priceNum = (e: ModelEvidence) => prices[e.model.id]?.krNum ?? Infinity;
+const priceOf = (e: ModelEvidence) => priceNum(prices[e.model.id]);
 const byRank = (a: ModelEvidence, b: ModelEvidence) =>
   verdicts[b.model.id].step - verdicts[a.model.id].step || b.verdicts.length - a.verdicts.length;
 // 국내가가 없는 모델은 맨 뒤로 보내요.
 const byPrice = (a: ModelEvidence, b: ModelEvidence) =>
-  priceNum(a) === priceNum(b) ? byRank(a, b) : priceNum(a) - priceNum(b);
+  priceOf(a) === priceOf(b) ? byRank(a, b) : priceOf(a) - priceOf(b);
 const statusLabel: Record<FinalStatus, string> = { final: "최종 후보", spare: "예비 후보 (기준 통과)", out: "탈락" };
 const makers = [...new Set(evidences.map((e) => e.model.maker))];
 const countOf = (pred: (e: ModelEvidence) => boolean) => evidences.filter(pred).length;
@@ -137,6 +138,10 @@ export default function Compare() {
               </button>
             )}
           </div>
+
+          <p className={s.fxNote}>
+            해외가는 {fxLine}로 환산했고 배송비·관세는 빠져 있어요. 판매 페이지는 {SHOP_CHECKED}에 확인했어요.
+          </p>
 
           {chips.length > 0 && (
             <div className={s.activeChips}>

@@ -45,7 +45,7 @@ const L = {
   enuri: { title: "에누리 BK3-31", url: "https://price.enuri.com/catalog/98481655" },
   cosmos: { title: "코스모스몰 TM-m30III", url: "https://www.cosmosmall.co.kr/shop.php?g_code=20200408141312337&goPage=GoodDetail" },
   ie: { title: "Industry-Electronics SRP-352VK", url: "https://industry-electronics.de/bixolon/srp-352vk-beg-352v-usb-vi-sensor-lieske_1310040.htm" },
-  bcs: { title: "BarCodeSite SRP-352plusVK", url: "https://www.barcodesite.eu/bixolon-srp-350plusv-srp-352plusvk-beg.html" },
+  ris: { title: "RISolutions SRP-352plusV", url: "https://www.risolutions.eu/en/srp-352plusvsk-beg.html" },
   nvd: { title: "미국 취약점 데이터베이스(NVD) CVE-2026-23767", url: "https://nvd.nist.gov/vuln/detail/CVE-2026-23767" },
   vkp: { title: "Custom VKP80III 사양서", url: "https://www.barcodesinc.com/media/pdf/POS-X/vkp80iii.pdf" },
   x80: { title: "Hengstler X-80 사양서", url: "https://www.curcomp.com/wp-content/uploads/2023/06/CCI_X-80.pdf" },
@@ -100,8 +100,8 @@ export const rechecks: Recheck[] = [
   // ---------- M5 무선, C5 가격 ----------
   { model: "tm-m30iii", code: "M5", status: "found", value: "Wi-Fi·블루투스는 없지만 NFC 태그(약 10mm)가 들어 있어요. 허용할지 정해야 해요.", links: [L.m30] },
   { model: "bk3-31", code: "C5", status: "partial", value: "기본형 국내 228,000원. 이더넷형은 국내가를 못 찾았고 해외 약 30~67만 원대예요.", links: [L.enuri] },
-  { model: "srp-352v", code: "C5", status: "partial", value: "국내 판매처를 못 찾았어요. 해외 €164.02 (약 236,000원, VAT 포함).", links: [L.ie] },
-  { model: "srp-352plusv", code: "C5", status: "partial", value: "국내 판매처를 못 찾았어요. 이더넷 포함 해외 €198.05 (약 285,000원, VAT 포함), 2026-12-19 기준 품절.", links: [L.bcs] },
+  { model: "srp-352v", code: "C5", status: "partial", value: "국내 판매처를 못 찾았어요. 해외 약 236,000원 (€164.02, VAT 포함).", links: [L.ie] },
+  { model: "srp-352plusv", code: "C5", status: "partial", value: "국내 판매처를 못 찾았어요. 이더넷 포함 해외 약 279,000원 (€193.59, VAT 포함), 2026-12-19 기준 재고 13대.", links: [L.ris] },
   { model: "tm-m30iii", code: "C5", status: "found", value: "352,000원. 이더넷이 기본이라 추가금이 없어요.", links: [L.cosmos] },
 
   // ---------- M3 센서 ----------

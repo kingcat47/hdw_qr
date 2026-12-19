@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { SHOP_CHECKED } from "@/data/final";
+import { fxLine } from "@/data/fx";
 import { candidates, CHECKED_AT, dropReasons, rows, sources } from "@/data/brief";
 import { mustCriteria } from "@/data/criteria";
 import { evidences } from "@/data/models";
@@ -17,6 +19,7 @@ import {
   methodText,
   nextText,
   priceRows,
+  shopRows,
 } from "./deck-text";
 import { Bullets, CaseTable, FinalCard } from "./slide-parts";
 import s from "./styles.module.scss";
@@ -271,7 +274,7 @@ export const slides: Slide[] = [
             items={[
               "초록 칸은 국내가 확인 모델 중 최저. iPad는 보유 기기 사용 전제",
               "태블릿은 갤럭시 탭 A9+ 출시가 368,500원 적용. 현재가와 다를 수 있어 견적 필요",
-              "iPad USB 직결 시 Apple Developer Program 연 $99 별도 (개발사 계정당, 대수 무관)",
+              "iPad USB 직결 시 Apple Developer Program 연 약 13만 원 별도 (개발사 계정당, 대수 무관)",
               "제외 항목: BK3-31 함체, iPad용 이더넷 어댑터, 거치대, 용지, 예비기",
             ]}
           />
@@ -279,6 +282,46 @@ export const slides: Slide[] = [
       </>
     ),
     source: "에누리, 코스모스몰, 아이포스몰, koncept-l.pl, 디지털데일리(태블릿 출시가)",
+  },
+  {
+    section: "단말별 비교",
+    title: "구매처: BK3-31·TM-m30III는 국내 구매 가능, 빅솔론 단독형은 해외 판매처만 확인",
+    body: (
+      <>
+        <table className={`${s.table} ${s.tableLg}`}>
+          <thead>
+            <tr>
+              <th>모델</th>
+              <th>구성</th>
+              <th>가격</th>
+              <th>판매 상태</th>
+              <th>구매 페이지</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shopRows.map((r) => (
+              <tr key={r.name}>
+                <th>{r.name}</th>
+                <td>{r.type}</td>
+                <td>
+                  <b>{r.price}</b>
+                </td>
+                <td>{r.state}</td>
+                <td>
+                  <a className={s.shopLink} href={r.url} target="_blank" rel="noreferrer">
+                    {r.shop} ↗
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className={s.note}>
+          <Bullets items={["해외 판매처의 한국 배송 여부, 관세, 카드 수수료는 미확인", "해외 제품은 국내 전원 규격과 A/S 확인 필요"]} />
+        </div>
+      </>
+    ),
+    source: `판매 페이지 ${SHOP_CHECKED} 조회, VAT 포함가. 환율 ${fxLine}`,
   },
   {
     section: "결론",

@@ -12,7 +12,7 @@ import {
 } from "@/data/models";
 import { results } from "@/data/results";
 import ModelImage from "./model-image";
-import PriceLine from "./price-line";
+import PriceLine, { ShopLinks } from "./price-line";
 import RecheckLine from "./recheck-line";
 import SizeCompare from "./size-compare";
 import s from "./styles.module.scss";
@@ -66,6 +66,7 @@ export default function ModelDetail({
           <Badge tone={finalTone[v.status]}>{v.label}</Badge>
           <Typo.Caption>{v.why}</Typo.Caption>
           <PriceLine model={m.id} />
+          <ShopLinks model={m.id} />
           <Button
             fullWidth
             variant={selected ? "secondary" : "primary"}

@@ -2,6 +2,7 @@ import { AlertTriangle, CheckCircle2, GitFork, HelpCircle, Lightbulb, Radio, Spa
 import type { ReactNode } from "react";
 
 import { MainLayout } from "@/components/layout";
+import { FX_DATE, fxLine } from "@/data/fx";
 import { SectionTitle } from "@/components/only-page/common/section-title";
 import { Badge, Card, HStack, Typo, VStack } from "@/components/ui";
 import { ComboTable, CostCards, EthernetCost, NfcCard, TrackCards } from "@/components/only-page/connect";
@@ -239,7 +240,7 @@ export default function Conclusion() {
         <NfcCard />
       </Block>
 
-      <Block icon={<Wallet />} title="가격 정리 (원화 환산)" desc="2026-12-17 기준이에요.">
+      <Block icon={<Wallet />} title="가격 정리 (원화 환산)" desc={`환율 ${FX_DATE}, 판매 페이지 2026-12-19 기준이에요.`}>
         <Card padding={24} className={s.full}>
           <VStack gap={12} fullWidth>
             <div>
@@ -261,7 +262,7 @@ export default function Conclusion() {
               ))}
             </div>
             <Typo.Subtext className={s.subtle}>
-              환율: 1 EUR = 1,440.18원(ECB 고시, 2026-12-17), 1 GBP = 1,721.26원(우리은행 매매기준율, 2026-12-17).
+              환율: {fxLine}.
               은행·카드 수수료, 해외 배송비, 관세는 빠져 있어요. SRP-352V는 국내 판매처가 없어서 해외 가격만 있어요. 국내
               판매가는 빅솔론이나 대리점에 문의가 필요해요.
             </Typo.Subtext>
