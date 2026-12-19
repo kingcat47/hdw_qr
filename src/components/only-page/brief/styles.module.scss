@@ -35,7 +35,7 @@
   background: $color-surface-brand-subtle;
   @media (max-width: 900px) { grid-template-columns: 1fr; }
 }
-.verdictTitle { margin: 6px 0 10px; font-size: 32px; line-height: 42px; font-weight: 800; color: $color-text; @media (max-width: 768px) { font-size: 25px; line-height: 33px; } }
+.verdictTitle { margin: 6px 0 10px; font-size: 32px; line-height: 42px; font-weight: 800; color: $color-text; overflow-wrap: anywhere; @media (max-width: 768px) { font-size: 25px; line-height: 33px; } }
 .stats { display: flex; gap: $spacing-12; }
 .stat {
   min-width: 96px;
