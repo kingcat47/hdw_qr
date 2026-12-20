@@ -102,15 +102,6 @@ export interface CostRow {
   links: Link[];
 }
 
-// 같은 프린터를 USB로 쓸 때와 유선 랜으로 쓸 때의 가격 차이
-export const ethernetCost: { name: string; usb: string; lan: string; diff: string; tone: "up" | "same"; links: Link[] }[] = [
-  { name: "빅솔론 BK3-31", usb: "228,000원", lan: "약 30~67만 원대 (해외)", diff: "약 7만~44만 원 더 비쌈", tone: "up", links: [L.enuri, L.bk3z] },
-  { name: "빅솔론 SRP-350III", usb: "170,180원", lan: "283,200원", diff: "113,020원 더 비쌈", tone: "up", links: [L.iiiUsb, L.iiiLan] },
-  { name: "빅솔론 SRP-350V (새 모델)", usb: "187,000원", lan: "320,000원", diff: "133,000원 더 비쌈", tone: "up", links: [L.v350s, L.v350e] },
-  { name: "엡손 TM-T88VII", usb: "295,500원", lan: "295,500원", diff: "추가금 없음 (랜 포함 구성)", tone: "same", links: [L.t88buy] },
-  { name: "엡손 TM-m30III-701/702", usb: "352,000원", lan: "352,000원", diff: "추가금 없음 (기본 탑재)", tone: "same", links: [L.cosmos] },
-];
-
 export const nfc = {
   facts: [
     "프린터에 NFC 태그가 들어 있어요. 13.56MHz 전파를 쓰니까 무선이 맞아요.",

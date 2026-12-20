@@ -5,6 +5,7 @@ import { finalOf, finalTone } from "@/data/final";
 import type { ModelEvidence } from "@/data/models";
 import ModelImage from "./model-image";
 import PriceLine, { ShopLinks } from "./price-line";
+import { hookups } from "@/data/hookup";
 import s from "./styles.module.scss";
 
 // 카드를 누르면 상세 창이 열리고, 아래 체크박스는 나란히 비교 표에 넣고 빼요.
@@ -36,6 +37,12 @@ export default function ModelCard({
           {ev.model.name} <ChevronRight />
         </span>
         <PriceLine model={ev.model.id} />
+        {hookups[ev.model.id] && (
+          <span className={s.mcardLan}>
+            <b>유선 랜</b>
+            {hookups[ev.model.id].lan}
+          </span>
+        )}
         <span className={s.mcardWhy}>{v.why}</span>
       </button>
       <div className={s.mcardShop}>

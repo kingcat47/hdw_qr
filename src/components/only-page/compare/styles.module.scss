@@ -531,3 +531,21 @@
 
 .fxNote { margin: 0 0 $spacing-12; font-size: 12px; line-height: 18px; color: $color-text-subtle; word-break: keep-all; }
 .search { margin-bottom: $spacing-12; }
+
+// 연결 방식별 정보
+.hook {
+  width: 100%;
+  padding: $spacing-12 $spacing-14;
+  border: 1px solid $color-border;
+  border-radius: $radius-12;
+  dl { margin: 6px 0; }
+  dl > div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; font-size: 13px; line-height: 19px; }
+  dt { color: $color-text-subtle; flex-shrink: 0; }
+  dd { margin: 0; font-weight: 700; text-align: right; word-break: keep-all; }
+  small { display: block; font-size: 12px; line-height: 17px; color: $color-text-subtle; word-break: keep-all; }
+}
+.hookTitle { font-size: 14px; }
+.hookWarn { color: $color-text-warning; }
+.hookNone { font-size: 12px; line-height: 17px; color: $color-text-subtle; word-break: keep-all; }
+.hookLinks { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; a { font-size: 12px; color: $color-text-brand-heavy; } }
+.mcardLan { font-size: 13px; line-height: 19px; color: $color-text; b { color: $color-text-subtle; font-weight: 500; margin-right: 4px; } }

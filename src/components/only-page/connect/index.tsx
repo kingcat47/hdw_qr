@@ -1,7 +1,8 @@
 import { Badge, Card, Typo, VStack } from "@/components/ui";
 import type { BadgeTone } from "@/components/ui/badge";
 import ModelImage from "@/components/only-page/compare/model-image";
-import { combos, constraints, costs, ethernetCost, fitLabel, nfc, tracks, type Fit, type Link } from "@/data/connect";
+import { combos, constraints, costs, fitLabel, nfc, tracks, type Fit, type Link } from "@/data/connect";
+import { hookupOrder, hookups, markText, type Mark } from "@/data/hookup";
 import { models } from "@/data/models";
 import s from "./styles.module.scss";
 
@@ -115,31 +116,40 @@ export function CostCards() {
   );
 }
 
-// 이더넷 옵션을 붙이면 얼마나 비싸지는지
-export function EthernetCost() {
+// 통과 모델 8개: SDK, MFi, USB·유선 랜 가격
+export function HookupTable() {
   return (
     <div className={s.scroll}>
       <table className={s.table}>
         <thead>
           <tr>
             <th scope="col">모델</th>
+            <th scope="col">iOS SDK</th>
+            <th scope="col">Android SDK</th>
+            <th scope="col">iPad USB (MFi)</th>
             <th scope="col">USB로 쓸 때</th>
             <th scope="col">유선 랜으로 쓸 때</th>
-            <th scope="col">차이</th>
           </tr>
         </thead>
         <tbody>
-          {ethernetCost.map((r) => (
-            <tr key={r.name}>
-              <th scope="row">
-                {r.name}
-                <Links items={r.links} />
-              </th>
-              <td>{r.usb}</td>
-              <td>{r.lan}</td>
-              <td className={r.tone === "up" ? s.up : s.good}>{r.diff}</td>
-            </tr>
-          ))}
+          {hookupOrder.map((id) => {
+            const h = hookups[id];
+            const m = models.find((x) => x.id === id)!;
+            const mark = (x: Mark) => <span className={x === "yes" ? s.good : s.up}>{markText[x]}</span>;
+            return (
+              <tr key={id}>
+                <th scope="row">
+                  {m.maker === "Epson" ? "엡손" : "빅솔론"} {m.name}
+                  <Links items={h.links} />
+                </th>
+                <td>{mark(h.ios)}</td>
+                <td>{mark(h.android)}</td>
+                <td>{mark(h.mfi)}</td>
+                <td>{h.usb}</td>
+                <td>{h.lan}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

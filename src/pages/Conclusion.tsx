@@ -5,7 +5,7 @@ import { MainLayout } from "@/components/layout";
 import { FX_DATE, fxLine } from "@/data/fx";
 import { SectionTitle } from "@/components/only-page/common/section-title";
 import { Badge, Card, HStack, Typo, VStack } from "@/components/ui";
-import { ComboTable, CostCards, EthernetCost, NfcCard, TrackCards } from "@/components/only-page/connect";
+import { ComboTable, CostCards, HookupTable, NfcCard, TrackCards } from "@/components/only-page/connect";
 import SupportTable from "@/components/only-page/conclusion/support-table";
 import ModelImage from "@/components/only-page/compare/model-image";
 import { models } from "@/data/models";
@@ -257,8 +257,8 @@ export default function Conclusion() {
         <ComboTable />
       </Block>
 
-      <Block icon={<Wallet />} title="모델별 연결 방식과 총비용" desc="같은 프린터도 iPad에 연결하면 이더넷 모델이나 앱 승인이 더 필요할 수 있어요. 가격은 2026-12-19~21에 확인했어요.">
-        <EthernetCost />
+      <Block icon={<Wallet />} title="모델별 연결 방식과 총비용" desc="필수 기준을 통과한 8개 모델이에요. iPad에서 USB로 바로 쓰려면 MFi가 있어야 하고, 없으면 유선 랜으로 연결해요. 가격은 2026-12-19~21에 확인했어요.">
+        <HookupTable />
         <Typo.Subtext className={s.subtle}>
           단독형은 SRP-350III가 iPad든 Android든 가장 싸요. iPad에서는 랜이 들어간 모델(283,200원)을, Android에서는 USB형(170,180원)을 사면 돼요.
           BK3-31은 국내 가격과 해외 가격을 비교한 거라, 정확한 차이는 국내 견적을 받아야 알 수 있어요.

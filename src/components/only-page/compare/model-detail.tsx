@@ -11,6 +11,7 @@ import {
   type ModelEvidence,
 } from "@/data/models";
 import { results } from "@/data/results";
+import HookupBox from "./hookup-box";
 import ModelImage from "./model-image";
 import PriceLine, { ShopLinks } from "./price-line";
 import RecheckLine from "./recheck-line";
@@ -67,6 +68,7 @@ export default function ModelDetail({
           <Typo.Caption>{v.why}</Typo.Caption>
           <PriceLine model={m.id} />
           <ShopLinks model={m.id} />
+          <HookupBox model={m.id} />
           <Button
             fullWidth
             variant={selected ? "secondary" : "primary"}
