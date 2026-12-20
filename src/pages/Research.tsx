@@ -2,9 +2,8 @@ import { useState } from "react";
 
 import { MainLayout } from "@/components/layout";
 import { SectionTitle } from "@/components/only-page/common/section-title";
-import ResultCard from "@/components/only-page/research/result-card";
 import ResultModal from "@/components/only-page/research/result-modal";
-import { Badge, HStack, VStack } from "@/components/ui";
+import { VStack } from "@/components/ui";
 import { results } from "@/data/results";
 import s from "@/components/only-page/research/page.module.scss";
 
@@ -41,22 +40,6 @@ export default function Research() {
               ))}
             </tbody>
           </table>
-        </div>
-        <HStack gap={8} wrap>
-          <Badge tone="success">통과</Badge>
-          <Badge tone="brand">조건부</Badge>
-          <Badge tone="warning">보류</Badge>
-          <Badge tone="danger">탈락</Badge>
-          <span className={s.legendText}>카드 안 후보 칩 색은 각 결과가 직접 내린 판정이에요.</span>
-        </HStack>
-      </VStack>
-
-      <VStack gap={16} fullWidth>
-        <SectionTitle title="결과별 조사 방식" desc="추천, 후보, 판정 방식, 출처 수준을 카드로 정리했어요." />
-        <div className={s.cards}>
-          {results.map((r) => (
-            <ResultCard key={r.no} data={r} onOpen={() => setOpenNo(r.no)} />
-          ))}
         </div>
       </VStack>
 

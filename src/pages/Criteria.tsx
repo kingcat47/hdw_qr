@@ -1,33 +1,14 @@
-import { ArrowRight, ShieldCheck, SlidersHorizontal } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-
+import { ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { MainLayout } from "@/components/layout";
 import { SectionTitle } from "@/components/only-page/common/section-title";
 import CriteriaItem from "@/components/only-page/criteria/criteria-item";
-import { Button, Card, HStack, Typo, VStack } from "@/components/ui";
-import { compareCriteria, forms, mustCriteria, process } from "@/data/criteria";
+import { Card, HStack, Typo, VStack } from "@/components/ui";
+import { compareCriteria, forms, mustCriteria } from "@/data/criteria";
 import s from "@/components/only-page/criteria/styles.module.scss";
 
 export default function Criteria() {
-  const navigate = useNavigate();
-
   return (
     <MainLayout>
-      <VStack gap={16} fullWidth>
-        <SectionTitle title="조사한 기계 형태 3가지" desc="다섯 AI 모두 같은 형태 구분으로 후보를 찾았어요." />
-        <div className={s.formGrid}>
-          {forms.map((f) => (
-            <Card key={f.code} tone="subtle" padding={20}>
-              <VStack gap={6}>
-                <span className={s.formCode}>형태 {f.code}</span>
-                <Typo.BodyLarge className={s.formName}>{f.name}</Typo.BodyLarge>
-                <Typo.Subtext className={s.subtle}>{f.desc}</Typo.Subtext>
-              </VStack>
-            </Card>
-          ))}
-        </div>
-      </VStack>
-
       <VStack gap={16} fullWidth>
         <SectionTitle
           title={
@@ -60,26 +41,20 @@ export default function Criteria() {
         </div>
       </VStack>
 
-      <Card tone="brand" padding={32}>
-        <VStack gap={16} fullWidth>
-          <Typo.BodyLarge className={s.formName}>진행 방식</Typo.BodyLarge>
-          <ol className={s.process}>
-            {process.map((p) => (
-              <li key={p}>
-                <Typo.Body>{p}</Typo.Body>
-              </li>
-            ))}
-          </ol>
-          <HStack gap={8} wrap>
-            <Button size="large" trailingIcon={<ArrowRight />} onClick={() => navigate("/research")}>
-              모델별 조사 보러 가기
-            </Button>
-            <Button size="large" variant="secondary" onClick={() => navigate("/result")}>
-              결과 바로 보기
-            </Button>
-          </HStack>
-        </VStack>
-      </Card>
+      <VStack gap={16} fullWidth>
+        <SectionTitle title="기계 형태 3가지" />
+        <div className={s.formGrid}>
+          {forms.map((f) => (
+            <Card key={f.code} tone="subtle" padding={20}>
+              <VStack gap={6}>
+                <span className={s.formCode}>형태 {f.code}</span>
+                <Typo.BodyLarge className={s.formName}>{f.name}</Typo.BodyLarge>
+                <Typo.Subtext className={s.subtle}>{f.desc}</Typo.Subtext>
+              </VStack>
+            </Card>
+          ))}
+        </div>
+      </VStack>
     </MainLayout>
   );
 }

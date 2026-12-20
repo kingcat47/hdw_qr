@@ -5,5 +5,4 @@ export { default as Deck } from "./Deck";
 export { default as Criteria } from "./Criteria";
 export { default as Home } from "./Home";
 export { default as LoginPage } from "./Login";
-export { default as Method } from "./Method";
 export { default as Research } from "./Research";

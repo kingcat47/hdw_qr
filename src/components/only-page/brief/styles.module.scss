@@ -257,26 +257,3 @@
 }
 
 // ---------- method ----------
-.steps {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: $spacing-12;
-  @media (max-width: 1000px) { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: 600px) { grid-template-columns: 1fr; }
-}
-.step {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: $spacing-20;
-  border-radius: $radius-16;
-  background: $color-surface-subtle;
-}
-.stepNo { font-size: 13px; font-weight: 800; color: $color-text-brand-heavy; }
-.stepTitle { font-size: 16px; font-weight: 700; color: $color-text; }
-.stepBody { font-size: 14px; line-height: 21px; color: $color-text-subtle; }
-.res_same { color: $color-text-success; font-weight: 700; white-space: nowrap; }
-.res_diff { color: $color-text-warning; font-weight: 700; white-space: nowrap; }
-.res_new { color: $color-text-danger; font-weight: 700; white-space: nowrap; }
-.limits { margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px; color: $color-text; }

@@ -44,7 +44,7 @@ export default function Brief() {
       </VStack>
 
       <VStack gap={16} fullWidth>
-        <SectionTitle title={`${evidences.length}개에서 3개로 줄어든 과정`} desc="단계마다 몇 개가 어떤 기준 때문에 빠졌는지예요." />
+        <SectionTitle title={`${evidences.length}개에서 3개로 줄어든 과정`} desc="AI 5개가 같은 기준으로 모델을 찾고, 최종 후보의 핵심 값은 공식 페이지에서 다시 확인했어요." />
         <Card tone="default" padding={24}>
           <Funnel />
         </Card>
@@ -111,11 +111,11 @@ export default function Brief() {
       </div>
 
       <VStack gap={16} fullWidth>
-        <SectionTitle title="더 보기" desc="조사 방법과 근거 자료예요." />
+        <SectionTitle title="더 보기" desc="평가 기준과 근거 자료예요." />
         <div className={s.appx}>
-          <Link to="/method" className={s.appxCard}>
-            <strong>조사 방법</strong>
-            <span>기준을 어떻게 세웠고, 어떻게 교차 검증했는지</span>
+          <Link to="/criteria" className={s.appxCard}>
+            <strong>평가 기준</strong>
+            <span>필수 기준 8개와 비교 기준 8개, 각각 필요한 이유</span>
           </Link>
           <Link to="/compare" className={s.appxCard}>
             <strong>부록 A · 모델 {evidences.length}개 전체</strong>

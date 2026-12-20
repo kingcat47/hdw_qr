@@ -302,31 +302,3 @@ export const askMakers: { to: string; items: string[] }[] = [
   { to: "한국엡손", items: ["TM-m30III-701/702가 KC 등록 모델 M374A, M374B 중 어느 쪽인지", "NFC가 없는 모델이 있는지, 끌 수 있는지, 태그 내용을 밖에서 바꿀 수 있는지"] },
   { to: "공통", items: ["실물을 빌려 QR 영수증 한 장 출력 시간을 직접 재보기"] },
 ];
-
-export const checks: { item: string; src: string; before: string; after: string; result: "same" | "diff" | "new" }[] = [
-  { item: "BK3-31 KC", src: "S1", before: "R-R-WHSS-BK3-31 (②⑤)", after: "같은 번호. 신청자 더블에이치솔루션, 제조자 빅솔론", result: "same" },
-  { item: "SRP-352V KC", src: "S2", before: "R-R-BIK-SRP-350V 파생 SRP-352V (②)", after: "같음", result: "same" },
-  { item: "TM-m30III KC", src: "S3", before: "R-R-EKL-BE-M374B (②)", after: "같은 번호. 등록 모델명은 M374B / 파생 TM-m30III M374A", result: "same" },
-  { item: "BK3-31 해상도·속도", src: "S11", before: "203dpi · 250mm/s", after: "203dpi · 250mm/s", result: "same" },
-  { item: "BK3-31 롤 지름", src: "S11", before: "150mm (③만 120mm)", after: "80/102/120/150mm 선택, 최대 150mm", result: "same" },
-  { item: "SRP-352V 속도", src: "S10", before: "270mm/s", after: "270mm/s (300mm/s는 SRP-350V 값)", result: "same" },
-  { item: "SRP-352V 무선", src: "S10", before: "② 무선 옵션 있음 / ④ 없음", after: "옵션은 시리얼·패러렐·이더넷뿐. ④가 맞아요", result: "diff" },
-  { item: "TM-m30III 무선", src: "S6", before: "② 701/702는 무선 없음", after: "NFC: Yes, Wi-Fi는 USB 동글 옵션", result: "new" },
-  { item: "TM-m30III 해상도·속도·롤", src: "S6", before: "203dpi · 300mm/s · 83mm", after: "같음", result: "same" },
-  { item: "BK3-31 가격", src: "S7", before: "228,000원", after: "228,000원", result: "same" },
-  { item: "TM-m30III 가격", src: "S8", before: "352,000원", after: "352,000원 (정상가 450,000원)", result: "same" },
-  { item: "SRP-352V 가격", src: "S12", before: "국내가 못 찾음", after: "국내 판매처 없음. 해외 약 236,000원 (€164.02, VAT 포함)", result: "new" },
-  { item: "BK3-31 상태 조회", src: "S14", before: "③④ 앱에서 읽는 방법 못 찾음", after: "DLE EOT 명령으로 용지 없음·부족·커버 열림 조회 가능", result: "new" },
-  { item: "SRP-352V 상태 조회", src: "S15", before: "④ 못 찾음", after: "DLE EOT 명령으로 용지 없음·부족·커버 열림 조회 가능", result: "new" },
-  { item: "장기보존 용지", src: "S19", before: "대부분 못 찾음", after: "후보 3개의 권장 용지 P5047이 보존 12년 등급", result: "new" },
-  { item: "SRP-352plusV KC", src: "S20", before: "번호 못 찾음 (①은 탈락)", after: "R-R-BIK-SRP-350plusV 파생모델로 등록", result: "new" },
-  { item: "SRP-382plus KC", src: "S21", before: "번호 못 찾음 (①은 탈락)", after: "R-R-BIK-SRP-380II 파생모델로 등록", result: "new" },
-];
-
-export const limits = [
-  "실물로 출력해보지는 않았어요. 특히 QR 출력 시간은 실측이 필요해요.",
-  "BK3-31과 SRP-352V는 빅솔론 공식 스펙시트를 직접 열어 확인했어요. ○로 표시한 값은 조사 문서가 인용한 값이에요.",
-  "재조사한 값은 대부분 제조사 자료 하나에서 확인했어요. 같은 값을 제조사 밖 자료로 한 번 더 맞춰본 건 일부예요.",
-  "못 찾은 값: SRP-352V 국내 판매가, 나라장터 등록 여부, 펌웨어 서명 검증.",
-  "가격은 조회한 날 기준이라 바뀔 수 있어요.",
-];

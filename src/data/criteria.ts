@@ -114,12 +114,6 @@ export const compareCriteria: Criterion[] = [
   },
 ];
 
-export const process = [
-  "위 기준 리스트 확정",
-  "기준마다 통과선과 점수 구간 정하기",
-  "역할을 나눠 동시에 조사 (투표자 수 데이터, 인쇄 방식, 기계 형태별 후보, 가격·조달)",
-];
-
 export const forms = [
   { code: "A", name: "단독 영수증 프린터", desc: "단말에 USB로 연결하는 일반 영수증 프린터" },
   { code: "B", name: "키오스크 내장형 모듈", desc: "함체 안에 넣는 키오스크용 프린터 모듈" },

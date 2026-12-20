@@ -22,12 +22,3 @@
 
 .no { font-size: 20px; font-weight: 700 !important; color: $color-text-brand-heavy; }
 .muted { color: $color-text-subtle; }
-.legendText { font-size: 13px; color: $color-text-subtle; align-self: center; }
-
-.cards {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: $spacing-20;
-  @media (max-width: 960px) { grid-template-columns: 1fr; }
-}

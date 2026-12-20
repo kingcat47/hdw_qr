@@ -17,7 +17,7 @@ export default function Header() {
           </Link>
           <nav className={s.items} aria-label="주요 메뉴">
             <HeaderItem text={"요약"} icon={Trophy} href={"/"} isActive={pathname === "/"} />
-            <HeaderItem text={"조사 방법"} icon={BookOpen} href={"/method"} isActive={pathname.startsWith("/method")} />
+            <HeaderItem text={"평가 기준"} icon={BookOpen} href={"/criteria"} isActive={pathname.startsWith("/criteria")} />
             <HeaderItem text={"PPT"} icon={Presentation} href={"/deck"} isActive={pathname.startsWith("/deck")} />
             <span className={s.divider}>부록</span>
             <HeaderItem text={"모델 전체"} icon={Columns3} href={"/compare"} isActive={pathname.startsWith("/compare")} />
