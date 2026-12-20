@@ -14,11 +14,27 @@ export interface ModelInfo {
   form: Form;
   image?: string;
   imageNote?: string;
+  size?: string; // AI 조사 표에 없는 모델만: 제조사 사양의 크기
+  added?: boolean; // AI 5개 조사 뒤에 따로 확인해서 넣은 모델
   aliases: Record<number, string>;
 }
 
 export const models: ModelInfo[] = [
   // ---------- 형태 A ----------
+  {
+    id: "srp-350iii", name: "SRP-350III", maker: "BIXOLON", form: "A", image: "/models/srp-350iii.png",
+    imageNote: "빅솔론 공식 제품 페이지", size: "145×204×146mm", added: true, aliases: {},
+  },
+  {
+    id: "srp-350v", name: "SRP-350V", maker: "BIXOLON", form: "A", image: "/models/srp-352v.png",
+    imageNote: "빅솔론 SRP-350V/352V 공용 제품 페이지 사진", size: "145×204×146mm", added: true, aliases: {},
+  },
+  {
+    id: "srp-q300", name: "SRP-Q300", maker: "BIXOLON", form: "A", image: "/models/srp-q300.png",
+    imageNote: "빅솔론 SRP-Q300 시리즈 공용 사진", added: true, aliases: {},
+  },
+  { id: "slk-ts400", name: "SLK-TS400", maker: "Sewoo", form: "A", added: true, aliases: {} },
+  { id: "tm-t83iii", name: "TM-T83III", maker: "Epson", form: "A", added: true, aliases: {} },
   {
     id: "srp-352v", name: "SRP-352V", maker: "BIXOLON", form: "A", image: "/models/srp-352v.png",
     imageNote: "빅솔론 SRP-350V/352V 공용 제품 페이지 사진",
@@ -297,6 +313,8 @@ const num = (s: string) => Math.max(...s.split("~").map(Number));
 
 export function sizesOf(ev: ModelEvidence): SizeInfo[] {
   const out: SizeInfo[] = [];
+  const own = ev.model.size?.match(/(\d+)×(\d+)×(\d+)mm/);
+  if (own) out.push({ w: +own[1], d: +own[2], h: +own[3], raw: ev.model.size!, mark: "제조사 사양", confidence: "ok" });
   for (const f of ev.byCode.C2) {
     const m = f.value.match(/(\d+(?:\.\d+)?(?:~\d+(?:\.\d+)?)?)\s*[×xX]\s*(\d+(?:\.\d+)?(?:~\d+(?:\.\d+)?)?)\s*[×xX]\s*(\d+(?:\.\d+)?(?:~\d+(?:\.\d+)?)?)\s*mm/);
     if (m) out.push({ w: num(m[1]), d: num(m[2]), h: num(m[3]), raw: f.value, mark: f.mark, confidence: f.confidence });

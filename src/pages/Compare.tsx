@@ -18,7 +18,7 @@ import s from "@/components/only-page/compare/styles.module.scss";
 
 const norm = (v: string) => v.toLowerCase().replace(/[\s-]/g, "");
 
-const FINAL = ["bk3-31", "srp-352v", "tm-m30iii"];
+const FINAL = ["srp-350iii", "bk3-31", "tm-t88vii"];
 
 const presets: { label: string; ids: () => string[] }[] = [
   { label: "최종 후보 3개", ids: () => FINAL },
@@ -36,7 +36,9 @@ type SortKey = (typeof SORTS)[number]["key"];
 const verdicts = Object.fromEntries(evidences.map((e) => [e.model.id, finalOf(e.model.id)]));
 const priceOf = (e: ModelEvidence) => priceNum(prices[e.model.id]);
 const byRank = (a: ModelEvidence, b: ModelEvidence) =>
-  verdicts[b.model.id].step - verdicts[a.model.id].step || b.verdicts.length - a.verdicts.length;
+  verdicts[b.model.id].step - verdicts[a.model.id].step ||
+  FINAL.indexOf(a.model.id) - FINAL.indexOf(b.model.id) ||
+  b.verdicts.length - a.verdicts.length;
 // 국내가가 없는 모델은 맨 뒤로 보내요.
 const byPrice = (a: ModelEvidence, b: ModelEvidence) =>
   priceOf(a) === priceOf(b) ? byRank(a, b) : priceOf(a) - priceOf(b);
@@ -199,7 +201,7 @@ export default function Compare() {
       <VStack gap={12} fullWidth>
         <SectionTitle
           title="나란히 비교"
-          desc="카드에서 “나란히 비교”를 체크한 모델이에요. 셀 색: 초록 ✅ 공식 확인 · 노랑 🟡 간접 근거 · 회색 ❓ 확인 못 함 · 빨강 미충족. 테두리 있는 “재조사” 칸은 2026-12-18에 다시 찾은 값이에요."
+          desc="카드에서 “나란히 비교”를 체크한 모델이에요. 셀 색: 초록 ✅ 공식 확인 · 노랑 🟡 간접 근거 · 회색 ❓ 확인 못 함 · 빨강 미충족. 테두리 있는 “재조사” 칸은 2026-12-18~21에 다시 찾은 값이에요."
         />
         <div className={s.tray}>
           <span className={s.trayLabel}>빠르게 고르기</span>

@@ -59,6 +59,18 @@ const L = {
   k2Dev: { title: "SUNMI K2 프린트 개발 문서", url: "https://file.cdn.sunmi.com/SUNMIDOCS/Sunmi-k2-Print-Service-Development-Documentation.pdf" },
   imin1: { title: "iMin 프린터 SDK 문서 1.8", url: "https://oss-sg.imin.sg/docs/en/PrinterSDK.html" },
   imin2: { title: "iMin 프린터 SDK 2.0 문서", url: "https://imin-sg-resources.oss-ap-southeast-1.aliyuncs.com/docs/demo/iMinPrinterSDK2.0%20Developer%20Documentation.pdf" },
+  iii: { title: "SRP-350III 공식 브로슈어", url: "https://cdn.shopify.com/s/files/1/0919/5020/files/SRP-350III.pdf" },
+  iiiMan: { title: "SRP-350/352III 사용자 매뉴얼 1.04 (17, 23쪽)", url: "https://www.koncept-l.pl/file/44381/srp-350iii_manual_eng.pdf" },
+  iiiUsb: { title: "다나와 SRP-350III USB", url: "https://prod.danawa.com/info/?pcode=2891359" },
+  iiiLan: { title: "다나와 SRP-350III USB+유선랜", url: "https://prod.danawa.com/info/?pcode=10450899" },
+  v350ss: { title: "빅솔론 SRP-350V/352V 스펙시트", url: "https://bixoloneu.com/wp-content/uploads/2025/04/SS_SRP-350V_EN_JAN25_V1.pdf" },
+  v350s: { title: "아이포스몰 SRP-350V USB+시리얼", url: "https://iposmall.com/goods/goods_view.php?goodsNo=1000001575" },
+  v350e: { title: "아이포스몰 SRP-350V USB+이더넷", url: "https://iposmall.com/goods/goods_view.php?goodsNo=1000001574" },
+  q300: { title: "빅솔론 SRP-Q300 시리즈 스펙시트", url: "https://bixoloneu.com/wp-content/uploads/2025/04/SS_SRP-Q300Series_EN_FEB25_V2.pdf" },
+  ts400: { title: "SLK-TS400 사용설명서 (25쪽)", url: "http://qr-sewoo.com/files/702aa472-3fff-4a80-a6e1-5f1582e1e12f/downloads/SEWOO_SLK-TS400_Series_USERS_MANUAL_KOR_202508.pdf" },
+  t83: { title: "한국엡손 TM-T83III", url: "https://www.epson.co.kr/TM-T83III" },
+  t88: { title: "Epson TM-T88VII 기술참조문서 Rev.A", url: "https://files.support.epson.com/pdf/pos/bulk/tm-t88vii_trg_en_reva.pdf" },
+  dleEot: { title: "엡손 DLE EOT 명령 (지원 모델 목록)", url: "https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/dle_eot.html" },
 } satisfies Record<string, Link>;
 
 const paper12 = "제조사 권장 용지에 P5047이 있고, 이 용지는 12년 보존 등급이에요 (용지 제조사 자료).";
@@ -67,7 +79,32 @@ const cve = "제조사 이름으로 NVD 검색 0건. 다만 CVE-2026-23767은 ES
 const each = (ids: string[], code: CriteriaCode, status: RecheckStatus, value: string, links: Link[]): Recheck[] =>
   ids.map((model) => ({ model, code, status, value, links }));
 
+const spec = (model: string, links: Link[], vals: Partial<Record<CriteriaCode, string>>): Recheck[] =>
+  Object.entries(vals).map(([code, value]) => ({ model, code: code as CriteriaCode, status: "found", value: value!, links }));
+
 export const rechecks: Recheck[] = [
+  // ---------- 2026-12-21: M1을 180dpi로 낮추면서 다시 본 모델 ----------
+  ...spec("srp-350iii", [L.iii], {
+    M1: "180dpi", M2: "있음 (수명 180만 컷)", M4: "USB 2.0 기본, 시리얼·패러렐·이더넷 중 하나 추가", M5: "사양에 무선이 없어요.", M6: "250mm/s", M7: "83mm",
+    C1: "헤드 150km, 커터 180만 컷, MCBF 7,000만 줄", C2: "145×204×146mm, 1.55kg", C4: "iOS·Android SDK 있음",
+  }),
+  { model: "srp-350iii", code: "M3", status: "found", value: "용지 없음, 용지 부족, 커버 열림 센서가 다 있고, 앱에서 읽는 DLE EOT 명령의 지원 모델이에요.", links: [L.iii, L.poscmd] },
+  { model: "srp-350iii", code: "M8", status: "found", value: "적합등록 확인 (빅솔론, 2013-10-22). 번호는 MSIP-REM-BIK-SRP-350III.", links: [kc("201317100000193050")] },
+  { model: "srp-350iii", code: "C5", status: "found", value: "USB 170,180원, USB+유선랜 283,200원 (다나와 최저가, 2026-12-21).", links: [L.iiiUsb, L.iiiLan] },
+  { model: "srp-350iii", code: "C8", status: "partial", value: "권장 용지는 TF50KS-E, PD 160R, P350이에요. 몇 년 보존되는 용지인지는 못 찾았어요.", links: [L.iiiMan] },
+  ...spec("srp-350v", [L.v350ss], {
+    M1: "180dpi", M4: "USB 2.0 기본, 시리얼·패러렐·이더넷 중 하나 추가", M5: "사양에 무선이 없어요.", M6: "300mm/s", M7: "83mm", C2: "145×204×146mm, 1.6kg", C4: "iOS·Android·웹 SDK 있음",
+  }),
+  { model: "srp-350v", code: "M2", status: "found", value: "있음 (SRP-352V와 같은 매뉴얼)", links: [L.v352] },
+  { model: "srp-350v", code: "M3", status: "found", value: "용지 없음, 용지 부족, 커버 열림 센서가 다 있고, 앱에서 읽는 DLE EOT 명령의 지원 모델이에요.", links: [L.v350ss, L.poscmd] },
+  { model: "srp-350v", code: "M8", status: "found", value: "R-R-BIK-SRP-350V (빅솔론, 2022-07-15).", links: [kc("202217210000218045")] },
+  { model: "srp-350v", code: "C5", status: "found", value: "USB+시리얼 187,000원, USB+이더넷 320,000원 (2026-12-21).", links: [L.v350s, L.v350e] },
+  ...spec("srp-q300", [L.q300], { M1: "180dpi", M3: "용지 없음과 커버 열림뿐이에요. 용지 부족 센서가 없어요.", M6: "220mm/s", M7: "80mm" }),
+  ...spec("slk-ts400", [L.ts400], { M1: "180dpi", M3: "용지 없음과 커버 열림뿐이에요. 용지 부족 센서가 없어요.", M4: "USB+시리얼", M6: "220mm/s", M7: "83mm" }),
+  ...spec("tm-t83iii", [L.t83], { M1: "203dpi", M2: "있음 (부분 절단)", M3: "용지 없음과 커버 열림뿐이에요. 용지 부족 센서가 없어요.", M4: "USB+시리얼 또는 이더넷 전용", M6: "200mm/s", C1: "헤드 100km, 커터 150만 컷, MCBF 6,000만 줄" }),
+  { model: "tm-t88vii", code: "M3", status: "found", value: "용지 부족 센서가 있고, 앱에서 읽는 DLE EOT 명령의 지원 모델이에요.", links: [L.t88, L.dleEot] },
+  { model: "tm-t88vii", code: "M5", status: "found", value: "NFC 태그가 들어 있어요. Wi-Fi는 따로 꽂는 옵션이고, 블루투스가 들어간 모델도 있어서 살 때 구성을 확인해야 해요.", links: [L.t88] },
+
   // ---------- M8 KC ----------
   { model: "srp-352plusv", code: "M8", status: "found", value: "R-R-BIK-SRP-350plusV. 파생모델에 SRP-352plusV가 적혀 있어요 (빅솔론, 2022-07-20).", links: [kc("202217210000222133")] },
   { model: "srp-382plus", code: "M8", status: "found", value: "R-R-BIK-SRP-380II. 파생모델에 SRP-382plus가 적혀 있어요 (빅솔론, 2023-04-11).", links: [kc("202317210000118279")] },
@@ -135,7 +172,7 @@ export const rechecks: Recheck[] = [
   { model: "bk5-31", code: "C8", status: "found", value: paper12, links: [L.bk51, L.p5047] },
   { model: "srp-352v", code: "C8", status: "found", value: paper12, links: [L.v352, L.p5047] },
   { model: "srp-352plusv", code: "C8", status: "found", value: paper12, links: [L.vp352, L.p5047] },
-  ...([["tm-m30iii", L.m30], ["tm-t20iv", L.t20]] as const).map(([model, doc]): Recheck => ({
+  ...([["tm-m30iii", L.m30], ["tm-t20iv", L.t20], ["tm-t88vii", L.t88]] as const).map(([model, doc]): Recheck => ({
     model, code: "C8", status: "found",
     value: "지정 용지에 P5047(12년)과 Koehler KT FA·KT PF 계열(최소 10년)이 있어요 (용지 제조사 자료).",
     links: [doc, L.p5047, L.koehler],

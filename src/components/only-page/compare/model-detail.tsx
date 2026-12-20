@@ -53,7 +53,7 @@ export default function ModelDetail({
       open
       onClose={onClose}
       title={`${m.maker} ${m.name}`}
-      description={`형태 ${m.form} · 결과 5개 중 ${ev.verdicts.length}개가 조사했어요.`}
+      description={m.added ? `형태 ${m.form} · AI 조사 뒤에 따로 확인해서 넣은 모델이에요.` : `형태 ${m.form} · 결과 5개 중 ${ev.verdicts.length}개가 조사했어요.`}
     >
       <div className={s.detail}>
         <div className={s.detailSide}>
@@ -105,6 +105,9 @@ export default function ModelDetail({
                 <Typo.BodyLarge className={s.detailH}>
                   AI별 처음 의견 (원문 그대로, 최종 판정은 왼쪽)
                 </Typo.BodyLarge>
+                {!ev.verdicts.length && (
+                  <Typo.Caption className={s.subtle}>AI 조사 표에는 없던 모델이에요. 아래 “재조사” 칸의 값을 봐 주세요.</Typo.Caption>
+                )}
                 {ev.verdicts.map((o) => {
                   const why = mentions.filter((x) => x.resultNo === o.resultNo);
                   return (
@@ -153,7 +156,7 @@ export default function ModelDetail({
                         <span className={s.rowName}>{nameOf[code]}</span>
                       </div>
                       <ul className={s.findings}>
-                        {ev.byCode[code].length === 0 && (
+                        {ev.byCode[code].length === 0 && !m.added && (
                           <li className={s.none}>조사 값 없음</li>
                         )}
                         {ev.byCode[code].map((x, i) => (

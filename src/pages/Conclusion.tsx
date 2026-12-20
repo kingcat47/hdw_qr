@@ -17,8 +17,8 @@ import s from "@/components/only-page/conclusion/styles.module.scss";
 
 const imageIdOf: Record<string, string> = {
   "빅솔론 BK3-31": "bk3-31",
-  "빅솔론 SRP-352V": "srp-352v",
-  "엡손 TM-m30III-701/702": "tm-m30iii",
+  "빅솔론 SRP-350III": "srp-350iii",
+  "엡손 TM-T88VII": "tm-t88vii",
 };
 
 const finalPicks: {
@@ -41,10 +41,10 @@ const finalPicks: {
     status: "2개로 좁힘",
     tone: "brand",
     picks: [
-      { model: "빅솔론 SRP-352V", why: "KC가 확인됐고 국내 제조사예요. 국내 판매처가 없어서 해외 가격(약 23.6만 원)만 확인했어요." },
+      { model: "빅솔론 SRP-350III", why: "통과한 단독형 중 가장 싸요. USB 170,180원, 유선 랜 포함 283,200원이에요. 무선이 없고 KC도 있어요. 180dpi라서 QR 실물 시험은 꼭 해야 해요." },
       {
-        model: "엡손 TM-m30III-701/702",
-        why: "KC 확인, 35.2만 원(정상가 45만 원). 대신 NFC(근거리 무선)가 들어 있어서 유선만 쓰는 원칙에 맞는지 정해야 해요. QR 속도도 확인이 필요해요.",
+        model: "엡손 TM-T88VII",
+        why: "유선 랜까지 들어간 구성이 295,500원이고 500mm/s로 가장 빨라요. 대신 NFC(근거리 무선)가 들어 있어서 유선만 쓰는 원칙에 맞는지 정해야 해요.",
       },
     ],
   },
@@ -64,10 +64,10 @@ const finalPicks: {
 
 const agreed = [
   { t: "일체형(Sunmi, iMin)은 전부 Wi-Fi·블루투스가 기본으로 들어 있어서 탈락이에요.", why: "5개 다 같은 판정이에요." },
-  { t: "엡손 TM-T88VII는 180dpi라서 탈락이에요.", why: "고급형인데도 그래요." },
+  { t: "엡손 TM-T88VII는 180dpi예요.", why: "처음 기준(203dpi)에서는 탈락이었는데, 기준을 180dpi로 낮추면서 최종 후보가 됐어요." },
   {
     t: "모델명 함정: 빅솔론은 끝자리 350이면 180dpi, 352면 203dpi예요. 330과 332, 380과 382도 같은 식이에요.",
-    why: "국내 판매처에서 350 가격을 352 가격으로 착각하면 안 돼요.",
+    why: "지금은 180dpi도 통과라서 350을 사도 돼요. 국내 판매처에서 찾은 것도 350 쪽이에요.",
   },
   {
     t: "다들 감열식보다 나은 방식은 못 찾았어요.",
@@ -107,7 +107,7 @@ const conflicts: { title: string; body: string; verdict: string }[] = [
   {
     title: "빅솔론 SRP-Q300",
     body: "②번은 이 모델에 용지 부족 센서가 없다고 했어요.",
-    verdict: "예전에 우리가 조사할 때는 SRP-Q300II를 통과로 봤으니까, 그때 결론도 다시 봐야 해요.",
+    verdict: "공식 스펙시트에도 용지 없음과 커버 열림 센서만 있어요. 그래서 탈락이에요.",
   },
 ];
 
@@ -125,7 +125,7 @@ const discoveries: { title: string; src: string; body: string }[] = [
   {
     title: "TM-m30III의 함정",
     src: "②, ③번",
-    body: "국내 모델 중 741/742는 블루투스가 들어간 모델이라, 701/702만 사야 해요(②번). 701/702에도 NFC 태그가 있어요(③번, 한국엡손 공식 페이지에서 확인).",
+    body: "예비 후보예요. 국내 모델 중 741/742는 블루투스가 들어간 모델이라, 701/702만 사야 해요(②번). 701/702에도 NFC 태그가 있어요(③번, 한국엡손 공식 페이지에서 확인).",
   },
 ];
 
@@ -139,7 +139,39 @@ const prices: { model: string; kind: string; price: string; note: string; label:
     url: "https://price.enuri.com/catalog/98481655",
   },
   {
-    model: "빅솔론 SRP-352V",
+    model: "빅솔론 SRP-350III",
+    kind: "단독형",
+    price: "170,180원",
+    note: "USB형, 국내 최저가",
+    label: "다나와",
+    url: "https://prod.danawa.com/info/?pcode=2891359",
+  },
+  {
+    model: "빅솔론 SRP-350III 랜 포함",
+    kind: "단독형",
+    price: "283,200원",
+    note: "USB+유선랜, 국내 최저가",
+    label: "다나와",
+    url: "https://prod.danawa.com/info/?pcode=10450899",
+  },
+  {
+    model: "엡손 TM-T88VII",
+    kind: "단독형 대안",
+    price: "295,500원",
+    note: "USB+패러럴+유선랜, 국내 최저가",
+    label: "다나와",
+    url: "https://prod.danawa.com/info/?pcode=18445052",
+  },
+  {
+    model: "빅솔론 SRP-350V (예비)",
+    kind: "단독형",
+    price: "187,000원",
+    note: "USB+시리얼, 국내 판매가",
+    label: "아이포스몰",
+    url: "https://iposmall.com/goods/goods_view.php?goodsNo=1000001575",
+  },
+  {
+    model: "빅솔론 SRP-352V (예비)",
     kind: "단독형",
     price: "약 236,000원",
     note: "€164.02, 독일, VAT 포함, 배송비 별도",
@@ -147,7 +179,7 @@ const prices: { model: string; kind: string; price: string; note: string; label:
     url: "https://industry-electronics.de/bixolon/srp-352vk-beg-352v-usb-vi-sensor-lieske_1310040.htm",
   },
   {
-    model: "빅솔론 SRP-352V (참고)",
+    model: "빅솔론 SRP-352V (영국)",
     kind: "단독형",
     price: "약 260,000원",
     note: "£151.19, 영국, VAT 포함, 품절",
@@ -156,7 +188,7 @@ const prices: { model: string; kind: string; price: string; note: string; label:
   },
   {
     model: "엡손 TM-m30III-701/702",
-    kind: "단독형 대안",
+    kind: "예비",
     price: "352,000원",
     note: "정상가 450,000원",
     label: "코스모스몰",
@@ -225,10 +257,10 @@ export default function Conclusion() {
         <ComboTable />
       </Block>
 
-      <Block icon={<Wallet />} title="모델별 연결 방식과 총비용" desc="같은 프린터도 iPad에 연결하면 이더넷 모델이나 앱 승인이 더 필요할 수 있어요. 가격은 2026-12-19에 정리했어요.">
+      <Block icon={<Wallet />} title="모델별 연결 방식과 총비용" desc="같은 프린터도 iPad에 연결하면 이더넷 모델이나 앱 승인이 더 필요할 수 있어요. 가격은 2026-12-19~21에 확인했어요.">
         <EthernetCost />
         <Typo.Subtext className={s.subtle}>
-          iPad를 계속 쓰면 빅솔론의 가격 장점이 거의 사라져요. 빅솔론을 싸게 쓰려면 Android나 미니PC에 USB로 연결하는 트랙 2가 맞아요.
+          단독형은 SRP-350III가 iPad든 Android든 가장 싸요. iPad에서는 랜이 들어간 모델(283,200원)을, Android에서는 USB형(170,180원)을 사면 돼요.
           BK3-31은 국내 가격과 해외 가격을 비교한 거라, 정확한 차이는 국내 견적을 받아야 알 수 있어요.
         </Typo.Subtext>
         <CostCards />
@@ -236,13 +268,13 @@ export default function Conclusion() {
 
       <Block
         icon={<Radio />}
-        title="엡손 TM-m30III의 NFC, 괜찮을까"
-        desc="Wi-Fi와 블루투스가 없는 701/702에도 NFC가 들어 있어요. 유선만 쓰기로 했다면 허용할지 따로 정해야 해요."
+        title="엡손 프린터의 NFC, 괜찮을까"
+        desc="TM-T88VII와 TM-m30III 둘 다 NFC가 들어 있어요. 유선만 쓰기로 했다면 허용할지 따로 정해야 해요."
       >
         <NfcCard />
       </Block>
 
-      <Block icon={<Wallet />} title="가격 정리 (원화 환산)" desc={`환율 ${FX_DATE}, 판매 페이지 2026-12-19 기준이에요.`}>
+      <Block icon={<Wallet />} title="가격 정리 (원화 환산)" desc={`환율 ${FX_DATE}, 판매 페이지 2026-12-19~21 기준이에요.`}>
         <Card padding={24} className={s.full}>
           <VStack gap={12} fullWidth>
             <div>
@@ -265,8 +297,7 @@ export default function Conclusion() {
             </div>
             <Typo.Subtext className={s.subtle}>
               환율: {fxLine}.
-              은행·카드 수수료, 해외 배송비, 관세는 빠져 있어요. SRP-352V는 국내 판매처가 없어서 해외 가격만 있어요. 국내
-              판매가는 빅솔론이나 대리점에 문의가 필요해요.
+              은행·카드 수수료, 해외 배송비, 관세는 빠져 있어요. SRP-352V(203dpi)는 국내 판매처를 못 찾아서 해외 가격만 있어요.
             </Typo.Subtext>
           </VStack>
         </Card>
@@ -374,7 +405,7 @@ export default function Conclusion() {
         <Card tone="subtle" padding={24} className={s.full}>
           <VStack gap={12}>
             <Typo.Body>
-              펌웨어 서명 검증, SRP-352V 국내 판매가, 대량 주문 납기는 다시 찾아도 안 나왔어요. 이건
+              펌웨어 서명 검증, SRP-350III 판매 종료 시점, 대량 주문 납기는 다시 찾아도 안 나왔어요. 이건
               제조사에 직접 물어봐야 해요. ①번 결과 끝에 빅솔론에 보낼 문의서 초안이 있어서 그대로 쓸 수 있어요.
             </Typo.Body>
             <Typo.Subtext className={s.subtle}>

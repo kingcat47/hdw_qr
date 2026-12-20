@@ -16,7 +16,7 @@ export default function Brief() {
     <MainLayout>
       <section className={s.verdict}>
         <div>
-          <h1 className={s.verdictTitle}>Android로 바꾸면 BK3-31, iPad 그대로면 TM-m30III (NFC 허용 시)</h1>
+          <h1 className={s.verdictTitle}>따로 두면 SRP-350III, 함체에 넣으면 BK3-31</h1>
         </div>
         <div className={s.stats}>
           <div className={s.stat}>
@@ -44,7 +44,7 @@ export default function Brief() {
       </VStack>
 
       <VStack gap={16} fullWidth>
-        <SectionTitle title={`${evidences.length}개에서 3개로 줄어든 과정`} desc="AI 5개가 같은 기준으로 모델을 찾고, 최종 후보의 핵심 값은 공식 페이지에서 다시 확인했어요." />
+        <SectionTitle title={`${evidences.length}개에서 3개로 줄어든 과정`} desc="AI 5개가 29개를 찾았고, 해상도 기준을 180dpi로 낮추면서 5개를 더 넣었어요. 최종 후보의 핵심 값은 공식 자료에서 확인했어요." />
         <Card tone="default" padding={24}>
           <Funnel />
         </Card>

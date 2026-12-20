@@ -20,6 +20,11 @@ const L = {
   v352: { title: "SRP-352VK/BEG 판매 페이지", url: "https://industry-electronics.de/bixolon/srp-352vk-beg-352v-usb-vi-sensor-lieske_1310040.htm" },
   v350s: { title: "SRP-350V USB+시리얼 (아이포스몰)", url: "https://iposmall.com/goods/goods_view.php?goodsNo=1000001575" },
   v350e: { title: "SRP-350V USB+이더넷 (아이포스몰)", url: "https://iposmall.com/goods/goods_view.php?goodsNo=1000001574" },
+  iii: { title: "SRP-350III 브로슈어", url: "https://cdn.shopify.com/s/files/1/0919/5020/files/SRP-350III.pdf" },
+  iiiUsb: { title: "다나와 SRP-350III USB", url: "https://prod.danawa.com/info/?pcode=2891359" },
+  iiiLan: { title: "다나와 SRP-350III USB+유선랜", url: "https://prod.danawa.com/info/?pcode=10450899" },
+  t88: { title: "TM-T88VII 기술참조문서", url: "https://files.support.epson.com/pdf/pos/bulk/tm-t88vii_trg_en_reva.pdf" },
+  t88buy: { title: "다나와 TM-T88VII", url: "https://prod.danawa.com/info/?pcode=18445052" },
   cve: { title: "NVD CVE-2026-23767", url: "https://nvd.nist.gov/vuln/detail/CVE-2026-23767" },
 } satisfies Record<string, Link>;
 
@@ -100,7 +105,9 @@ export interface CostRow {
 // 같은 프린터를 USB로 쓸 때와 유선 랜으로 쓸 때의 가격 차이
 export const ethernetCost: { name: string; usb: string; lan: string; diff: string; tone: "up" | "same"; links: Link[] }[] = [
   { name: "빅솔론 BK3-31", usb: "228,000원", lan: "약 30~67만 원대 (해외)", diff: "약 7만~44만 원 더 비쌈", tone: "up", links: [L.enuri, L.bk3z] },
-  { name: "빅솔론 SRP-350V (SRP-352V 참고용, 180dpi)", usb: "187,000원", lan: "320,000원", diff: "133,000원 더 비쌈", tone: "up", links: [L.v350s, L.v350e] },
+  { name: "빅솔론 SRP-350III", usb: "170,180원", lan: "283,200원", diff: "113,020원 더 비쌈", tone: "up", links: [L.iiiUsb, L.iiiLan] },
+  { name: "빅솔론 SRP-350V (새 모델)", usb: "187,000원", lan: "320,000원", diff: "133,000원 더 비쌈", tone: "up", links: [L.v350s, L.v350e] },
+  { name: "엡손 TM-T88VII", usb: "295,500원", lan: "295,500원", diff: "추가금 없음 (랜 포함 구성)", tone: "same", links: [L.t88buy] },
   { name: "엡손 TM-m30III-701/702", usb: "352,000원", lan: "352,000원", diff: "추가금 없음 (기본 탑재)", tone: "same", links: [L.cosmos] },
 ];
 
@@ -113,26 +120,22 @@ export const nfc = {
   todo: [
     "엡손에 물어보기: NFC를 끌 수 있는지, 태그 내용을 밖에서 바꿀 수 있는지, NFC가 없는 모델이 있는지. 매뉴얼에서는 끄는 설정을 못 찾았어요.",
     "끌 수 없으면 NFC 위치를 차폐하거나 손이 안 닿는 함체에 넣는 조건을 걸어요.",
-    "근거리 무선도 안 된다고 정하면 TM-m30III는 후보에서 빠져요.",
+    "근거리 무선도 안 된다고 정하면 엡손 두 모델은 후보에서 빠지고, 빅솔론 SRP-350III나 BK3-31을 쓰면 돼요.",
   ],
-  links: [L.m30],
+  links: [L.m30, L.t88],
 };
 
 export const costs: CostRow[] = [
   {
-    id: "tm-m30iii",
-    name: "엡손 TM-m30III-701/702",
+    id: "srp-350iii",
+    name: "빅솔론 SRP-350III",
     kind: "단독 완제품",
-    ipad: { how: "USB 직결 또는 유선 랜", cost: "352,000원 + USB 직결이면 PPID (연 약 13만 원, 2~3주)" },
-    android: { how: "USB 직결 또는 유선 랜", cost: "352,000원" },
-    notes: [
-      "이더넷(RJ45)이 기본이라 랜 버전 추가금이 없어요.",
-      "Epson ePOS SDK를 iOS, Android, JavaScript용으로 무료로 받을 수 있어요.",
-      "2D 코드인 QR은 최대 100mm/s로 찍혀요. 랜을 쓰면 CVE-2026-23767을 막아야 해요.",
-    ],
-    warn: "NFC가 들어 있어서 \"유선만\" 원칙과 부딪힐 수 있어요. 아래 NFC 설명을 봐 주세요.",
-    check: "iPad USB 통신은 엡손 매뉴얼과 iOS SDK에 나와요. 그런데 엡손 미국의 앱 승인 페이지는 USB 지원 모델에 TM-m30II와 TM-m50만 적었어요. TM-m30III도 USB용 PPID를 받을 수 있는지 엡손에 물어봐야 해요.",
-    links: [L.cosmos, L.m30, L.epsonSdk, L.epsonMfi],
+    ipad: { how: "USB+랜 모델 + 유선 랜", cost: "283,200원" },
+    android: { how: "USB 모델 직결", cost: "170,180원" },
+    notes: ["iPad에서는 랜이 들어간 모델과 USB-C 이더넷 어댑터가 필요해요.", "빅솔론이 iOS와 Android용 SDK를 줘요.", "무선 기능은 사양에 없어요."],
+    warn: "180dpi라서 우리 QR을 실제로 뽑아 읽히는지 먼저 시험해야 해요.",
+    check: "2013년에 KC를 받은 모델이라 언제까지 파는지 빅솔론에 물어봐야 해요. 새 모델 SRP-350V는 187,000원, 랜 포함은 320,000원이에요.",
+    links: [L.iii, L.iiiUsb, L.iiiLan, L.v350s, L.v350e],
   },
   {
     id: "bk3-31",
@@ -149,18 +152,15 @@ export const costs: CostRow[] = [
     links: [L.enuri, L.bk3, L.bk3z],
   },
   {
-    id: "srp-352v",
-    name: "빅솔론 SRP-352V",
+    id: "tm-t88vii",
+    name: "엡손 TM-T88VII",
     kind: "단독 완제품",
-    ipad: { how: "이더넷 모델 + 유선 랜", cost: "가격 못 찾음 (견적 필요)" },
-    android: { how: "기본형 USB 직결", cost: "약 236,000원 (해외)" },
-    notes: [
-      "USB가 기본이고 이더넷은 따로 주문하는 모델이에요. iPad에서 유선으로 쓰려면 이더넷 모델이 필요해요.",
-      "참고: 국내에서 파는 SRP-350V(180dpi)는 시리얼 187,000원, 이더넷 320,000원이에요. 13만 원 정도 차이 나요.",
-    ],
-    warn: "iPad에 연결하면 이더넷 모델을 사야 해서 더 비싸져요.",
-    check: "SRP-352VK/BEG는 이더넷이 아니라 USB 모델이에요. 이더넷 모델의 정확한 번호와 가격은 못 찾았어요.",
-    links: [L.v352, L.v350s, L.v350e],
+    ipad: { how: "유선 랜", cost: "295,500원" },
+    android: { how: "USB 직결 또는 유선 랜", cost: "295,500원" },
+    notes: ["랜이 들어간 구성이라 iPad에서도 추가금이 없어요.", "Epson ePOS SDK가 iOS와 Android를 지원해요.", "랜을 쓰면 CVE-2026-23767을 막아야 해요."],
+    warn: "NFC가 들어 있어서 \"유선만\" 원칙과 부딪힐 수 있어요. 아래 NFC 설명을 봐 주세요.",
+    check: "엡손 미국의 iOS 앱 승인 페이지 USB 지원 목록에 TM-T88VII가 없어요. iPad에서 USB로 쓰려면 엡손에 물어봐야 해요.",
+    links: [L.t88, L.t88buy, L.epsonMfi],
   },
 ];
 
@@ -179,18 +179,18 @@ export const tracks: Track[] = [
     title: "지금 있는 iPad를 그대로 써요",
     when: "기기를 새로 사기 어려울 때",
     options: [
-      { name: "① 유선 랜(이더넷) 연결", body: "MFi와 PPID가 필요 없어요. CVE-2026-23767 대응과 USB-C 이더넷 어댑터가 필요해요." },
+      { name: "① SRP-350III 랜 모델 연결 (283,200원)", body: "무선이 없는 프린터예요. MFi와 PPID가 필요 없어요. CVE-2026-23767 대응과 USB-C 이더넷 어댑터가 필요해요." },
       { name: "② TM-m30III USB 직결 + 네이티브 앱", body: "랜을 안 써도 돼요. PPID 승인과 심사에 2~3주, 연 약 13만 원이 들어요. TM-m30III가 USB용 PPID를 받을 수 있는지 먼저 엡손에 확인해야 해요." },
     ],
     good: ["단말을 새로 안 사도 돼요."],
-    cost: ["웹만으로는 USB 직결이 안 돼요.", "빅솔론은 이더넷 모델을 사야 해서 더 비싸져요.", "TM-m30III를 고르면 NFC(근거리 무선)를 허용할지 정해야 해요."],
+    cost: ["웹만으로는 USB 직결이 안 돼요.", "빅솔론은 랜이 들어간 모델을 사야 해서 더 비싸져요. SRP-350III는 113,020원 차이예요.", "엡손을 고르면 NFC(근거리 무선)를 허용할지 정해야 해요."],
   },
   {
     no: "트랙 2",
     title: "Android 태블릿이나 미니PC를 새로 사요",
     when: "보안과 개발 속도가 더 중요할 때",
     options: [
-      { name: "일반 USB 프린터 직결", body: "BK3-31 기본형(228,000원)을 바로 꽂아 써요. 앱은 USB Host API, 웹은 Chrome WebUSB로 연결해요." },
+      { name: "일반 USB 프린터 직결", body: "SRP-350III USB형(170,180원)이나 BK3-31 기본형(228,000원)을 바로 꽂아 써요. 앱은 USB Host API, 웹은 Chrome WebUSB로 연결해요." },
     ],
     good: ["빅솔론을 싼 기본형으로 쓸 수 있어요.", "MFi와 PPID가 필요 없어요.", "USB만 쓰니까 랜 포트 취약점을 피해요."],
     cost: ["기기를 사는 비용이 들어요.", "키오스크 잠금(MDM)을 다시 설정해야 해요."],

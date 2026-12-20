@@ -16,15 +16,15 @@ export const finalTone = { final: "success", spare: "brand", out: "danger" } as 
 
 const finalWhy: Record<string, string> = {
   "bk3-31": "필수 기준 8개 통과. 무선은 옵션으로도 없어요.",
-  "srp-352v": "필수 기준 8개 통과. 국내 판매처를 못 찾아서 견적이 필요해요.",
-  "tm-m30iii": "NFC(근거리 무선)를 허용하면 통과예요. 이더넷은 기본이에요.",
+  "srp-350iii": "필수 기준 8개 통과. 통과한 단독형 중 가장 싸요.",
+  "tm-t88vii": "NFC(근거리 무선)를 허용하면 통과예요. 셋 중 가장 빨라요.",
 };
 
 export function finalOf(id: string): FinalVerdict {
   const d = dropReasons[id];
   if (!d) return { status: "final", step: 99, label: "최종 후보", why: finalWhy[id] };
   if (d.code === funnelLast.code) {
-    return { status: "spare", step: 50, label: "예비 후보", why: "필수 기준 8개 통과. 최종 비교는 확인된 가격이 가장 낮은 SRP-352V로 했어요." };
+    return { status: "spare", step: 50, label: "예비 후보", why: `${d.why}했어요.` };
   }
   const i = funnelOrder.findIndex((f) => f.code === d.code);
   return { status: "out", step: i, code: d.code, label: `탈락 · ${d.code} ${funnelOrder[i].label}`, why: d.why };
@@ -33,7 +33,7 @@ export function finalOf(id: string): FinalVerdict {
 export interface Shop {
   name: string;
   url: string;
-  state: string; // 2026-12-19에 열어본 상태
+  state: string; // 2026-12-19~21에 열어본 상태
 }
 
 export interface Price {
@@ -44,7 +44,7 @@ export interface Price {
   shops: Shop[];
 }
 
-export const SHOP_CHECKED = "2026-12-19";
+export const SHOP_CHECKED = "2026-12-19~21";
 
 export const priceText = (p?: Price) => {
   if (!p || (!p.kr && !p.abroad)) return null;
@@ -67,6 +67,24 @@ export const prices: Record<string, Price> = {
       { name: "다나와", url: "https://prod.danawa.com/info/?pcode=17580554", state: "G마켓·옥션, 무료배송" },
     ],
   },
+  "srp-350iii": {
+    kr: 170180,
+    note: "USB형. 유선 랜 포함은 283,200원",
+    shops: [
+      { name: "다나와 (USB)", url: "https://prod.danawa.com/info/?pcode=2891359", state: "최저가 170,180원" },
+      { name: "다나와 (USB+랜)", url: "https://prod.danawa.com/info/?pcode=10450899", state: "최저가 283,200원" },
+    ],
+  },
+  "srp-350v": {
+    kr: 187000,
+    note: "USB+시리얼형. 유선 랜 포함은 320,000원",
+    shops: [
+      { name: "아이포스몰 (USB)", url: "https://iposmall.com/goods/goods_view.php?goodsNo=1000001575", state: "187,000원, 무료배송" },
+      { name: "아이포스몰 (USB+랜)", url: "https://iposmall.com/goods/goods_view.php?goodsNo=1000001574", state: "320,000원" },
+    ],
+  },
+  "slk-ts400": { kr: 103000, note: "USB+시리얼형", shops: [{ name: "다나와", url: "https://prod.danawa.com/info/?pcode=11131011", state: "최저가" }] },
+  "tm-t83iii": { kr: 157550, note: "USB+시리얼형", shops: [{ name: "다나와", url: "https://prod.danawa.com/info/?pcode=9643014", state: "최저가" }] },
   "srp-352v": {
     abroad: { amount: 164.02, cur: "EUR" },
     note: "VAT 포함, 배송비 약 73,000원 별도. 이더넷형 가격은 미확인",

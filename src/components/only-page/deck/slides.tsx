@@ -35,6 +35,9 @@ const short = (x: string) => x.split(" (")[0];
 const dropList = funnel.steps.flatMap((st) =>
   st.dropped.map((e) => ({ code: st.code, name: short(e.model.name), why: dropReasons[e.model.id].why })),
 );
+// 최종 후보 3개의 값에 실제로 쓴 출처만 모아요
+const usedIds = new Set([...rows.flatMap((r) => Object.values(r.cells).flatMap((c) => c.src ?? [])), ...confirmedText.map((c) => c.src)]);
+const usedSources = sources.filter((x) => usedIds.has(x.id));
 const half = Math.ceil(dropList.length / 2);
 
 export const slides: Slide[] = [
@@ -45,26 +48,26 @@ export const slides: Slide[] = [
     body: (
       <div className={s.coverBody}>
         <p className={s.coverSub}>최종 후보 3개와 단말별(iPad 고정 / Android 전환) 비용 비교</p>
-        <p className={s.coverMeta}>2026-12-19 · 모델 {evidences.length}개 조사 · AI 5개 교차 조사 · 공식 출처 확인</p>
+        <p className={s.coverMeta}>2026-12-21 · 모델 {evidences.length}개 검토 · AI 5개 교차 조사 · 공식 출처 확인</p>
       </div>
     ),
   },
   {
     section: "요약",
-    title: "최종 후보 3개. 단말 선택에 따라 추천 모델과 비용 변동",
+    title: "단독형은 SRP-350III 추천. iPad·Android 모두 최저가",
     body: (
       <div className={s.scqa}>
         {[
-          ["조사", `필수 기준 8개 설정, AI 5개로 모델 ${evidences.length}개 조사, Claude가 결과 종합`],
-          ["후보", "빅솔론 BK3-31 (내장형) / 빅솔론 SRP-352V (단독형) / 엡손 TM-m30III (단독형, NFC 탑재)"],
-          ["경우 1", "iPad 고정: TM-m30III 352,000원. 단말 추가 구매 없음, NFC 허용과 엡손 확인 필요"],
-          ["경우 2", "Android 전환: BK3-31 228,000원 + 단말 구매비. 일반 USB 직결, Apple 승인 불필요"],
+          ["조사", `필수 기준 8개 설정, AI 5개 조사와 추가 확인으로 모델 ${evidences.length}개 검토, Claude가 결과 종합`],
+          ["후보", "빅솔론 BK3-31 (내장형) / 빅솔론 SRP-350III (단독형) / 엡손 TM-T88VII (단독형, NFC 탑재)"],
+          ["경우 1", "iPad 고정: SRP-350III 랜 모델 283,200원. 단말 추가 구매 없음, 이더넷 어댑터 필요"],
+          ["경우 2", "Android 전환: SRP-350III USB형 170,180원 + 단말 구매비. USB 직결, Apple 승인 불필요"],
           [
             "결론",
             <>
-              <b>유선 전용 원칙·일정 우선: Android 전환 + BK3-31</b>
+              <b>초기 비용 우선: iPad 고정 + SRP-350III 랜 모델</b>
               <br />
-              <b>초기 비용 우선: iPad 고정 + TM-m30III</b> (NFC 허용 시)
+              <b>랜 포트 회피 우선: Android 전환 + SRP-350III USB형</b>
             </>,
           ],
         ].map(([k, v]) => (
@@ -73,7 +76,7 @@ export const slides: Slide[] = [
             <p>{v}</p>
           </div>
         ))}
-        <div className={s.ask}>요청: 단말 방향(iPad 고정 / Android 전환) 결정</div>
+        <div className={s.ask}>요청: 단말 방향 결정, 180dpi QR 실물 인쇄 시험 승인</div>
       </div>
     ),
   },
@@ -131,11 +134,11 @@ export const slides: Slide[] = [
         ))}
       </div>
     ),
-    source: "AI 조사 결과 ①~⑤, 공식 자료 확인. 미충족·미확인 시 탈락, 처음 걸린 단계에서 1회 집계. (안)은 제안값. TM-m30III는 NFC 허용 여부 결정 전까지 유지",
+    source: "AI 조사 결과 ①~⑤, 공식 자료 확인. 미충족·미확인 시 탈락, 처음 걸린 단계에서 1회 집계. (안)은 제안값. 엡손 TM-T88VII·TM-m30III는 NFC 허용 여부 결정 전까지 유지",
   },
   {
     section: "최종 후보",
-    title: "최종 후보 3개: 내장형 1개, 단독형 2개. SRP-352V는 국내가 미확인",
+    title: "최종 후보 3개: 내장형 1개, 단독형 2개. 모두 국내 구매 가능",
     body: (
       <div className={s.threeCol}>
         {finalText.map((f) => (
@@ -143,7 +146,7 @@ export const slides: Slide[] = [
         ))}
       </div>
     ),
-    source: "국립전파연구원, 빅솔론·한국엡손 공식 자료, 에누리, 코스모스몰, Industry-Electronics",
+    source: "국립전파연구원, 빅솔론·엡손 공식 자료, 에누리, 다나와",
   },
   {
     section: "단말별 비교",
@@ -194,7 +197,7 @@ export const slides: Slide[] = [
   })),
   {
     section: "단말별 비교",
-    title: "기표소 1곳 초기 비용은 iPad 고정이 유리. 국내가 기준 352,000원 대 596,500원",
+    title: "기표소 1곳 초기 비용은 iPad 고정이 유리. SRP-350III 기준 283,200원 대 538,680원",
     body: (
       <>
         <table className={`${s.table} ${s.tableLg}`}>
@@ -210,8 +213,8 @@ export const slides: Slide[] = [
             {priceRows.map((r) => (
               <tr key={r.name}>
                 <th>{r.name}</th>
-                <td className={r.best === "ipad" ? s.bestCell : ""}>{r.ipad}</td>
-                <td className={r.best === "android" ? s.bestCell : ""}>{r.android}</td>
+                <td className={r.best && r.best !== "android" ? s.bestCell : ""}>{r.ipad}</td>
+                <td className={r.best && r.best !== "ipad" ? s.bestCell : ""}>{r.android}</td>
                 <td>{r.diff}</td>
               </tr>
             ))}
@@ -222,18 +225,18 @@ export const slides: Slide[] = [
             items={[
               "초록 칸은 국내가 확인 모델 중 최저. iPad는 보유 기기 사용 전제",
               "태블릿은 갤럭시 탭 A9+ 출시가 368,500원 적용. 현재가와 다를 수 있어 견적 필요",
-              "iPad USB 직결 시 Apple Developer Program 연 약 13만 원 별도 (개발사 계정당, 대수 무관)",
+              "iPad 앱 정식 배포 시 Apple Developer Program 연 약 13만 원 별도 (개발사 계정당, 대수 무관)",
               "제외 항목: BK3-31 함체, iPad용 이더넷 어댑터, 거치대, 용지, 예비기",
             ]}
           />
         </div>
       </>
     ),
-    source: "에누리, 코스모스몰, 아이포스몰, koncept-l.pl, 디지털데일리(태블릿 출시가)",
+    source: "다나와, 에누리, koncept-l.pl, 디지털데일리(태블릿 출시가)",
   },
   {
     section: "단말별 비교",
-    title: "구매처: BK3-31·TM-m30III는 국내 구매 가능, 빅솔론 단독형은 해외 판매처만 확인",
+    title: "구매처: 최종 후보 3개 모두 국내 구매 가능",
     body: (
       <>
         <table className={`${s.table} ${s.tableLg}`}>
@@ -265,7 +268,7 @@ export const slides: Slide[] = [
           </tbody>
         </table>
         <div className={s.note}>
-          <Bullets items={["해외 판매처의 한국 배송 여부, 관세, 카드 수수료는 미확인", "해외 제품은 국내 전원 규격과 A/S 확인 필요"]} />
+          <Bullets items={["TM-T88VII는 블루투스 탑재 모델도 있어 구매 시 구성 확인 필요", "BK3-31ZC(해외)는 한국 배송, 관세, 카드 수수료 미확인"]} />
         </div>
       </>
     ),
@@ -273,30 +276,30 @@ export const slides: Slide[] = [
   },
   {
     section: "결론",
-    title: "유선 전용 원칙이면 Android 전환 + BK3-31 추천",
+    title: "iPad 고정 + SRP-350III 랜 모델 추천. QR 실물 시험 통과 조건",
     body: (
       <div className={s.twoEven}>
         <div className={s.verdict}>
-          <span>유선 전용·일정 우선 (추천)</span>
-          <strong>Android 전환 + BK3-31</strong>
+          <span>초기 비용 우선 (추천)</span>
+          <strong>iPad 고정 + SRP-350III 랜 모델</strong>
           <Bullets
             items={[
-              "프린터에 무선 기능 없음, 랜 포트 미사용",
-              "Apple 승인 절차 없음",
-              "필수 기준 8개 충족, AI 5개 모두 후보로 선정",
-              "단말 구매비와 함체 제작비 추가",
+              "보유 iPad 활용, 프린터 283,200원",
+              "필수 기준 8개 충족, 무선 기능 없음",
+              "Apple PPID 승인 불필요 (유선 랜 연결)",
+              "USB-C 이더넷 어댑터, 랜 취약점 대응 필요",
             ]}
           />
         </div>
         <div className={s.verdict}>
-          <span>초기 비용 우선</span>
-          <strong>iPad 고정 + TM-m30III</strong>
+          <span>랜 포트 회피 우선</span>
+          <strong>Android 전환 + SRP-350III USB형</strong>
           <Bullets
             items={[
-              "보유 iPad 활용, 프린터 352,000원",
-              "이더넷 기본 탑재, 추가금 없음",
-              "NFC 허용 또는 차폐 조건 필요",
-              "USB 직결 시 엡손 PPID 발급 가능 여부 확인 필요",
+              "USB 직결, 랜 포트 미사용",
+              "프린터 170,180원, 태블릿 포함 538,680원",
+              "잠금(MDM) 재설정 필요",
+              "함체 내장 시 BK3-31 228,000원으로 변경",
             ]}
           />
         </div>
@@ -336,7 +339,7 @@ export const slides: Slide[] = [
     body: (
       <div className={s.twoEven}>
         {[dropList.slice(0, half), dropList.slice(half)].map((list, i) => (
-          <table key={i} className={`${s.table} ${s.tableSm}`}>
+          <table key={i} className={`${s.table} ${s.tableXs}`}>
             <tbody>
               {list.map((d) => (
                 <tr key={d.name}>
@@ -420,10 +423,10 @@ export const slides: Slide[] = [
   },
   {
     section: "부록",
-    title: "[부록 4] 직접 확인 출처",
+    title: "[부록 4] 최종 후보 값의 출처 (직접 확인)",
     body: (
       <ul className={s.srcList}>
-        {sources.map((x) => (
+        {usedSources.map((x) => (
           <li key={x.id}>
             <b>{x.id}</b> {x.title}
             <small>{x.url}</small>

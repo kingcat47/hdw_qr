@@ -82,7 +82,7 @@ export const supports: Support[] = [
 export const newFindings: { title: string; body: string; links: { title: string; url: string }[] }[] = [
   {
     title: "엡손 TM-T83III: 157,550원, 하지만 M3 미충족",
-    body: "203dpi이고 국내에서 바로 살 수 있어요(USB+시리얼, 다나와 최저가). 그런데 한국엡손 공식 사양의 용지 센서는 ‘용지 없음, 커버 열림’뿐이고 용지 부족이 없어요. 지금 기준으로는 탈락이고, M3를 풀어주면 다시 볼 만해요. 무선과 최대 롤 지름은 아직 확인하지 못했어요.",
+    body: "국내에서 바로 살 수 있어요(USB+시리얼, 다나와 최저가). 그런데 한국엡손 공식 사양의 용지 센서는 ‘용지 없음, 커버 열림’뿐이고 용지 부족이 없어요. 지금 기준으로는 탈락이고, M3를 풀어주면 다시 볼 만해요. 무선과 최대 롤 지름은 아직 확인하지 못했어요.",
     links: [
       { title: "한국엡손 공식 사양", url: "https://www.epson.co.kr/TM-T83III" },
       { title: "다나와", url: "https://prod.danawa.com/info/?pcode=9643014" },
