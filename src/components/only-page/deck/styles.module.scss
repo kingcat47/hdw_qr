@@ -218,22 +218,6 @@ $navy: #13294B;
 }
 
 // 최종본 추가
-.flow {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  > div { padding: 30px 24px; border-radius: 12px; background: #F1F6FD; min-height: 400px; }
-  span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: $navy; color: #fff; font-weight: 800; }
-  b { display: block; margin: 20px 0 18px; font-size: 25px; color: $navy; }
-  .bullets { padding-left: 18px; font-size: 19px; line-height: 29px; word-break: keep-all; }
-}
-.aiRow {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 14px;
-  margin-bottom: 24px;
-  b { padding: 14px 0; border-radius: 10px; background: $navy; color: #fff; font-size: 21px; text-align: center; }
-}
 .threeCol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .final {
   display: flex;

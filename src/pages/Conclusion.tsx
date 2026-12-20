@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2, GitFork, HelpCircle, Lightbulb, Radio, Sparkles, Tablet, Wallet } from "lucide-react";
+import { AlertTriangle, CheckCircle2, GitFork, HandCoins, HelpCircle, Lightbulb, Radio, SearchCheck, Sparkles, Tablet, Wallet } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { MainLayout } from "@/components/layout";
@@ -6,9 +6,11 @@ import { FX_DATE, fxLine } from "@/data/fx";
 import { SectionTitle } from "@/components/only-page/common/section-title";
 import { Badge, Card, HStack, Typo, VStack } from "@/components/ui";
 import { ComboTable, CostCards, EthernetCost, NfcCard, TrackCards } from "@/components/only-page/connect";
+import SupportTable from "@/components/only-page/conclusion/support-table";
 import ModelImage from "@/components/only-page/compare/model-image";
 import { models } from "@/data/models";
 import { results } from "@/data/results";
+import { newFindings, SUPPORT_CHECKED } from "@/data/support";
 import s from "@/components/only-page/conclusion/styles.module.scss";
 
 // 종합 비교 메시지(5개 결과 비교 분석)를 그대로 옮겨 읽기 좋게 나눴어요.
@@ -270,6 +272,30 @@ export default function Conclusion() {
         </Card>
       </Block>
 
+      <Block icon={<HandCoins />} title="살 때 받을 수 있는 지원" desc={`이 프린터를 사면 바로 깎아주는 제도는 못 찾았어요. ${SUPPORT_CHECKED}에 확인했어요.`}>
+        <SupportTable />
+      </Block>
+
+      <Block icon={<SearchCheck />} title="다시 찾아서 새로 나온 것" desc="못 찾음으로 남겼던 항목을 2026-12-20에 다시 조사한 결과예요.">
+        <div className={s.grid3}>
+          {newFindings.map((f) => (
+            <Card key={f.title} tone="subtle" padding={20}>
+              <VStack gap={8}>
+                <Typo.Body className={s.bold}>{f.title}</Typo.Body>
+                <Typo.Subtext className={s.subtle}>{f.body}</Typo.Subtext>
+                {f.links.map((l) => (
+                  <Typo.Caption key={l.url}>
+                    <a className={s.priceLink} href={l.url} target="_blank" rel="noreferrer">
+                      {l.title} ↗
+                    </a>
+                  </Typo.Caption>
+                ))}
+              </VStack>
+            </Card>
+          ))}
+        </div>
+      </Block>
+
       <Block icon={<Sparkles />} title="결과별 추천 다시 보기" desc="어떤 파일이 어떤 AI인지 몰라서 추천한 모델로 구분했어요.">
         <div className={s.recTable}>
           {results.map((r) => (
@@ -348,7 +374,7 @@ export default function Conclusion() {
         <Card tone="subtle" padding={24} className={s.full}>
           <VStack gap={12}>
             <Typo.Body>
-              나라장터 등록 여부, 펌웨어 서명 검증, 장기보존 감열지를 공식 지원하는지는 5개 모두 확인하지 못했어요. 이건
+              펌웨어 서명 검증, SRP-352V 국내 판매가, 대량 주문 납기는 다시 찾아도 안 나왔어요. 이건
               제조사에 직접 물어봐야 해요. ①번 결과 끝에 빅솔론에 보낼 문의서 초안이 있어서 그대로 쓸 수 있어요.
             </Typo.Body>
             <Typo.Subtext className={s.subtle}>

@@ -1,14 +1,5 @@
 // 슬라이드 전용 문구. 보고서 개조식(결론 먼저, 한 줄 한 내용, 명사형·~함/~임 종결, 숫자 앞세우기)으로 통일.
 
-export const aiTools = ["Claude", "GPT", "Gemini", "Pikle", "Muse"];
-
-export const methodText: { t: string; items: string[] }[] = [
-  { t: "조건 설정", items: ["필수 기준 8개 (미충족 시 탈락)", "비교 기준 8개", "단독형·내장형·일체형 조사"] },
-  { t: "AI 5개 조사", items: ["Claude, GPT, Gemini, Pikle, Muse", "같은 기준표로 각자 조사", "모델 29개 수집"] },
-  { t: "Claude 종합", items: ["결과 5건 교차 비교", "일치·불일치 항목 구분", "탈락 사유별 후보 압축"] },
-  { t: "공식 출처 확인", items: ["KC: 국립전파연구원 조회", "사양: 제조사 매뉴얼", "가격: 판매처 페이지"] },
-];
-
 export interface FinalItem {
   id: string;
   tag: string;

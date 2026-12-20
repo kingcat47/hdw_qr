@@ -12,7 +12,7 @@ import { Input, VStack } from "@/components/ui";
 import { funnelOrder } from "@/data/brief";
 import { forms } from "@/data/criteria";
 import { fxLine } from "@/data/fx";
-import { finalOf, type FinalStatus, priceNum, prices, SHOP_CHECKED } from "@/data/final";
+import { finalOf, priceNum, prices, SHOP_CHECKED } from "@/data/final";
 import { evidences, type ModelEvidence } from "@/data/models";
 import s from "@/components/only-page/compare/styles.module.scss";
 
@@ -40,45 +40,47 @@ const byRank = (a: ModelEvidence, b: ModelEvidence) =>
 // 국내가가 없는 모델은 맨 뒤로 보내요.
 const byPrice = (a: ModelEvidence, b: ModelEvidence) =>
   priceOf(a) === priceOf(b) ? byRank(a, b) : priceOf(a) - priceOf(b);
-const statusLabel: Record<FinalStatus, string> = { final: "최종 후보", spare: "예비 후보 (기준 통과)", out: "탈락" };
 const makers = [...new Set(evidences.map((e) => e.model.maker))];
-const countOf = (pred: (e: ModelEvidence) => boolean) => evidences.filter(pred).length;
+// 처음에는 통과한 모델만 보여주고, 기준을 누르면 거기서 탈락한 모델도 같이 보여줘요.
+const passed = (e: ModelEvidence) => verdicts[e.model.id].status !== "out";
+const inScope = (e: ModelEvidence, codes: string[]) => passed(e) || codes.includes(verdicts[e.model.id].code ?? "");
 
-const groups: FilterGroup[] = [
-  {
-    key: "form",
-    title: "형태",
-    options: forms.map((f) => ({ value: f.code, label: `${f.code} · ${f.name}`, count: countOf((e) => e.model.form === f.code) })),
-  },
-  {
-    key: "status",
-    title: "최종 판정",
-    options: (["final", "spare", "out"] as FinalStatus[]).map((v) => ({
-      value: v,
-      label: statusLabel[v],
-      count: countOf((e) => verdicts[e.model.id].status === v),
-    })),
-  },
-  {
-    key: "code",
-    title: "탈락한 기준",
-    options: funnelOrder
-      .map((c) => ({ value: c.code, label: `${c.code} ${c.label}`, count: countOf((e) => verdicts[e.model.id].code === c.code) }))
-      .filter((o) => o.count > 0),
-  },
-  {
-    key: "price",
-    title: "가격",
-    options: [{ value: "kr", label: "국내가 있는 모델만", count: countOf((e) => !!prices[e.model.id]?.kr) }],
-  },
-  {
-    key: "maker",
-    title: "제조사",
-    options: makers.map((m) => ({ value: m, label: m, count: countOf((e) => e.model.maker === m) })),
-  },
-];
+// 개수는 지금 보이는 범위(통과 모델 + 누른 기준의 탈락 모델)에서 세요.
+const buildGroups = (codes: string[]): FilterGroup[] => {
+  const scope = evidences.filter((e) => inScope(e, codes));
+  const countOf = (pred: (e: ModelEvidence) => boolean) => scope.filter(pred).length;
+  return [
+    {
+      key: "code",
+      title: "탈락 모델도 보기",
+      hint: "기준을 누르면 거기서 탈락한 모델도 같이 보여요.",
+      options: funnelOrder
+        .map((c) => ({
+          value: c.code,
+          label: `${c.code} ${c.label}`,
+          count: evidences.filter((e) => verdicts[e.model.id].code === c.code).length,
+        }))
+        .filter((o) => o.count > 0),
+    },
+    {
+      key: "form",
+      title: "형태",
+      options: forms.map((f) => ({ value: f.code, label: `${f.code} · ${f.name}`, count: countOf((e) => e.model.form === f.code) })),
+    },
+    {
+      key: "price",
+      title: "가격",
+      options: [{ value: "kr", label: "국내가 있는 모델만", count: countOf((e) => !!prices[e.model.id]?.kr) }],
+    },
+    {
+      key: "maker",
+      title: "제조사",
+      options: makers.map((m) => ({ value: m, label: m, count: countOf((e) => e.model.maker === m) })).filter((o) => o.count > 0),
+    },
+  ];
+};
 
-const labelOf = (key: string, value: string) =>
+const labelOf = (groups: FilterGroup[], key: string, value: string) =>
   groups.find((g) => g.key === key)?.options.find((o) => o.value === value)?.label ?? value;
 
 export default function Compare() {
@@ -101,8 +103,7 @@ export default function Compare() {
       if (q) return norm(e.model.maker + e.model.name).includes(q);
       const id = e.model.id;
       if (f("form").length && !f("form").includes(e.model.form)) return false;
-      if (f("status").length && !f("status").includes(verdicts[id].status)) return false;
-      if (f("code").length && !f("code").includes(verdicts[id].code ?? "")) return false;
+      if (!inScope(e, f("code"))) return false;
       if (f("price").length && !prices[id]?.kr) return false;
       if (f("maker").length && !f("maker").includes(e.model.maker)) return false;
       return true;
@@ -116,6 +117,7 @@ export default function Compare() {
     );
   }, [filters, sort, query]);
 
+  const groups = buildGroups(filters.code ?? []);
   const chips = Object.entries(filters).flatMap(([k, vs]) => vs.map((v) => ({ k, v })));
   const compareList = selected.map((id) => evidences.find((e) => e.model.id === id)!).filter(Boolean);
   const detail = evidences.find((e) => e.model.id === detailId) ?? null;
@@ -169,7 +171,7 @@ export default function Compare() {
                   className={s.activeChip}
                   onClick={() => setFilters((p) => ({ ...p, [k]: p[k].filter((x) => x !== v) }))}
                 >
-                  {labelOf(k, v)} <X />
+                  {labelOf(groups, k, v)} <X />
                 </button>
               ))}
             </div>

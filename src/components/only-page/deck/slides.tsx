@@ -5,10 +5,8 @@ import { fxLine } from "@/data/fx";
 import { candidates, CHECKED_AT, dropReasons, rows, sources } from "@/data/brief";
 import { mustCriteria } from "@/data/criteria";
 import { evidences } from "@/data/models";
-import { results } from "@/data/results";
 import { buildFunnel } from "@/utils/funnel";
 import {
-  aiTools,
   caseAndroid,
   caseIpad,
   caseRows,
@@ -16,7 +14,6 @@ import {
   criteriaWhy,
   decisionText,
   finalText,
-  methodText,
   nextText,
   priceRows,
   shopRows,
@@ -81,22 +78,7 @@ export const slides: Slide[] = [
     ),
   },
   {
-    section: "조사 방법",
-    title: "조건 설정 → AI 5개 조사 → Claude 종합 → 공식 출처 확인",
-    body: (
-      <div className={s.flow}>
-        {methodText.map((m, i) => (
-          <div key={m.t}>
-            <span>{i + 1}</span>
-            <b>{m.t}</b>
-            <Bullets items={m.items} />
-          </div>
-        ))}
-      </div>
-    ),
-  },
-  {
-    section: "조사 방법",
+    section: "평가 기준",
     title: "필수 기준 8개. 1개라도 미충족 시 탈락",
     body: (
       <table className={`${s.table} ${s.tableSm}`}>
@@ -114,40 +96,6 @@ export const slides: Slide[] = [
       </table>
     ),
     source: "(안) 표기는 제안값",
-  },
-  {
-    section: "조사 방법",
-    title: `AI 5개에 같은 기준으로 개별 조사 의뢰. ${results.filter((r) => r.recommend.B.includes("BK3-31")).length}개가 내장형 BK3-31 추천`,
-    body: (
-      <>
-        <div className={s.aiRow}>
-          {aiTools.map((a) => (
-            <b key={a}>{a}</b>
-          ))}
-        </div>
-        <table className={`${s.table} ${s.tableLg}`}>
-          <thead>
-            <tr>
-              <th>조사 결과</th>
-              <th>단독형 추천</th>
-              <th>내장형 추천</th>
-              <th>일체형 추천</th>
-            </tr>
-          </thead>
-          <tbody>
-            {results.map((r) => (
-              <tr key={r.no}>
-                <th>{r.mark}</th>
-                <td>{short(r.recommend.A)}</td>
-                <td>{short(r.recommend.B).replace(" 조건부", "")}</td>
-                <td>없음</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </>
-    ),
-    source: "조사 결과 ①~⑤. 번호는 정리 순서이며 위 AI 이름 순서와 무관",
   },
   {
     section: "후보 압축",
