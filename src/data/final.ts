@@ -107,7 +107,11 @@ export const prices: Record<string, Price> = {
   "ct-s310ii": { abroad: { amount: 164.99, cur: "USD" }, note: "예전 국내가는 390,100원(조사 ⑤)", shops: [{ name: "Spartan POS", url: "https://spartanpos.com/products/ct-s310ii-u-bk", state: "미국, 주문 가능" }] },
   "slk-cb125": { abroad: { amount: 147.72, cur: "USD" }, from: true, shops: [{ name: "Barcodes Inc.", url: "https://www.barcodesinc.com/sewoo/cb125.htm", state: "미국, 일부 모델 재고 있음" }] },
   "bk3-21": { abroad: { amount: 137.25, cur: "USD" }, from: true, shops: [{ name: "Barcode Factory", url: "https://www.barcodefactory.com/kiosk-printer", state: "미국, 목록에서 BK3-21BA" }] },
-  "bk5-31": { kr: 332500, shops: [{ name: "에누리", url: "https://price.enuri.com/catalog/98481655", state: "BK3-31과 같은 페이지, 무료배송" }] },
+  "bk5-31": {
+    kr: 332500,
+    note: "BK5-31 전용 가격비교 페이지는 없어요. 에누리 BK3-31 페이지 안에 한 판매자가 올린 상품 가격이에요. KC 등록은 못 찾았어요",
+    shops: [{ name: "에누리 (BK3-31 페이지)", url: "https://price.enuri.com/catalog/98481655", state: "판매자 1곳, 2026-12-21 확인" }],
+  },
   "eu-m30": { abroad: { amount: 249.41, cur: "GBP" }, note: "VAT 포함, 전원·케이블 별도", shops: [{ name: "Epson UK", url: "https://www.epson.co.uk/en_GB/products/printers/pos-printers/pos-printers/kiosk-printers-%26-mechanisms/epson-eu-m30-%28002%29%3A-usb-%2B-serial%2C-nes%2C-black%2C-no-psu%2C-no-cable/p/32772", state: "영국" }] },
   vkp80iii: { abroad: { amount: 480.47, cur: "EUR" }, shops: [{ name: "DistriNode", url: "https://distrinode.it/custom-stampante-vkp80iii-usb-rs232-connettore-posteriore-915dx011700300", state: "이탈리아, 주문 가능" }] },
   "sk1-311": { abroad: { amount: 346, cur: "USD" }, shops: [{ name: "Scan Technology", url: "https://www.scantec.com/p/star-micronics-37963784", state: "미국, 재고 32대" }] },

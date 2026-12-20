@@ -116,6 +116,7 @@ export const rechecks: Recheck[] = [
   { model: "d3-mini", code: "M8", status: "found", value: "R-R-WD0-D3MINI (발트루스트, 2024-07-19). 58mm형과 80mm형 중 어느 쪽인지는 안 적혀 있어요.", links: [kc("202417210000235684")] },
   { model: "k-215r2", code: "M8", status: "found", value: "R-R-HS7-K-215R2 (하나시스, 2022-03-04).", links: [kc("202217210000062735")] },
   { model: "eu-m30", code: "M8", status: "absent", value: "2008년~2026-12-18 전 기간을 모델명으로 검색해도 0건이에요. 조사 ②가 비워둔 2021년 하반기도 포함했어요.", links: [kcSearch] },
+  { model: "bk5-31", code: "M8", status: "absent", value: "2026-12-21에 모델명 BK5-31, BK5-3으로 다시 찾아도 등록이 안 나와요. 국내 판매 글은 있지만 KC 번호는 없어요.", links: [kcSearch] },
   ...each(["tm-t20iv", "ct-s310ii", "bk3-21", "bk5-31", "vkp80iii", "sk1-311", "pmu3300", "smk3s"], "M8", "absent", "2008년~2026-12-18 등록부를 모델명으로 검색해도 이 제품이 안 나와요.", [kcSearch]),
   ...each(["imin-d4-pro", "imin-d4", "swan2", "swan2-pro"], "M8", "absent", "등록부에서 신청자 iMin으로 검색해도 이 회사 제품이 안 나와요.", [kcSearch]),
   { model: "x-80", code: "M8", status: "absent", value: "등록부에서 제조사 Hengstler로 검색해도 0건이에요.", links: [kcSearch] },
