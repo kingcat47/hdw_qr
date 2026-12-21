@@ -9,6 +9,7 @@ const Router = createBrowserRouter([
     children: [
       { path: "/", element: <Brief /> },
       { path: "/method", element: <Navigate to="/criteria" replace /> },
+      { path: "/deck", element: <Navigate to="/" replace /> },
       { path: "/criteria", element: <Criteria /> },
       { path: "/research", element: <Research /> },
       { path: "/compare", element: <Compare /> },
