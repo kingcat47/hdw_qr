@@ -1,4 +1,4 @@
-// 모델별 최종 판정과 가격. PPT와 같은 데이터(brief.ts의 dropReasons)를 써서 서로 어긋나지 않아요.
+// 모델별 최종 판정과 가격. 요약 페이지와 같은 데이터(brief.ts의 dropReasons)를 써서 서로 어긋나지 않아요.
 import { dropReasons, funnelLast, funnelOrder } from "@/data/brief";
 import { type Currency, original, toKrw, won } from "@/data/fx";
 

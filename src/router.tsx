@@ -1,6 +1,6 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 
-import { Brief, Compare, Conclusion, Criteria, Deck, LoginPage, Research } from "@/pages";
+import { Brief, Compare, Conclusion, Criteria, LoginPage, Research } from "@/pages";
 import { RootLayout } from "@/components/layout";
 
 const Router = createBrowserRouter([
@@ -9,7 +9,6 @@ const Router = createBrowserRouter([
     children: [
       { path: "/", element: <Brief /> },
       { path: "/method", element: <Navigate to="/criteria" replace /> },
-      { path: "/deck", element: <Deck /> },
       { path: "/criteria", element: <Criteria /> },
       { path: "/research", element: <Research /> },
       { path: "/compare", element: <Compare /> },
