@@ -1,0 +1,103 @@
+.price { white-space: nowrap; @media (max-width: 480px) { font-size: 20px !important; } }
+
+.twoCol {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: $spacing-32;
+  align-items: start;
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+.reasons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: reason;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-16;
+
+  li { counter-increment: reason; display: grid; grid-template-columns: 28px 1fr; gap: $spacing-12; }
+  li::before { content: counter(reason); font-size: 20px; line-height: 26px; font-weight: 800; color: $color-text-brand-heavy; }
+  b { display: block; font-size: 16px; line-height: 26px; color: $color-text; }
+  span { font-size: 15px; line-height: 23px; color: $color-text-subtle; }
+}
+
+.conclusion { margin: $spacing-20 0 0; font-size: 16px; line-height: 25px; font-weight: 700; color: $color-text; }
+
+.note {
+  width: 100%;
+  box-sizing: border-box;
+  margin: $spacing-16 0 0;
+  padding: $spacing-14 $spacing-16;
+  border-radius: $radius-12;
+  background: $color-surface-warning-subtle;
+  font-size: 15px;
+  line-height: 23px;
+  color: $color-text;
+  b { color: $color-text-warning; }
+}
+
+.receiptWrap {
+  margin: 0;
+  padding: $spacing-24;
+  border-radius: $radius-20;
+  background: $color-surface-subtle;
+  figcaption { margin-top: $spacing-14; font-size: 13px; line-height: 20px; text-align: center; color: $color-text-subtle; }
+}
+.receipt {
+  max-width: 272px;
+  margin: 0 auto;
+  padding: $spacing-20;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: $color-white;
+  color: $color-black;
+  box-shadow: $shadow;
+
+  dl { width: 100%; margin: $spacing-12 0 0; padding-top: $spacing-12; border-top: 1px dashed $color-black; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 18px; }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+}
+.demoMark { padding: 2px 10px; border: 1px solid $color-black; font-size: 12px; line-height: 18px; font-weight: 700; }
+.receiptTitle { margin: $spacing-10 0; font-size: 17px; line-height: 24px; }
+.qr { width: 140px; height: 140px; }
+.mono { font-family: ui-monospace, Menlo, monospace; font-size: 11px; overflow-wrap: anywhere; }
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-24;
+  @media (max-width: 900px) { grid-template-columns: 1fr; gap: $spacing-16; }
+
+  li { padding-top: $spacing-14; border-top: 2px solid $color-surface-brand; }
+  b { display: block; font-size: 16px; line-height: 24px; color: $color-text; }
+  span { display: block; margin-top: 4px; font-size: 14px; line-height: 22px; color: $color-text-subtle; }
+}
+
+.checks { width: 100%; margin: 0; padding: 0; list-style: none; border: 1px solid $color-border; border-radius: $radius-16; overflow: hidden; li + li { border-top: 1px solid $color-border-subtle; } }
+.checkRow {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr);
+  gap: $spacing-14;
+  align-items: center;
+  padding: $spacing-14 $spacing-16;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 23px;
+  color: $color-text-subtle;
+
+  &:hover { background: $color-surface-subtle; }
+  &:focus-within { outline: 2px solid $color-surface-brand-heavy; outline-offset: -2px; }
+  input { width: 18px; height: 18px; margin: 0; accent-color: $color-surface-brand-heavy; }
+  b { display: block; color: $color-text; }
+  @media (max-width: 600px) { grid-template-columns: 20px 1fr; .pass { grid-column: 2; } }
+}
+.pass { color: $color-text; }

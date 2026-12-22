@@ -113,6 +113,10 @@ export default function Brief() {
       <VStack gap={16} fullWidth>
         <SectionTitle title="더 보기" desc="평가 기준과 근거 자료예요." />
         <div className={s.appx}>
+          <Link to="/demo" className={s.appxCard}>
+            <strong>시연</strong>
+            <span>사내 테스트용 프린터, 출력할 내용, 확인 항목</span>
+          </Link>
           <Link to="/criteria" className={s.appxCard}>
             <strong>평가 기준</strong>
             <span>필수 기준 8개와 비교 기준 8개, 각각 필요한 이유</span>

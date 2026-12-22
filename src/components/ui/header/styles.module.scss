@@ -121,8 +121,9 @@
 }
 
 @media (max-width: 768px) {
-  .right { gap: $spacing-20; }
-  .items { gap: $spacing-16; }
+  .right { gap: $spacing-20; min-width: 0; }
+  // 메뉴가 화면보다 길면 옆으로 밀어서 볼 수 있어요.
+  .items { gap: $spacing-16; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
 }
 
 .divider {
